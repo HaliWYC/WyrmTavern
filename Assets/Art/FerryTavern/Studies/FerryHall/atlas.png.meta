@@ -1,0 +1,399 @@
+fileFormatVersion: 2
+guid: 84234a3f735357a2989cc7abcbc56912
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Floor0
+  - first:
+      213: 21300002
+    second: Floor1
+  - first:
+      213: 21300004
+    second: Floor2
+  - first:
+      213: 21300006
+    second: Floor3
+  - first:
+      213: 21300008
+    second: Floor4
+  - first:
+      213: 21300010
+    second: Floor5
+  - first:
+      213: 21300012
+    second: Floor6
+  - first:
+      213: 21300014
+    second: Floor7
+  - first:
+      213: 21300016
+    second: Wall0
+  - first:
+      213: 21300018
+    second: Wall1
+  - first:
+      213: 21300020
+    second: Wall2
+  - first:
+      213: 21300022
+    second: Wall3
+  - first:
+      213: 21300024
+    second: Door
+  - first:
+      213: 21300026
+    second: Keg
+  - first:
+      213: 21300028
+    second: Post
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+    overridden: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Floor0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 140
+        width: 32
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 3841f028c931571b806a2c6e417b0c0b
+      internalID: 21300000
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Floor1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 140
+        width: 32
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 8895d80b6e4052b3971dc431ad3907b3
+      internalID: 21300002
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Floor2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 140
+        width: 32
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 4744bd6630fd5132805d127f56cd9c75
+      internalID: 21300004
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Floor3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 140
+        width: 32
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 7569a8ef5f1754c3bfd67211836b388b
+      internalID: 21300006
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Floor4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 140
+        width: 32
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: c787ff56e4975ad788d8673b17487587
+      internalID: 21300008
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Floor5
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 140
+        width: 32
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 8f69e5dd4cd55ce88a5f62f52e100386
+      internalID: 21300010
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Floor6
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 140
+        width: 32
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: ccd193562e5055d48f01191fa6fde1a4
+      internalID: 21300012
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Floor7
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 140
+        width: 32
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 7383854914f95fd5a9d84381d18fd945
+      internalID: 21300014
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Wall0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 60
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: c79a9a08e9035768abb02075891e2e4e
+      internalID: 21300016
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Wall1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 60
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 8dc3171cc5005a588338c20acebc0ddf
+      internalID: 21300018
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Wall2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 60
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: b105cfaf033f58a7b911f36f6d5843b5
+      internalID: 21300020
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Wall3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 60
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: c2e59d06c20c547ab04da8511420329a
+      internalID: 21300022
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Door
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 94e704e4d0ed5c819a38242b9ec38852
+      internalID: 21300024
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Keg
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 12
+        width: 32
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: fec728092da2588cb3ac61ee2bc555f4
+      internalID: 21300026
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Post
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 16
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: b0346f33086d50629fb68190d3a6f2ed
+      internalID: 21300028
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    outline: []
+    physicsShape: []
+    nameFileIdTable:
+      Floor0: 21300000
+      Floor1: 21300002
+      Floor2: 21300004
+      Floor3: 21300006
+      Floor4: 21300008
+      Floor5: 21300010
+      Floor6: 21300012
+      Floor7: 21300014
+      Wall0: 21300016
+      Wall1: 21300018
+      Wall2: 21300020
+      Wall3: 21300022
+      Door: 21300024
+      Keg: 21300026
+      Post: 21300028
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,42 @@
+[
+  {
+    "asset_id": "4b924385-0172-4c74-aa02-8eb3cb177ccf",
+    "sha12": "c71fd6481d28",
+    "label": "初版沼鹿角 · 导入的画风参考"
+  },
+  {
+    "asset_id": "2c8db3a1-6163-4154-8ab4-8a0883ee17b7",
+    "sha12": "b7624a2937ca",
+    "label": "鹿角画风试样 · SpriteCook 完好猎人皮甲"
+  },
+  {
+    "asset_id": "7fb5717e-aabf-46f3-93c9-eb3c06b13dcf",
+    "sha12": "3916a305e854",
+    "label": "SpriteCook 左肩承力扣带撕裂参考 · 供局部修绘"
+  },
+  {
+    "asset_id": "beca119a-b785-4092-8ad1-b9df104cd87b",
+    "sha12": "bf367101a1f5",
+    "label": "一楼入门机位 · 梯间修改稿的 768 像素构图参考"
+  },
+  {
+    "asset_id": "049844b8-49cf-4d9a-ade3-c19d73ee6317",
+    "sha12": "ac6b1b7b64cd",
+    "label": "一楼入门 · 像素吧台与楼梯比例试稿（384 × 216）"
+  },
+  {
+    "asset_id": "395f6296-f13f-4ab0-968a-0b1e78e9770c",
+    "sha12": "40f2ddff923c",
+    "label": "红绳沼鹿角 · 像素风格双工具试稿 · SpriteCook 原始透明图"
+  },
+  {
+    "asset_id": "41e88a76-20cb-4ab1-ac73-2658fc4ca609",
+    "sha12": "d43c6d2b20cc",
+    "label": "四件交易物品同提示词对比 · SpriteCook 新生成的原始透明图集"
+  },
+  {
+    "asset_id": "50f1f5c1-7a07-4866-a521-a29c9a0ac642",
+    "sha12": "12a9eff79de9",
+    "label": "兜帽猎人 · SpriteCook 512 × 512 原始透明立绘"
+  }
+]

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>渡口酒馆 · 大厅试走</title>
+  <link rel="stylesheet" href="hall-walk.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="place"><h1>渡口酒馆</h1><span>一楼大厅 · 试走</span></div>
+      <div class="actions"><button id="grid" type="button" aria-pressed="false">显示格线</button><button id="reset" type="button">回到入口</button></div>
+    </header>
+    <div class="stage">
+      <canvas id="hall" width="624" height="351" tabindex="0" aria-label="可行走的酒馆一楼" aria-describedby="help">当前浏览器需要支持画布才可试走。</canvas>
+      <div id="loading">正在铺设大厅…</div>
+    </div>
+    <footer>
+      <p class="help" id="help">用 WASD、方向键或点地面行走。点吧台可走到柜前。</p>
+      <p id="distance">入口 · 进深 0.0 米</p>
+      <p class="scale">一格 0.5 米　·　大厅净宽 12 米　·　入口至柜前 15 米</p>
+    </footer>
+  </main>
+  <script src="hall-walk.js"></script>
+</body>
+</html>

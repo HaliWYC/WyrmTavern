@@ -1,0 +1,344 @@
+{
+  "width": 1152,
+  "height": 888,
+  "ppu": 64,
+  "cellWidth": 32,
+  "cellHeight": 20,
+  "background": "#211c19",
+  "counterHitRect": {
+    "x": 64,
+    "y": 304,
+    "width": 391,
+    "height": 96
+  },
+  "player": {
+    "spawn": {"x":224,"y":740},
+    "floor": {"x":72,"y":196,"width":1008,"height":596},
+    "counterOcclusionY": 381,
+    "obstacles": [
+      {"x":65,"y":304,"width":395,"height":96},
+      {"x":450,"y":196,"width":7,"height":108},
+      {"x":88,"y":196,"width":72,"height":23},
+      {"x":230,"y":196,"width":102,"height":19},
+      {"x":969,"y":196,"width":110,"height":56}
+    ]
+  },
+  "layers": [
+    {
+      "name": "Flagstones",
+      "sortingLayer": "Ground Bottom",
+      "order": 0,
+      "tiles": [
+        {"tile":"paving-a","x":128,"y":276},
+        {"tile":"paving-c","x":256,"y":276},
+        {"tile":"paving-d","x":384,"y":276},
+        {"tile":"paving-b","x":512,"y":276},
+        {"tile":"paving-b","x":640,"y":276},
+        {"tile":"paving-d","x":768,"y":276},
+        {"tile":"paving-c","x":896,"y":276},
+        {"tile":"paving-a","x":1024,"y":276},
+        {"tile":"paving-d","x":128,"y":356},
+        {"tile":"paving-b","x":256,"y":356},
+        {"tile":"paving-a","x":384,"y":356},
+        {"tile":"paving-c","x":512,"y":356},
+        {"tile":"paving-d","x":640,"y":356},
+        {"tile":"paving-a","x":768,"y":356},
+        {"tile":"paving-c","x":896,"y":356},
+        {"tile":"paving-b","x":1024,"y":356},
+        {"tile":"paving-c","x":128,"y":436},
+        {"tile":"paving-a","x":256,"y":436},
+        {"tile":"paving-d","x":384,"y":436},
+        {"tile":"paving-b","x":512,"y":436},
+        {"tile":"paving-d","x":640,"y":436},
+        {"tile":"paving-a","x":768,"y":436},
+        {"tile":"paving-c","x":896,"y":436},
+        {"tile":"paving-b","x":1024,"y":436},
+        {"tile":"paving-b","x":128,"y":516},
+        {"tile":"paving-d","x":256,"y":516},
+        {"tile":"paving-c","x":384,"y":516},
+        {"tile":"paving-a","x":512,"y":516},
+        {"tile":"paving-b","x":640,"y":516},
+        {"tile":"paving-d","x":768,"y":516},
+        {"tile":"paving-c","x":896,"y":516},
+        {"tile":"paving-a","x":1024,"y":516},
+        {"tile":"paving-d","x":128,"y":596},
+        {"tile":"paving-a","x":256,"y":596},
+        {"tile":"paving-c","x":384,"y":596},
+        {"tile":"paving-b","x":512,"y":596},
+        {"tile":"paving-a","x":640,"y":596},
+        {"tile":"paving-c","x":768,"y":596},
+        {"tile":"paving-b","x":896,"y":596},
+        {"tile":"paving-d","x":1024,"y":596},
+        {"tile":"paving-a","x":128,"y":676},
+        {"tile":"paving-b","x":256,"y":676},
+        {"tile":"paving-d","x":384,"y":676},
+        {"tile":"paving-c","x":512,"y":676},
+        {"tile":"paving-b","x":640,"y":676},
+        {"tile":"paving-d","x":768,"y":676},
+        {"tile":"paving-c","x":896,"y":676},
+        {"tile":"paving-a","x":1024,"y":676},
+        {"tile":"paving-c","x":128,"y":756},
+        {"tile":"paving-d","x":256,"y":756},
+        {"tile":"paving-a","x":384,"y":756},
+        {"tile":"paving-b","x":512,"y":756},
+        {"tile":"paving-c","x":640,"y":756},
+        {"tile":"paving-a","x":768,"y":756},
+        {"tile":"paving-b","x":896,"y":756},
+        {"tile":"paving-d","x":1024,"y":756},
+        {"tile":"entry-paving-a-half","x":128,"y":796},
+        {"tile":"entry-paving-c-half","x":256,"y":796},
+        {"tile":"entry-paving-c-half","x":384,"y":796},
+        {"tile":"entry-paving-a-half","x":512,"y":796},
+        {"tile":"entry-paving-c-half","x":640,"y":796},
+        {"tile":"entry-paving-a-half","x":768,"y":796},
+        {"tile":"entry-paving-a-half","x":896,"y":796},
+        {"tile":"entry-paving-c-half","x":1024,"y":796}
+      ]
+    },
+    {
+      "name": "Window light",
+      "sortingLayer": "Ground Middle",
+      "order": 2,
+      "tiles": [
+        {"tile":"window-light","x":203,"y":252},
+        {"tile":"window-light","x":460,"y":252}
+      ]
+    },
+    {
+      "name": "Back wall",
+      "sortingLayer": "Ground Top",
+      "order": 4,
+      "tiles": [
+        {"tile":"wall-timber","x":96,"y":196},
+        {"tile":"wall-plaster","x":160,"y":196},
+        {"tile":"wall-plaster","x":224,"y":196},
+        {"tile":"wall-plaster","x":288,"y":196},
+        {"tile":"wall-timber","x":352,"y":196},
+        {"tile":"wall-plaster","x":416,"y":196},
+        {"tile":"wall-plaster","x":480,"y":196},
+        {"tile":"wall-plaster","x":544,"y":196},
+        {"tile":"wall-plaster","x":608,"y":196},
+        {"tile":"wall-plaster","x":672,"y":196},
+        {"tile":"wall-plaster","x":736,"y":196},
+        {"tile":"wall-plaster","x":800,"y":196},
+        {"tile":"wall-plaster","x":864,"y":196},
+        {"tile":"wall-plaster","x":928,"y":196},
+        {"tile":"entry-stairwell-backwall","x":1024,"y":196}
+      ]
+    },
+    {
+      "name": "North wall uprights",
+      "sortingLayer": "Ground Top",
+      "order": 5,
+      "tiles": [
+        {"tile":"timber-post","x":663,"y":196},
+        {"tile":"timber-post","x":824,"y":196}
+      ]
+    },
+    {
+      "name": "Windows and lamps",
+      "sortingLayer": "Ground Top",
+      "order": 6,
+      "tiles": [
+        {"tile":"window","x":196,"y":151},
+        {"tile":"window","x":455,"y":166},
+        {"tile":"wall-lantern","x":638,"y":165},
+        {"tile":"wall-lantern","x":946,"y":161}
+      ]
+    },
+    {
+      "name": "Side wall cutaways",
+      "sortingLayer": "Ground Top",
+      "order": 8,
+      "tiles": [
+        {"tile":"cutaway-side","x":64,"y":236},
+        {"tile":"cutaway-side","x":1088,"y":236},
+        {"tile":"cutaway-side","x":64,"y":276},
+        {"tile":"cutaway-side","x":1088,"y":276},
+        {"tile":"cutaway-side","x":64,"y":316},
+        {"tile":"cutaway-side","x":1088,"y":316},
+        {"tile":"cutaway-side","x":64,"y":356},
+        {"tile":"cutaway-side","x":1088,"y":356},
+        {"tile":"cutaway-side","x":64,"y":396},
+        {"tile":"cutaway-side","x":1088,"y":396},
+        {"tile":"cutaway-side","x":64,"y":436},
+        {"tile":"cutaway-side","x":1088,"y":436},
+        {"tile":"cutaway-side","x":64,"y":476},
+        {"tile":"cutaway-side","x":1088,"y":476},
+        {"tile":"cutaway-side","x":64,"y":516},
+        {"tile":"cutaway-side","x":1088,"y":516},
+        {"tile":"cutaway-side","x":64,"y":556},
+        {"tile":"cutaway-side","x":1088,"y":556},
+        {"tile":"cutaway-side","x":64,"y":596},
+        {"tile":"cutaway-side","x":1088,"y":596},
+        {"tile":"cutaway-side","x":64,"y":636},
+        {"tile":"cutaway-side","x":1088,"y":636},
+        {"tile":"cutaway-side","x":64,"y":676},
+        {"tile":"cutaway-side","x":1088,"y":676},
+        {"tile":"cutaway-side","x":64,"y":716},
+        {"tile":"cutaway-side","x":1088,"y":716},
+        {"tile":"cutaway-side","x":64,"y":756},
+        {"tile":"cutaway-side","x":1088,"y":756},
+        {"tile":"cutaway-side","x":64,"y":796},
+        {"tile":"cutaway-side","x":1088,"y":796}
+      ]
+    },
+    {
+      "name": "Kitchen door",
+      "sortingLayer": "Stuff1",
+      "order": 9,
+      "role": "kitchen",
+      "doorwayWidth": 60,
+      "tiles": [
+        {"tile":"hall-kitchen-closed","x":576,"y":196}
+      ]
+    },
+    {
+      "name": "Storeroom door",
+      "sortingLayer": "Stuff1",
+      "order": 10,
+      "role": "warehouse",
+      "doorwayWidth": 60,
+      "tiles": [
+        {"tile":"entry-storeroom-wide","x":750,"y":196}
+      ]
+    },
+    {
+      "name": "Kitchen door sign",
+      "sortingLayer": "Stuff1",
+      "order": 11,
+      "parentRole": "kitchen",
+      "onDoorLeaf": true,
+      "tiles": [
+        {"tile":"kitchen-sign","x":576,"y":144}
+      ]
+    },
+    {
+      "name": "Storeroom door sign",
+      "sortingLayer": "Stuff1",
+      "order": 11,
+      "parentRole": "warehouse",
+      "onDoorLeaf": true,
+      "tiles": [
+        {"tile":"store-sign","x":750,"y":144}
+      ]
+    },
+    {
+      "name": "Back door",
+      "sortingLayer": "Stuff1",
+      "order": 12,
+      "role": "backdoor",
+      "tiles": [
+        {"tile":"hall-backdoor-locked","x":890,"y":196}
+      ]
+    },
+    {
+      "name": "Threshold rugs",
+      "sortingLayer": "Stuff1",
+      "order": 14,
+      "role": "rugs",
+      "tiles": [
+        {"tile":"entry-exit-mat","x":224,"y":794},
+        {"tile":"entry-kitchen-mat","x":576,"y":248},
+        {"tile":"entry-storeroom-mat","x":750,"y":239},
+        {"tile":"hall-stair-mat","x":1024,"y":295}
+      ]
+    },
+    {
+      "name": "Stairway",
+      "sortingLayer": "Stuff1",
+      "order": 16,
+      "role": "stairs",
+      "tiles": [
+        {"tile":"stairs-front-unframed","x":1024,"y":252}
+      ]
+    },
+    {
+      "name": "Ale cask",
+      "sortingLayer": "Stuff1",
+      "order": 16,
+      "role": "cask",
+      "tiles": [
+        {"tile":"hall-ale-cask","x":124,"y":220}
+      ]
+    },
+    {
+      "name": "Drinks hutch",
+      "sortingLayer": "Stuff1",
+      "order": 16,
+      "role": "hutch",
+      "tiles": [
+        {"tile":"hall-drink-hutch","x":281,"y":215}
+      ]
+    },
+    {
+      "name": "Wine bottle",
+      "sortingLayer": "Stuff1",
+      "order": 17,
+      "role": "bottle",
+      "parentRole": "hutch",
+      "tiles": [
+        {"tile":"hall-wine-bottle","x":299,"y":141}
+      ]
+    },
+    {
+      "name": "Stoneware jug",
+      "sortingLayer": "Stuff1",
+      "order": 17,
+      "role": "jug",
+      "parentRole": "hutch",
+      "tiles": [
+        {"tile":"hall-stoneware-jug","x":266,"y":167}
+      ]
+    },
+    {
+      "name": "Counter",
+      "sortingLayer": "Instance",
+      "order": 18,
+      "role": "counter",
+      "tiles": [
+        {"tile":"hall-counter-staff","x":262,"y":400},
+        {"tile":"hall-counter-rail-staff","x":262,"y":336}
+      ]
+    },
+    {
+      "name": "Staff gate",
+      "sortingLayer": "Instance",
+      "order": 17,
+      "role": "hatch",
+      "parentRole": "counter",
+      "tiles": [
+        {"tile":"hall-staff-gate","x":453,"y":340}
+      ]
+    },
+    {
+      "name": "Loose furniture",
+      "sortingLayer": "Instance",
+      "order": 20,
+      "role": "furniture",
+      "tiles": []
+    },
+    {
+      "name": "Front wall cutaway",
+      "sortingLayer": "Front1",
+      "order": 28,
+      "tiles": [
+        {"tile":"cutaway-front","x":96,"y":809},
+        {"tile":"hall-front-half","x":144,"y":809},
+        {"tile":"cutaway-front","x":320,"y":809},
+        {"tile":"cutaway-front","x":384,"y":809},
+        {"tile":"cutaway-front","x":448,"y":809},
+        {"tile":"cutaway-front","x":512,"y":809},
+        {"tile":"cutaway-front","x":576,"y":809},
+        {"tile":"cutaway-front","x":640,"y":809},
+        {"tile":"cutaway-front","x":704,"y":809},
+        {"tile":"cutaway-front","x":768,"y":809},
+        {"tile":"cutaway-front","x":832,"y":809},
+        {"tile":"cutaway-front","x":896,"y":809},
+        {"tile":"cutaway-front","x":960,"y":809},
+        {"tile":"cutaway-front","x":1024,"y":809},
+        {"tile":"hall-front-half","x":1072,"y":809}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>恶龙酒馆 · 柜台试摆</title>
+  <style>
+    :root { color-scheme:dark; font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; color:#e8dfcf; background:#110f0d; }
+    * { box-sizing:border-box; }
+    body { margin:0; height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
+    main { flex:1; min-height:0; display:grid; place-items:center; overflow:hidden; }
+    svg { width:100%; height:100%; display:block; touch-action:none; user-select:none; -webkit-user-select:none; }
+    .item { cursor:grab; outline:none; }
+    .item:focus-visible .hit { stroke:#fff4d7; stroke-width:2.2; }
+    svg.dragging, svg.dragging .item { cursor:grabbing; }
+    #selection, #landing, #ghost { pointer-events:none; }
+    #cabinetField { fill:#393123; fill-opacity:.87; }
+    #tableField { fill:url(#linen); stroke:#9d8862; stroke-width:1.3; }
+    #tableSurface { fill:none; stroke:#b6a983; }
+    #storageSurface { fill:#2b261e; fill-opacity:.73; stroke:#887858; }
+    #tableSurface, #storageSurface { stroke-width:1.25; }
+    #tableLines, #storageLines { fill:none; stroke-width:1; }
+    #tableLines { stroke:#c6bd92; stroke-opacity:.82; }
+    #storageLines { stroke:#aa9976; stroke-opacity:.88; }
+    #selection { fill:#efd6a0; fill-opacity:.06; stroke:#f3d299; stroke-width:2; stroke-dasharray:5 4; stroke-linejoin:round; }
+    #landing { fill-opacity:.17; stroke-width:2.5; stroke-linejoin:round; }
+    footer { flex:none; min-height:44px; display:flex; align-items:center; justify-content:center; gap:clamp(12px,3vw,30px); padding:5px max(12px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); border-top:1px solid #443a30; background:#1a1713; }
+    footer p { margin:0; color:#cabb9e; font-size:13px; line-height:1.35; }
+    button { flex:none; cursor:pointer; border:1px solid #6c5941; background:#2b251d; color:#eadbc2; border-radius:5px; padding:6px 13px; font:inherit; font-size:13px; }
+    button:hover { background:#443423; }
+    button:focus-visible { outline:2px solid #e9c68a; outline-offset:2px; }
+    @media (pointer:coarse) { button { min-height:40px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="group" aria-label="柜台与下柜，可以移动货物">
+      <image id="backdrop" href="trade-shared-base.png" width="1600" height="900" pointer-events="none"></image>
+      <defs>
+        <pattern id="linen" width="4" height="4" patternUnits="userSpaceOnUse">
+          <rect width="4" height="4" fill="#55583e"/>
+          <path d="M0 .5h2m0 2h2" stroke="#847d57" stroke-opacity=".33"/>
+          <path d="M.5 2v2m2-4v2" stroke="#363e2c" stroke-opacity=".33"/>
+        </pattern>
+      </defs>
+      <g id="boards" pointer-events="none" aria-hidden="true">
+        <rect id="cabinetField"></rect>
+        <rect id="tableField"></rect>
+        <polygon id="tableSurface"></polygon>
+        <path id="tableLines"></path>
+        <polygon id="storageSurface"></polygon>
+        <path id="storageLines"></path>
+      </g>
+      <polygon id="selection" visibility="hidden"></polygon>
+      <polygon id="landing" visibility="hidden"></polygon>
+      <g id="goods"></g>
+      <image id="ghost" visibility="hidden" preserveAspectRatio="xMidYMid meet"></image>
+    </svg>
+  </main>
+  <footer>
+    <p id="status" role="status">拖动货物，或点选后点击目标左上格。</p>
+    <button id="reset" type="button">恢复摆放</button>
+  </footer>
+  <script src="trade-shared-grid.js"></script>
+  <script>
+  (() => {
+    'use strict';
+    const layout = window.TRADE_SHARED_GRID;
+    const status = document.getElementById('status');
+    if (!layout) {
+      status.textContent = '未读取到摆放尺寸，请将预览与配套文件放在同一目录。';
+      return;
+    }
+    const xmlns = 'http://www.w3.org/2000/svg';
+    const stage = document.getElementById('scene');
+    const backdrop = document.getElementById('backdrop');
+    const selection = document.getElementById('selection');
+    const landing = document.getElementById('landing');
+    const goods = document.getElementById('goods');
+    const ghost = document.getElementById('ghost');
+    const boards = {
+      table: { name:'台面', columns:9, rows:4, corners:layout.table },
+      storage: { name:'下柜', columns:12, rows:6, corners:layout.storage }
+    };
+    const items = {
+      antler: { name:'鹿角', w:3, h:2 },
+      armor: { name:'皮甲', w:3, h:3 },
+      chest: { name:'木箱', w:3, h:2 }
+    };
+    const instruction = '拖动货物，或点选后点击目标左上格。';
+    const placements = new Map();
+    let selected = null;
+    let drag = null;
+    stage.setAttribute('viewBox', '0 0 ' + layout.width + ' ' + layout.height);
+    backdrop.setAttribute('width', layout.width);
+    backdrop.setAttribute('height', layout.height);
+
+    function at(board, column, row) {
+      const [[left,top],,[right,bottom]] = board.corners;
+      return [
+        left + (right-left) * column / board.columns,
+        top + (bottom-top) * row / board.rows
+      ];
+    }
+
+    function outline(zone, column, row, w, h) {
+      const b = boards[zone];
+      return [at(b,column,row), at(b,column+w,row), at(b,column+w,row+h), at(b,column,row+h)];
+    }
+
+    function points(quad) { return quad.map(point => point.join(',')).join(' '); }
+
+    const cells = [];
+    for (const [zone, board] of Object.entries(boards)) {
+      const boundary = outline(zone, 0, 0, board.columns, board.rows);
+      document.getElementById(zone+'Surface').setAttribute('points', points(boundary));
+      const lines = [];
+      for (let column = 1; column < board.columns; column++) {
+        lines.push('M'+at(board,column,0)+'L'+at(board,column,board.rows));
+      }
+      for (let row = 1; row < board.rows; row++) {
+        lines.push('M'+at(board,0,row)+'L'+at(board,board.columns,row));
+      }
+      document.getElementById(zone+'Lines').setAttribute('d', lines.join(' '));
+      for (let row = 0; row < board.rows; row++) {
+        for (let column = 0; column < board.columns; column++) {
+          cells.push({zone,column,row,quad:outline(zone,column,row,1,1)});
+        }
+      }
+    }
+    for (const [zone,id,margin] of [
+      ['table','tableField',layout.tableSideMargin],
+      ['storage','cabinetField',layout.storageSideMargin]
+    ]) {
+      const [[left,top],,[right,bottom]] = boards[zone].corners;
+      applyBounds(document.getElementById(id), {
+        x:left-margin, y:top, width:right-left+2*margin, height:bottom-top
+      });
+    }
+
+    function slotsUnder(point) {
+      if (!point) return null;
+      // Projected cell vertices run clockwise in screen coordinates.
+      const cell = cells.find(({quad}) => quad.every(([ax,ay],i) => {
+        const [bx,by] = quad[(i+1)%4];
+        return (bx-ax)*(point.y-ay) - (by-ay)*(point.x-ax) >= -1e-6;
+      }));
+      return cell ? {zone:cell.zone,column:cell.column,row:cell.row} : null;
+    }
+
+    function where(event) {
+      const transform = stage.getScreenCTM();
+      if (!transform) return null;
+      return new DOMPoint(event.clientX,event.clientY).matrixTransform(transform.inverse());
+    }
+
+    function occupant(slot) {
+      if (!slot) return null;
+      for (const [id, place] of placements) {
+        const item = items[id];
+        if (place.zone === slot.zone && slot.column >= place.column && slot.column < place.column+item.w &&
+            slot.row >= place.row && slot.row < place.row+item.h) return id;
+      }
+      return null;
+    }
+
+    function check(id, proposed) {
+      if (!proposed) return '请把货物放进台面或下柜的空格。';
+      const {zone,column,row} = proposed, item = items[id], board = boards[zone];
+      if (column < 0 || row < 0 || column+item.w > board.columns || row+item.h > board.rows)
+        return '这件货物超出边缘了，请换个位置。';
+      for (const [other, place] of placements) {
+        if (other === id || place.zone !== zone) continue;
+        if (column < place.column+items[other].w && column+item.w > place.column &&
+            row < place.row+items[other].h && row+item.h > place.row) return '这里已有货物，请换个空位。';
+      }
+      return '';
+    }
+
+    function quadFor(id, place) { return outline(place.zone,place.column,place.row,items[id].w,items[id].h); }
+
+    function imageBounds(id, place) {
+      const q = quadFor(id,place);
+      const xs=q.map(p=>p[0]), ys=q.map(p=>p[1]);
+      const w=Math.max(...xs)-Math.min(...xs), h=Math.max(...ys)-Math.min(...ys);
+      const center=at(boards[place.zone],place.column+items[id].w/2,place.row+items[id].h/2);
+      return { x:center[0]-w*.47, y:center[1]-h*.47, width:w*.94, height:h*.94 };
+    }
+
+    function applyBounds(element,bounds) {
+      for (const [key,val] of Object.entries(bounds)) element.setAttribute(key,val);
+    }
+
+    function draw() {
+      for (const [id,place] of placements) {
+        const item=items[id];
+        item.hit.setAttribute('points',points(quadFor(id,place)));
+        applyBounds(item.image,imageBounds(id,place));
+        item.group.setAttribute('aria-label',item.name+'，'+boards[place.zone].name+'，第'+(place.column+1)+'列第'+(place.row+1)+'行');
+        item.group.setAttribute('aria-pressed',String(id === selected));
+        item.group.style.opacity = drag?.moving && drag.id === id ? '.34' : '1';
+      }
+      selection.setAttribute('visibility',selected && !drag?.moving ? 'visible' : 'hidden');
+      if (selected) selection.setAttribute('points',points(quadFor(selected,placements.get(selected))));
+    }
+
+    function pick(id) {
+      selected=id;
+      status.textContent=id ? items[id].name+' · '+items[id].w+' × '+items[id].h+' 格。点击目标左上格放置。' : instruction;
+      draw();
+    }
+
+    function move(id,proposed) {
+      const issue=check(id,proposed);
+      if (issue) { status.textContent=issue; return false; }
+      placements.set(id,proposed);
+      selected=null;
+      status.textContent=items[id].name+'已放入'+boards[proposed.zone].name+'。';
+      return true;
+    }
+
+    function clearTransient() {
+      landing.setAttribute('visibility','hidden');
+      ghost.setAttribute('visibility','hidden');
+      stage.classList.remove('dragging');
+    }
+
+    function reset() {
+      drag=null;
+      selected=null;
+      clearTransient();
+      for (const id of Object.keys(items)) {
+        const [zone,column,row]=layout.initial[id];
+        placements.set(id,{zone,column,row});
+      }
+      status.textContent=instruction;
+      draw();
+    }
+
+    for (const [id,item] of Object.entries(items)) {
+      const group = document.createElementNS(xmlns,'g');
+      group.setAttribute('class','item');
+      group.setAttribute('role','button');
+      group.setAttribute('tabindex','0');
+      group.dataset.item=id;
+      const hit = document.createElementNS(xmlns,'polygon');
+      hit.setAttribute('class','hit');
+      hit.setAttribute('fill','transparent');
+      const image = document.createElementNS(xmlns,'image');
+      image.setAttribute('href','trade-shared-items/'+id+'.png');
+      image.setAttribute('preserveAspectRatio','xMidYMid meet');
+      image.setAttribute('pointer-events','none');
+      group.append(hit,image);
+      goods.append(group);
+      Object.assign(item,{group,hit,image});
+      group.addEventListener('keydown',event=>{
+        if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); pick(id); return; }
+        const directions={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+        if (!(event.key in directions)) return;
+        event.preventDefault();
+        const p=placements.get(id), [dx,dy]=directions[event.key];
+        move(id,{zone:p.zone,column:p.column+dx,row:p.row+dy}); draw();
+      });
+    }
+
+    function destination(slot) {
+      return slot ? {zone:slot.zone,column:slot.column-drag.gripColumn,row:slot.row-drag.gripRow} : null;
+    }
+
+    function preview(event) {
+      const position=where(event), target=destination(slotsUnder(position));
+      const issue=check(drag.id,target);
+      const item=items[drag.id], board=target && boards[target.zone];
+      if (target && target.column >= 0 && target.row >= 0 &&
+          target.column+item.w <= board.columns && target.row+item.h <= board.rows) {
+        landing.setAttribute('points',points(quadFor(drag.id,target)));
+        landing.setAttribute('fill',issue ? '#c35340' : '#e6c885');
+        landing.setAttribute('stroke',issue ? '#f18875' : '#f3d899');
+        landing.setAttribute('visibility','visible');
+        applyBounds(ghost,imageBounds(drag.id,target));
+      } else {
+        landing.setAttribute('visibility','hidden');
+        applyBounds(ghost,{...drag.bounds,x:drag.bounds.x+position.x-drag.start.x,y:drag.bounds.y+position.y-drag.start.y});
+      }
+      ghost.setAttribute('visibility','visible');
+    }
+
+    stage.addEventListener('pointerdown',event=>{
+      if (event.button !== 0 || !event.isPrimary || drag) return;
+      const start=where(event);
+      if (!start) return;
+      const slot=slotsUnder(start), id=occupant(slot);
+      if (!id) {
+        if (selected && slot) { move(selected,slot); draw(); }
+        else if (!slot) pick(null);
+        return;
+      }
+      const place=placements.get(id);
+      drag={id,pointer:event.pointerId,start,clientX:event.clientX,clientY:event.clientY,
+        gripColumn:slot.column-place.column,gripRow:slot.row-place.row,bounds:imageBounds(id,place),moving:false};
+      pick(id);
+      stage.setPointerCapture(event.pointerId);
+      event.preventDefault();
+    });
+
+    stage.addEventListener('pointermove',event=>{
+      if (!drag || event.pointerId !== drag.pointer) return;
+      if (!drag.moving) {
+        if (Math.hypot(event.clientX-drag.clientX,event.clientY-drag.clientY)<5) return;
+        drag.moving=true;
+        ghost.setAttribute('href','trade-shared-items/'+drag.id+'.png');
+        stage.classList.add('dragging');
+        draw();
+      }
+      preview(event);
+    });
+
+    function finish(event,cancelled) {
+      if (!drag || drag.pointer !== event.pointerId) return;
+      if (drag.moving && !cancelled) move(drag.id,destination(slotsUnder(where(event))));
+      drag=null;
+      clearTransient();
+      draw();
+    }
+    stage.addEventListener('pointerup',e=>finish(e,false));
+    stage.addEventListener('pointercancel',e=>finish(e,true));
+    stage.addEventListener('lostpointercapture',e=>finish(e,true));
+    document.addEventListener('keydown',event=>{
+      if (event.key === 'Escape') { drag=null; clearTransient(); pick(null); }
+    });
+    document.getElementById('reset').addEventListener('click',reset);
+    reset();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>渡口酒馆 · 满座端酒试走</title>
+  <link rel="stylesheet" href="hall-walk.css">
+</head>
+<body data-trial="service">
+  <main>
+    <header>
+      <div class="place"><h1>渡口酒馆</h1><span>满座 · 端酒试走</span></div>
+      <div class="trial-actions">
+        <button id="go-counter" type="button" title="从当前位置走到吧台">走到吧台</button>
+        <button id="go-behind" type="button" title="经左侧员工通道走到验货布后方">走进柜后</button>
+        <button id="guest" class="primary" type="button" disabled>让客人起身</button>
+        <button id="grid" type="button" aria-pressed="false" title="查看人物占位和每块验货布上的九列四排货格">查看占位</button>
+        <button id="reset" type="button" title="老板回到梯口，客人回到座位">重试这条路</button>
+      </div>
+    </header>
+    <div class="stage">
+      <canvas id="hall" width="624" height="351" tabindex="0" aria-label="满座的酒馆，老板端着酒站在左梯过道入口。" aria-describedby="help">当前浏览器需要支持画布才可试走。</canvas>
+      <div id="loading">正在布置客席…</div>
+    </div>
+    <div class="status-line">
+      <span id="guest-status" role="status">左前桌靠楼梯的客人坐着</span><span id="distance"></span>
+    </div>
+    <footer>
+      <p class="help" id="help">用方向键或 WASD 端酒，触屏可按住下方箭头。点地面自动找路。E 切换起坐，R 重试。</p>
+      <div class="directions" aria-label="手动行走">
+        <button type="button" data-direction="ArrowLeft" aria-label="向左走">←</button>
+        <button type="button" data-direction="ArrowUp" aria-label="向里走">↑</button>
+        <button type="button" data-direction="ArrowDown" aria-label="向门口走">↓</button>
+        <button type="button" data-direction="ArrowRight" aria-label="向右走">→</button>
+      </div>
+    </footer>
+  </main>
+  <script src="hall-walk.js"></script>
+</body>
+</html>

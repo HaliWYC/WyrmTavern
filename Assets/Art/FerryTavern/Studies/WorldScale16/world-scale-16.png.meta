@@ -1,0 +1,315 @@
+fileFormatVersion: 2
+guid: 709b165823efdd7a5b25d1088e2214e3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Owner
+  - first:
+      213: 21300002
+    second: HunterArmor
+  - first:
+      213: 21300004
+    second: Antler
+  - first:
+      213: 21300006
+    second: Longsword
+  - first:
+      213: 21300008
+    second: OxKidney
+  - first:
+      213: 21300010
+    second: Gizzard
+  - first:
+      213: 21300012
+    second: SwimBladder
+  - first:
+      213: 21300014
+    second: SilverRing
+  - first:
+      213: 21300016
+    second: IronHelmet
+  - first:
+      213: 21300018
+    second: Whetstone
+  - first:
+      213: 21300020
+    second: Chest
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+    overridden: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Owner
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 3
+        width: 14
+        height: 27
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 20bf33663372f9b86140b027369e5dbc
+      internalID: 21300000
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: HunterArmor
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 3
+        width: 12
+        height: 14
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 5ff694ac26fa61e30c56f114fff96a41
+      internalID: 21300002
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Antler
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 3
+        width: 8
+        height: 4
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 38b9e27cd6da972b94ac83d920664b59
+      internalID: 21300004
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Longsword
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 3
+        width: 4
+        height: 17
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 6c3326f8315a6a6aacf3eab5b3db4a7a
+      internalID: 21300006
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: OxKidney
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 3
+        width: 4
+        height: 2
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: e6d657909fd5ceee0ef86028f668fef8
+      internalID: 21300008
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Gizzard
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 3
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: d1251c7c6e7111fd634be7b447c2615b
+      internalID: 21300010
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: SwimBladder
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 3
+        width: 3
+        height: 1
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 03f833b6fb62d80ec6a3daed660ece4c
+      internalID: 21300012
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: SilverRing
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 3
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 4648fc9f41ef4eacad30470bd5a10574
+      internalID: 21300014
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: IronHelmet
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 3
+        width: 4
+        height: 4
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 0ac9b16f9ac1d09a1544a03c42255f03
+      internalID: 21300016
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Whetstone
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 3
+        width: 3
+        height: 1
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: dd76c8781a214e0ca34e0dfcdaa0223c
+      internalID: 21300018
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Chest
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 3
+        width: 7
+        height: 5
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: e8ba5fa4b78812e61488573baba0dcfc
+      internalID: 21300020
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    outline: []
+    physicsShape: []
+    nameFileIdTable:
+      Owner: 21300000
+      HunterArmor: 21300002
+      Antler: 21300004
+      Longsword: 21300006
+      OxKidney: 21300008
+      Gizzard: 21300010
+      SwimBladder: 21300012
+      SilverRing: 21300014
+      IronHelmet: 21300016
+      Whetstone: 21300018
+      Chest: 21300020
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

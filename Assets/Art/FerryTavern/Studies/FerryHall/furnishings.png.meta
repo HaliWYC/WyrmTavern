@@ -1,0 +1,189 @@
+fileFormatVersion: 2
+guid: ea163ee8c8d95e6f9fe3ca429b5ec72c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: LongTable
+  - first:
+      213: 21300002
+    second: Bench
+  - first:
+      213: 21300004
+    second: Bar
+  - first:
+      213: 21300006
+    second: Stair
+  - first:
+      213: 21300008
+    second: Rail
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+    overridden: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LongTable
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 120
+        width: 55
+        height: 136
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 9697990c17085704a9b512f4c9163464
+      internalID: 21300000
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Bench
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 140
+        width: 21
+        height: 116
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 0ca4e2a115f15e6b9679015fd332d6ec
+      internalID: 21300002
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Bar
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 172
+        width: 192
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 247e8a7c039c5e79a870327c8cb1b2b7
+      internalID: 21300004
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Stair
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 63
+        width: 77
+        height: 193
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: d412df46efee5970b601ff3a8537f1f0
+      internalID: 21300006
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Rail
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 244
+        width: 32
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 332460267ac453c5acff24967d99735d
+      internalID: 21300008
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    outline: []
+    physicsShape: []
+    nameFileIdTable:
+      LongTable: 21300000
+      Bench: 21300002
+      Bar: 21300004
+      Stair: 21300006
+      Rail: 21300008
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

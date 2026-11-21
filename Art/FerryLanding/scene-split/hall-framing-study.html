@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大厅取景 · 恶龙酒馆</title>
+<style>
+  :root { color-scheme:dark; font:16px/1.6 "Inter","PingFang SC","Microsoft YaHei",sans-serif; background:#1e201c; color:#f3e8d3 }
+  * { box-sizing:border-box }
+  body { margin:0 }
+  main { width:min(1050px,calc(100% - 40px),calc((100svh - 145px) * 1.78)); margin:18px auto }
+  header,footer,.controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+  header,footer { justify-content:space-between }
+  h1 { margin:0; font:600 clamp(20px,3vw,30px)/1.4 "STIX Two Text","Songti SC",serif }
+  button { font:inherit; font-size:14px; padding:6px 13px; color:inherit; border:1px solid #71654e; border-radius:4px; background:#292b24; cursor:pointer }
+  button[aria-pressed="true"] { background:#ead6ad; border-color:#ead6ad; color:#28221b }
+  button:hover { border-color:#e8c48a }
+  :focus-visible { outline:2px solid #f3ce87; outline-offset:2px }
+  #view { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; isolation:isolate; background:#171915; border-radius:3px; box-shadow:0 0 0 1px #645641; margin:12px 0 }
+  #view[data-close="true"] { touch-action:none; cursor:grab }
+  #view.dragging { cursor:grabbing }
+  #art { position:absolute; left:0; top:0; display:block; max-width:none; height:auto; pointer-events:none; user-select:none }
+  footer { min-height:36px; gap:6px 14px }
+  p { margin:0; font-size:14px; color:#cbbfa8 }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  @media(max-width:650px),(max-height:450px) { main { width:calc(100% - 24px); margin:12px auto } button { padding:7px 12px } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>大厅取景</h1>
+    <div class="controls" role="group" aria-label="镜头距离">
+      <button id="full" type="button" aria-pressed="false">全厅</button>
+      <button id="close" type="button" aria-pressed="true">营业</button>
+    </div>
+  </header>
+  <div id="view" tabindex="0" data-close="true" role="region" aria-label="大厅取景窗口" aria-describedby="hint">
+    <img id="art" src="hall-framing-reference.png" width="1254" height="1254" draggable="false" alt="渡口酒馆大厅，左侧有木梯，客席沿中央过道布置，吧台在尽头。">
+  </div>
+  <footer>
+    <p id="hint">拖动画面或按方向键平移。</p>
+    <div class="controls" role="group" aria-label="移至大厅位置">
+      <button type="button" data-stop="entrance">入口</button>
+      <button type="button" data-stop="seats">客席</button>
+      <button type="button" data-stop="bar">吧台</button>
+    </div>
+  </footer>
+  <div id="status" class="sr" role="status"></div>
+</main>
+<script>
+  const view = document.querySelector('#view');
+  const art = document.querySelector('#art');
+  const fullButton = document.querySelector('#full');
+  const closeButton = document.querySelector('#close');
+  const hint = document.querySelector('#hint');
+  const stops = {entrance:[.5,.9],seats:[.52,.55],bar:[.49,.15]};
+  let close = true;
+  let [centerX,centerY] = stops.seats;
+  let drawSize = 1;
+  let drag = null;
+  function limit(value,min,max) { return Math.max(min, Math.min(max,value)); }
+  function draw() {
+    const width = view.clientWidth, height = view.clientHeight;
+    if (!width || !height) return;
+    drawSize = close ? width * 1.45 : Math.min(width,height);
+    let left = (width - drawSize)/2, top = (height - drawSize)/2;
+    if (close) {
+      const halfX = width/(2*drawSize), halfY = height/(2*drawSize);
+      centerX = limit(centerX,halfX,1-halfX);
+      centerY = limit(centerY,halfY,1-halfY);
+      left = width/2 - centerX*drawSize;
+      top = height/2 - centerY*drawSize;
+    }
+    art.style.width = drawSize+'px';
+    art.style.transform = 'translate('+left+'px,'+top+'px)';
+  }
+  function setMode(value) {
+    if (drag) releaseDrag();
+    close = value;
+    fullButton.setAttribute('aria-pressed', String(!close));
+    closeButton.setAttribute('aria-pressed',String(close));
+    view.dataset.close = String(close);
+    hint.textContent = close ? '拖动画面或按方向键平移。' : '当前显示整间大厅。';
+    draw();
+  }
+  fullButton.addEventListener('click',()=>setMode(false));
+  closeButton.addEventListener('click',()=>setMode(true));
+  document.querySelectorAll('[data-stop]').forEach(button=>button.addEventListener('click',()=>{
+    [centerX,centerY] = stops[button.dataset.stop];
+    setMode(true);
+    document.querySelector('#status').textContent = '营业视角已移至'+button.textContent;
+  }));
+  view.addEventListener('pointerdown',event=>{
+    if (!close || drag || event.button !== 0) return;
+    view.focus({preventScroll:true});
+    drag = {id:event.pointerId,x:event.clientX,y:event.clientY};
+    view.classList.add('dragging');
+    view.setPointerCapture(event.pointerId);
+  });
+  view.addEventListener('pointermove',event=>{
+    if (!drag || event.pointerId !== drag.id) return;
+    centerX -= (event.clientX - drag.x)/drawSize;
+    centerY -= (event.clientY - drag.y)/drawSize;
+    drag.x = event.clientX; drag.y = event.clientY;
+    draw();
+  });
+  function releaseDrag(event) {
+    if (!drag || (event && event.pointerId !== drag.id)) return;
+    const id = drag.id;
+    drag = null;
+    view.classList.remove('dragging');
+    if (view.hasPointerCapture(id)) view.releasePointerCapture(id);
+  }
+  ['pointerup','pointercancel','lostpointercapture'].forEach(name=>view.addEventListener(name,releaseDrag));
+  const directions = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+  view.addEventListener('keydown',event=>{
+    const direction = directions[event.key];
+    if (!close || !direction) return;
+    event.preventDefault();
+    centerX += direction[0]*.035; centerY += direction[1]*.035;
+    draw();
+  });
+  new ResizeObserver(draw).observe(view);
+  draw();
+</script>
+</body>
+</html>

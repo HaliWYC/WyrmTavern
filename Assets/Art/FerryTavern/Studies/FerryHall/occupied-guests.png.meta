@@ -1,0 +1,588 @@
+fileFormatVersion: 2
+guid: ddce16de67c94bd8883f8e34f7f4e59f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Diner00
+  - first:
+      213: 21300002
+    second: Diner01
+  - first:
+      213: 21300004
+    second: Diner02
+  - first:
+      213: 21300006
+    second: Diner10
+  - first:
+      213: 21300008
+    second: Diner11
+  - first:
+      213: 21300010
+    second: Diner12
+  - first:
+      213: 21300012
+    second: Diner20
+  - first:
+      213: 21300014
+    second: Diner21
+  - first:
+      213: 21300016
+    second: Diner22
+  - first:
+      213: 21300018
+    second: Diner30
+  - first:
+      213: 21300020
+    second: Diner31
+  - first:
+      213: 21300022
+    second: Diner32
+  - first:
+      213: 21300024
+    second: Diner40
+  - first:
+      213: 21300026
+    second: Diner41
+  - first:
+      213: 21300028
+    second: Diner42
+  - first:
+      213: 21300030
+    second: Diner50
+  - first:
+      213: 21300032
+    second: Diner51
+  - first:
+      213: 21300034
+    second: Diner52
+  - first:
+      213: 21300036
+    second: Diner60
+  - first:
+      213: 21300038
+    second: Diner61
+  - first:
+      213: 21300040
+    second: Diner62
+  - first:
+      213: 21300042
+    second: Diner70
+  - first:
+      213: 21300044
+    second: Diner71
+  - first:
+      213: 21300046
+    second: Diner72
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+    overridden: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Diner00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 0e93424faaa647beb1a56544a72f4796
+      internalID: 21300000
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner01
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 336
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 984fab5b563e4ee5b2c789d26bd11d14
+      internalID: 21300002
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner02
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 336
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 6cdced796d454af1b7a6f749a37b3444
+      internalID: 21300004
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: c1efc715108c4809b8db71dd1d6d9e29
+      internalID: 21300006
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner11
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 288
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: ae69f5acaf4e43998825c60dc5ec6097
+      internalID: 21300008
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner12
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 288
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 5dad1d0d089e4df1b673bfe2e18f8e97
+      internalID: 21300010
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: d2e3c42ffca94240b29c8e96c5119e90
+      internalID: 21300012
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner21
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 240
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 92faf5e239d84038869cc182d6d33596
+      internalID: 21300014
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner22
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 240
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 18d6adb2fa0c44a19a7750c1acc3dc70
+      internalID: 21300016
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 7b804d261c0040c09b49cc195631a0a8
+      internalID: 21300018
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner31
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 192
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 4378c458d4374e38a6d4f1c1c0c35908
+      internalID: 21300020
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner32
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 192
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: cc69719f1fd54b3283b36b137f25e6ad
+      internalID: 21300022
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 3cea070cecd54f5aab7248f60fec4454
+      internalID: 21300024
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner41
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 144
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 946448e65f0643c6ae0c5db4646fec52
+      internalID: 21300026
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner42
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 144
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: ac32798ee1f34c9982712fde5e12d6ca
+      internalID: 21300028
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 9b43d6ed6291418ba0209cb745f8c1d4
+      internalID: 21300030
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner51
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 96
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 9f49712d48cd421ba42ab2aa01d932ea
+      internalID: 21300032
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner52
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 96
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 143c5bdcf3264fe1b2d20e5ca0d35eb9
+      internalID: 21300034
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 93a1d512fcae4b5e809cca7c25d88658
+      internalID: 21300036
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner61
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 48
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 62480a8d5d75466a832a9b591a4e6f78
+      internalID: 21300038
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner62
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 48
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 505ead369a2f4c449b7f73773f0c6929
+      internalID: 21300040
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner70
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 567d5b83635947958f20f8aa303e1622
+      internalID: 21300042
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner71
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 0
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 60d79175eb1547558388fb8a647c9f1b
+      internalID: 21300044
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: Diner72
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 40
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: c21c71038f344b6ea359984dfe408e6b
+      internalID: 21300046
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    outline: []
+    physicsShape: []
+    nameFileIdTable:
+      Diner00: 21300000
+      Diner01: 21300002
+      Diner02: 21300004
+      Diner10: 21300006
+      Diner11: 21300008
+      Diner12: 21300010
+      Diner20: 21300012
+      Diner21: 21300014
+      Diner22: 21300016
+      Diner30: 21300018
+      Diner31: 21300020
+      Diner32: 21300022
+      Diner40: 21300024
+      Diner41: 21300026
+      Diner42: 21300028
+      Diner50: 21300030
+      Diner51: 21300032
+      Diner52: 21300034
+      Diner60: 21300036
+      Diner61: 21300038
+      Diner62: 21300040
+      Diner70: 21300042
+      Diner71: 21300044
+      Diner72: 21300046
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

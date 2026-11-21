@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>恶龙酒馆 · 大厅与柜台</title>
+  <style>
+    :root { color-scheme:dark; background:#211d19; color:#ede4d5; font:16px/1.4 system-ui,"PingFang SC",sans-serif }
+    * { box-sizing:border-box }
+    [hidden] { display:none !important }
+    body { margin:0; min-height:100vh; min-height:100svh; display:grid; align-content:start; justify-items:center }
+    main { width:min(100%,1152px); padding:12px clamp(8px,2vw,20px) 16px }
+    header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px }
+    h1 { margin:0; font:600 clamp(17px,2.2vw,23px)/1.4 "Songti SC",serif }
+    button { font:inherit; color:inherit; cursor:pointer }
+    .control { border:1px solid #73614b; border-radius:4px; padding:5px 11px; min-height:36px; font-size:14px; background:#352c24 }
+    .control:hover,.control[aria-pressed="true"] { background:#514032; border-color:#b7956a }
+    .controls { display:flex; flex-wrap:wrap; gap:6px }
+    button:focus-visible { outline:2px solid #ffe2a5; outline-offset:3px }
+    .frame { position:relative; width:100%; margin:0 auto }
+    .hall { max-width:min(100%,max(550px,calc((100svh - 75px)*1.5))) }
+    .trade { max-width:min(100%,max(550px,calc((100svh - 75px)*1.77778))) }
+    img { display:block; width:100%; height:auto; image-rendering:pixelated }
+    .route { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+    .hotspot { position:absolute; left:51.3889%; top:65.625%; width:33.3333%; height:12.5%; background:transparent; border:0; border-radius:2px }
+    .route text { font:600 17px system-ui,"PingFang SC",sans-serif; stroke:#291f18; stroke-width:4px; paint-order:stroke; stroke-linejoin:round }
+    @media (hover:hover) { .hotspot:hover { background:#f8bd5920; box-shadow:inset 0 0 0 1px #efd4a599 } }
+    .hotspot:focus-visible { background:#f8bd5918 }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="title" aria-live="polite">恶龙酒馆 · 大厅</h1>
+      <div class="controls" id="hallControls">
+        <button class="control" id="guestToggle" type="button" aria-pressed="false" aria-controls="guestRoute">客人动线</button>
+        <button class="control" id="staffToggle" type="button" aria-pressed="false" aria-controls="staffRoute">厨房、楼梯与仓库</button>
+      </div>
+      <button class="control" id="back" type="button" hidden>← 返回大厅</button>
+    </header>
+    <div id="hall" class="frame hall">
+      <img src="management.png" alt="酒馆一楼。客人从右侧街门向左进屋，左手是吧台，直走到客席。厨房在吧台右端的工作区，仓库在远端北墙。左上角的楼梯向画面深处上行。" width="1152" height="768">
+      <svg class="route" viewBox="0 0 1152 768" aria-hidden="true">
+        <defs>
+          <path id="guestWay" d="M1130 445 H925 Q900 445 900 465 V498 M900 445 H726 Q700 445 688 426 L656 381"/>
+          <path id="dishWay" d="M1019 666 Q1008 640 982 640 H900"/>
+          <path id="storeWay" d="M900 640 H373 Q351 640 351 617 V399 Q351 378 331 378 H319 Q303 378 303 358 V232 Q303 214 317 201"/>
+          <path id="stairWay" d="M303 356 H161 Q137 356 137 331 V302"/>
+        </defs>
+        <g id="guestRoute" hidden>
+          <use href="#guestWay" fill="none" stroke="#302319" stroke-width="7" stroke-linecap="round"/>
+          <use href="#guestWay" fill="none" stroke="#ffe3a3" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 6"/>
+          <g fill="#ffe3a3"><circle cx="1088" cy="445" r="5"/><circle cx="900" cy="498" r="5"/><circle cx="656" cy="381" r="5"/>
+            <path d="M1043 445 l11 -6 v12z M900 488 l-6 -10 h12z M746 445 l11 -6 v12z"/>
+            <text x="1068" y="431" text-anchor="end">街门</text><text x="886" y="497" text-anchor="end">柜前</text><text x="640" y="382" text-anchor="end">客席</text></g>
+        </g>
+        <g id="staffRoute" hidden>
+          <g fill="none" stroke-linecap="round"><g stroke="#24231d" stroke-width="7"><use href="#storeWay"/><use href="#stairWay"/><use href="#dishWay"/></g>
+          <g stroke="#b3e5da" stroke-width="3" stroke-dasharray="9 6"><use href="#storeWay"/><use href="#stairWay"/></g><use href="#dishWay" stroke="#b3e5da" stroke-width="4"/></g>
+          <g fill="#c1ede3"><circle cx="1019" cy="666" r="5"/><circle cx="900" cy="640" r="5"/><circle cx="137" cy="302" r="5"/><circle cx="317" cy="201" r="5"/>
+            <text x="1005" y="676" text-anchor="end">厨房取餐</text><text x="887" y="632" text-anchor="end">柜后</text><text x="329" y="216">仓库</text><text x="149" y="321">上二楼</text></g>
+        </g>
+      </svg>
+      <button class="hotspot" id="counter" type="button" aria-label="点击吧台，进入交易视角" title="进入柜台交易视角"></button>
+    </div>
+    <div hidden id="trade" class="frame trade">
+      <img src="../pixel-style-study/trade-counter-right-entry/trade-counter-1536x864.png" alt="从老板的位置看，客人背后是灰泥墙。街门在老板的右手侧墙上，只在最右边露出门框和一线街景。" width="1536" height="864">
+    </div>
+  </main>
+  <script>
+    const hall = document.getElementById('hall');
+    const trade = document.getElementById('trade');
+    const counter = document.getElementById('counter');
+    const back = document.getElementById('back');
+    const hallControls = document.getElementById('hallControls');
+    const title = document.getElementById('title');
+    function setTradeView(open) {
+      hall.hidden = open;
+      hallControls.hidden = open;
+      trade.hidden = !open;
+      back.hidden = !open;
+      title.textContent = open ? '恶龙酒馆 · 柜台' : '恶龙酒馆 · 大厅';
+      (open ? back : counter).focus({preventScroll:true});
+    }
+    counter.addEventListener('click', () => setTradeView(true));
+    back.addEventListener('click', () => setTradeView(false));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !trade.hidden) setTradeView(false);
+    });
+    for (const button of hallControls.querySelectorAll('button')) {
+      const path = document.getElementById(button.getAttribute('aria-controls'));
+      button.addEventListener('click', () => {
+        const visible = path.hasAttribute('hidden');
+        path.toggleAttribute('hidden', !visible);
+        button.setAttribute('aria-pressed', String(visible));
+      });
+    }
+  </script>
+</body>
+</html>

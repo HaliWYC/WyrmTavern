@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>猎人皮甲 · 柜台验货</title>
+<style>
+:root{color-scheme:dark;font:16px/1.45 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#191816;color:#eee5d5}
+*{box-sizing:border-box}
+body{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+main{width:min(944px,100%);margin:0 auto;padding:24px 32px 26px;background:#23211f}
+header,.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+header{padding:2px 0 14px;border-bottom:1px solid #564e43}
+h1{margin:0;font-size:29px;font-weight:650;letter-spacing:.02em}
+h2{margin:0;font-size:18px;font-weight:580}
+p{margin:0}
+.meta,.hint{color:#c7b8a3;font-size:14px}
+.row{margin-top:19px;margin-bottom:9px}
+.action{border:1px solid #77674d;border-radius:4px;background:#383128;font-size:14px;padding:5px 12px}
+.action:hover{background:#55422e}
+button:focus-visible{outline:2px solid #ffe1a2;outline-offset:1px;z-index:2}
+.scroll{overflow-x:auto}
+.work{width:880px}
+.labels,.details{display:grid;grid-template-columns:repeat(3,280px);justify-content:center;text-align:center}
+.labels{padding:0 0 7px}
+.labels div{font-size:16px;font-weight:600;color:#e9dec9}
+.table{position:relative;height:240px;background:#6c4a31 url("../../scene-split/entry-door-backdrop.png") -512px -445px / 1920px 1080px no-repeat;overflow:hidden}
+.cells{position:absolute;left:80px;top:20px;width:720px;height:240px;border-right:1px solid #795033;background-color:#c5a0782e;background-image:linear-gradient(90deg,#754b30b8 1px,transparent 1px),linear-gradient(180deg,#754b30b8 1px,transparent 1px),conic-gradient(#f1cfa00f 25%,transparent 0 50%,#f1cfa00f 0 75%,transparent 0);background-size:40px 40px,40px 40px,80px 80px}
+.spot{position:absolute;top:20px;width:160px;height:200px;background:transparent;padding:0;border:0;border-radius:2px}
+.spot[aria-pressed=true]{outline:1px solid #e3b878;outline-offset:1px}
+.spot img{display:block;width:160px;height:200px;image-rendering:pixelated}
+.details{gap:0}
+.detail{width:260px;justify-self:center;display:grid;place-content:center;min-height:164px;padding:8px 2px;background:#343437}
+canvas{display:block;image-rendering:pixelated}
+.placeholder{font-size:14px;color:#ccbda8;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px}
+.hint{margin-top:9px}.key{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+@media(max-width:943px){main{padding:18px 12px}.meta{font-size:13px}}
+@media(max-width:600px){h1{font-size:24px}header,.row{flex-wrap:wrap}.hint{font-size:13px}}
+</style>
+</head>
+<body>
+<main id="board">
+<header><h1>猎人皮甲</h1><p class="meta">160 × 200 像素 · 每件占 4 × 5 格</p></header>
+<div class="row"><h2>柜台原寸</h2><button id="answer" class="action" type="button">揭晓品相</button></div>
+<div class="scroll" id="strip">
+<div class="work">
+<div id="labels" class="labels" aria-hidden="true"></div>
+<div class="table" id="table"><div class="cells" aria-hidden="true"></div></div>
+<div id="magnifier" hidden>
+<div class="row"><h2 id="detail-title">左肩扣带</h2><span class="meta" id="zoom"></span></div>
+<div class="details" id="details"></div>
+</div>
+</div>
+</div>
+<p id="hint" class="hint">先看哪件扣带快断了，再点皮甲查看左肩。</p>
+<p id="status" class="key" aria-live="polite"></p>
+</main>
+<script>
+'use strict';
+const works=[
+  {file:'intact.png',name:'完好'},
+  {file:'hairline.png',name:'轻微开裂'},
+  {file:'almost-broken.png',name:'快断'}
+];
+const crop={x:28,y:4,width:40,height:40,zoom:6};
+const sheet=new URLSearchParams(location.search).has('sheet');
+const letters=['A','B','C'],starts=[80,360,640];
+const labels=document.getElementById('labels'),table=document.getElementById('table'),
+  details=document.getElementById('details'),magnifier=document.getElementById('magnifier'),
+  answer=document.getElementById('answer'),hint=document.getElementById('hint'),status=document.getElementById('status');
+document.getElementById('zoom').textContent='同一区域 · '+crop.zoom+' 倍';
+const art=works.map(work=>{const image=new Image();image.src=work.file;return image});
+const views=[];
+let order=sheet?[0,1,2]:[2,0,1],revealed=sheet;
+const opened=new Set();
+function redraw(){
+  for(let slot=0;slot<views.length;slot++){
+    const v=views[slot],item=order[slot],show=opened.has(slot)||revealed;
+    v.label.textContent=sheet?works[item].name:letters[slot]+(revealed?' · '+works[item].name:'');
+    v.button.setAttribute('aria-label','查看 '+letters[slot]+' 的左肩扣带');
+    v.button.setAttribute('aria-pressed',String(!sheet&&show));
+    v.image.src=works[item].file;
+    v.canvas.hidden=!show;v.placeholder.hidden=show;v.canvas.setAttribute('aria-label',letters[slot]+' 的左肩扣带特写');
+    if(show){
+      const c=v.canvas.getContext('2d'),w=v.canvas.width,h=v.canvas.height;
+      c.imageSmoothingEnabled=false;c.clearRect(0,0,w,h);
+      c.drawImage(art[item],crop.x,crop.y,crop.width,crop.height,0,0,w,h);
+    }
+  }
+  magnifier.hidden=!revealed&&opened.size===0;
+  if(sheet){hint.hidden=true;answer.hidden=true;return}
+  answer.textContent=revealed?'重新盲测':'揭晓品相';
+  hint.textContent=revealed?'品相已显示。重新盲测会调换三件皮甲的位置。':'先看哪件扣带快断了，再点皮甲查看左肩。';
+}
+function inspect(slot){
+  if(sheet)return;
+  opened.add(slot);redraw();
+  status.textContent='已打开 '+letters[slot]+' 的左肩特写。';
+}
+answer.addEventListener('click',()=>{
+  if(!revealed){revealed=true;status.textContent='A、B、C 的品相已显示。'}
+  else{
+    const previous=order.join('');
+    for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+    if(previous===order.join(''))order.push(order.shift());
+    revealed=false;opened.clear();status.textContent='已调换位置。'
+  }
+  redraw();
+});
+async function start(){
+  answer.disabled=true;
+  const wood=new Image();wood.src='../../scene-split/entry-door-backdrop.png';
+  try{await Promise.all([...art,wood].map(image=>image.decode()))}
+  catch{hint.textContent='图片未能打开，请从项目中的 hunter-armor 目录打开本页。';return}
+  for(let slot=0;slot<order.length;slot++){
+    const label=document.createElement('div');labels.append(label);
+    const button=document.createElement('button');button.type='button';button.className='spot';button.style.left=starts[slot]+'px';
+    button.onclick=()=>inspect(slot);if(sheet)button.tabIndex=-1;
+    const image=document.createElement('img');image.alt='';button.append(image);table.append(button);
+    const detail=document.createElement('div');detail.className='detail';details.append(detail);
+    const canvas=document.createElement('canvas');canvas.width=crop.width*crop.zoom;canvas.height=crop.height*crop.zoom;
+    canvas.setAttribute('role','img');detail.append(canvas);
+    const placeholder=document.createElement('button');placeholder.type='button';placeholder.className='placeholder';
+    placeholder.textContent='查看 '+letters[slot]+' 的左肩';placeholder.onclick=()=>inspect(slot);detail.append(placeholder);
+    views.push({button,image,canvas,label,placeholder});
+  }
+  redraw();
+  await Promise.all(views.map(v=>v.image.decode()));
+  if(!sheet&&window.matchMedia('(max-width:880px)').matches)hint.textContent+=' 横向滑动可看全部三件。';
+  answer.disabled=false;document.body.dataset.ready='true';
+}
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>恶龙酒馆 · 工匠进店试镜</title>
+<style>
+:root{color-scheme:dark;background:#15130f;color:#ebdfc6;font:15px/1.4 system-ui,-apple-system,"PingFang SC",sans-serif}
+*{box-sizing:border-box}body{margin:0}main{min-height:100dvh;display:grid;align-content:center;justify-items:center}#stage{width:min(100%,calc((100dvh - 64px)*16/9));background:#211912}#scene{display:block;width:100%;height:auto;overflow:hidden}.grid-line{fill:none;stroke-width:1.15;shape-rendering:crispEdges}
+footer{min-height:64px;display:flex;gap:18px;align-items:center;justify-content:center}button{padding:7px 16px;border:1px solid #927d54;border-radius:4px;background:#443b29;color:#f1e3ca;font:inherit;cursor:pointer}button:focus-visible{outline:2px solid #efca82;outline-offset:3px}button:disabled{opacity:.65;cursor:wait}#status{color:#cdbda2;font-size:14px}
+@media(max-width:700px){#stage{width:100%}footer{flex-wrap:wrap;gap:10px;padding:10px}}
+</style>
+</head>
+<body>
+<main>
+<div id="stage">
+<svg xmlns="http://www.w3.org/2000/svg" id="scene" viewBox="-160 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">从柜后朝大厅看，工匠从右侧门廊走到柜前</title>
+<desc id="desc">街门有一部分在画面右缘以外，近处的门廊木柱遮住转入大厅的客人。</desc>
+<defs>
+  <clipPath id="counter-edge"><rect x="-160" y="0" width="1920" height="444"/></clipPath>
+  <clipPath id="porch-corner" clipPathUnits="userSpaceOnUse">
+    <path transform="scale(2.5)" d="M-64 0H548.8L548.4 17L547.5 45L547.3 98L547 143H551V177.6H-64Z"/>
+    <path transform="scale(2.5)" d="M671 163V66C676 53 688 43.5 701 43C719.5 42 734.5 57 734.5 77V171.5Z"/>
+  </clipPath>
+</defs>
+<image x="-160" y="0" width="160" height="1080" href="entry-trade-hall-margin.png" style="image-rendering:pixelated"/>
+<g id="architecture"></g>
+<g clip-path="url(#counter-edge)">
+  <g clip-path="url(#porch-corner)">
+    <g transform="scale(2.5)">
+      <g id="guest" visibility="hidden">
+        <image x="-81.4" y="-157.6" width="168" height="168" style="image-rendering:pixelated" href="../pixel-style-study/trade-counter-entrance-aligned/craftsman-512x512.png"/>
+      </g>
+    </g>
+  </g>
+</g>
+<!-- The guest passes behind the near post. Its opaque foot supplies the exact silhouette down to the counter. -->
+<image transform="scale(2.5)" x="543" y="143" width="34" height="35" href="entry-trade-porch-foot.png" style="image-rendering:pixelated"/>
+</svg>
+</div>
+<footer><button id="enter" type="button" disabled>工匠进店</button><span id="status" role="status" aria-live="polite">正在准备柜台。</span></footer>
+</main>
+<script src="entry-trade-counter.js"></script>
+<script src="entry-trade-hall-take.js"></script>
+</body>
+</html>

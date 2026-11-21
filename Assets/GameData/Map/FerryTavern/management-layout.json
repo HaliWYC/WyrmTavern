@@ -1,0 +1,192 @@
+{
+  "width": 1152,
+  "height": 768,
+  "ppu": 64,
+  "cellWidth": 32,
+  "cellHeight": 20,
+  "background": "#211c19",
+  "layers": [
+    { "name": "Flagstone floor", "sortingLayer": "Ground Bottom", "order": 0, "tiles": [
+      {"tile":"paving-a","x":128,"y":276},
+      {"tile":"paving-c","x":256,"y":276},
+      {"tile":"paving-d","x":384,"y":276},
+      {"tile":"paving-b","x":512,"y":276},
+      {"tile":"paving-b","x":640,"y":276},
+      {"tile":"paving-d","x":768,"y":276},
+      {"tile":"paving-c","x":896,"y":276},
+      {"tile":"paving-a","x":1024,"y":276},
+      {"tile":"paving-d","x":128,"y":356},
+      {"tile":"paving-b","x":256,"y":356},
+      {"tile":"paving-a","x":384,"y":356},
+      {"tile":"paving-c","x":512,"y":356},
+      {"tile":"paving-d","x":640,"y":356},
+      {"tile":"paving-a","x":768,"y":356},
+      {"tile":"paving-c","x":896,"y":356},
+      {"tile":"paving-b","x":1024,"y":356},
+      {"tile":"paving-c","x":128,"y":436},
+      {"tile":"paving-a","x":256,"y":436},
+      {"tile":"paving-d","x":384,"y":436},
+      {"tile":"paving-b","x":512,"y":436},
+      {"tile":"paving-d","x":640,"y":436},
+      {"tile":"paving-a","x":768,"y":436},
+      {"tile":"paving-c","x":896,"y":436},
+      {"tile":"paving-b","x":1024,"y":436},
+      {"tile":"paving-b","x":128,"y":516},
+      {"tile":"paving-d","x":256,"y":516},
+      {"tile":"paving-c","x":384,"y":516},
+      {"tile":"paving-a","x":512,"y":516},
+      {"tile":"paving-b","x":640,"y":516},
+      {"tile":"paving-d","x":768,"y":516},
+      {"tile":"paving-c","x":896,"y":516},
+      {"tile":"paving-a","x":1024,"y":516},
+      {"tile":"paving-d","x":128,"y":596},
+      {"tile":"paving-a","x":256,"y":596},
+      {"tile":"paving-c","x":384,"y":596},
+      {"tile":"paving-b","x":512,"y":596},
+      {"tile":"paving-a","x":640,"y":596},
+      {"tile":"paving-c","x":768,"y":596},
+      {"tile":"paving-b","x":896,"y":596},
+      {"tile":"paving-d","x":1024,"y":596},
+      {"tile":"paving-a","x":128,"y":676},
+      {"tile":"paving-b","x":256,"y":676},
+      {"tile":"paving-d","x":384,"y":676},
+      {"tile":"paving-c","x":512,"y":676},
+      {"tile":"paving-b","x":640,"y":676},
+      {"tile":"paving-d","x":768,"y":676},
+      {"tile":"paving-c","x":896,"y":676},
+      {"tile":"paving-a","x":1024,"y":676}
+    ] },
+    { "name": "Window light", "sortingLayer": "Ground Middle", "order": 2, "tiles": [
+      {"tile":"window-light","x":537,"y":257},
+      {"tile":"window-light","x":773,"y":257},
+      {"tile":"window-light","x":990,"y":257}
+    ] },
+    { "name": "North wall", "sortingLayer": "Ground Top", "order": 4, "tiles": [
+      {"tile":"wall-timber","x":96,"y":196},
+      {"tile":"wall-plaster","x":160,"y":196},
+      {"tile":"wall-plaster","x":224,"y":196},
+      {"tile":"wall-timber","x":288,"y":196},
+      {"tile":"wall-plaster","x":352,"y":196},
+      {"tile":"wall-plaster","x":416,"y":196},
+      {"tile":"wall-timber","x":480,"y":196},
+      {"tile":"wall-plaster","x":544,"y":196},
+      {"tile":"wall-plaster","x":608,"y":196},
+      {"tile":"wall-timber","x":672,"y":196},
+      {"tile":"wall-plaster","x":736,"y":196},
+      {"tile":"wall-plaster","x":800,"y":196},
+      {"tile":"wall-timber","x":864,"y":196},
+      {"tile":"wall-plaster","x":928,"y":196},
+      {"tile":"wall-plaster","x":992,"y":196},
+      {"tile":"wall-timber","x":1056,"y":196}
+    ] },
+    { "name": "Windows and lamps", "sortingLayer": "Ground Top", "order": 6, "tiles": [
+      {"tile":"window","x":505,"y":179},
+      {"tile":"window","x":741,"y":179},
+      {"tile":"window","x":958,"y":179},
+      {"tile":"wall-lantern","x":230,"y":155},
+      {"tile":"wall-lantern","x":850,"y":155}
+    ] },
+    { "name": "Side wall cutaways", "sortingLayer": "Ground Top", "order": 8, "tiles": [
+      {"tile":"cutaway-side","x":64,"y":236},
+      {"tile":"cutaway-side","x":1088,"y":236},
+      {"tile":"cutaway-side","x":64,"y":276},
+      {"tile":"cutaway-side","x":1088,"y":276},
+      {"tile":"cutaway-side","x":64,"y":316},
+      {"tile":"cutaway-side","x":1088,"y":316},
+      {"tile":"cutaway-side","x":64,"y":356},
+      {"tile":"cutaway-side","x":1088,"y":356},
+      {"tile":"cutaway-side","x":64,"y":396},
+      {"tile":"cutaway-side","x":1088,"y":396},
+      {"tile":"cutaway-side","x":64,"y":436},
+      {"tile":"cutaway-side","x":64,"y":476},
+      {"tile":"cutaway-side","x":64,"y":516},
+      {"tile":"cutaway-side","x":1088,"y":516},
+      {"tile":"cutaway-side","x":64,"y":556},
+      {"tile":"cutaway-side","x":1088,"y":556},
+      {"tile":"cutaway-side","x":64,"y":596},
+      {"tile":"cutaway-side","x":1088,"y":596},
+      {"tile":"cutaway-side","x":64,"y":636},
+      {"tile":"cutaway-side","x":1088,"y":636},
+      {"tile":"cutaway-side","x":64,"y":676},
+      {"tile":"cutaway-side","x":1088,"y":676}
+    ] },
+    { "name": "Storeroom", "sortingLayer": "Stuff1", "order": 10, "tiles": [
+      {"tile":"service-door","x":317,"y":196},
+      {"tile":"store-sign","x":317,"y":160}
+    ] },
+    { "name": "Upstairs stair flight", "sortingLayer": "Stuff1", "order": 12, "tiles": [
+      {"tile":"stairs-front-flight","x":137,"y":310}
+    ] },
+    { "name": "Contact shadows", "sortingLayer": "Stuff1", "order": 14, "tiles": [
+      {"tile":"shadow-table","x":410,"y":363},
+      {"tile":"shadow-table","x":679,"y":348},
+      {"tile":"shadow-table","x":246,"y":555},
+      {"tile":"shadow-table","x":470,"y":535},
+      {"tile":"shadow-small","x":900,"y":530},
+      {"tile":"shadow-small","x":900,"y":633}
+    ] },
+    { "name": "Tables and benches", "sortingLayer": "Instance", "order": 16, "tiles": [
+      {"tile":"table-set","x":406,"y":360},
+      {"tile":"table-set","x":675,"y":345},
+      {"tile":"table-set","x":242,"y":552},
+      {"tile":"table-set","x":466,"y":532}
+    ] },
+    { "name": "Table settings", "sortingLayer": "Instance", "order": 18, "tiles": [
+      {"tile":"dish-bread","x":395,"y":287},
+      {"tile":"dish-stew","x":664,"y":272},
+      {"tile":"dish-stew","x":231,"y":479},
+      {"tile":"dish-bread","x":455,"y":459},
+      {"tile":"pitcher","x":409,"y":254},
+      {"tile":"pitcher","x":468,"y":433}
+    ] },
+    { "name": "Entrance return wall", "sortingLayer": "Instance", "order": 20, "tiles": [
+      {"tile":"wall-plaster","x":800,"y":407},
+      {"tile":"wall-plaster","x":864,"y":407},
+      {"tile":"wall-timber","x":928,"y":407},
+      {"tile":"wall-plaster","x":992,"y":407},
+      {"tile":"wall-plaster","x":1056,"y":407},
+      {"tile":"timber-post","x":768,"y":407}
+    ] },
+    { "name": "East street doorway", "sortingLayer": "Instance", "order": 22, "tiles": [
+      {"tile":"street-entry-east-cutaway","x":1104,"y":500}
+    ] },
+    { "name": "Trading guest", "sortingLayer": "Instance", "order": 24, "tiles": [
+      {"tile":"veteran","x":900,"y":530}
+    ] },
+    { "name": "Counter modules", "sortingLayer": "Instance", "order": 26, "tiles": [
+      {"tile":"bar-left","x":624,"y":600},
+      {"tile":"bar-middle","x":688,"y":600},
+      {"tile":"bar-bay","x":752,"y":600},
+      {"tile":"bar-bay","x":816,"y":600},
+      {"tile":"bar-middle","x":880,"y":600},
+      {"tile":"bar-right","x":944,"y":600}
+    ] },
+    { "name": "Counter banner frame", "sortingLayer": "Instance", "order": 28, "tiles": [
+      {"tile":"bar-rail-six-metre","x":784,"y":578}
+    ] },
+    { "name": "Innkeeper", "sortingLayer": "Instance", "order": 30, "tiles": [
+      {"tile":"keeper","x":900,"y":633}
+    ] },
+    { "name": "South wall cutaway", "sortingLayer": "Front1", "order": 32, "tiles": [
+      {"tile":"cutaway-front","x":96,"y":689},
+      {"tile":"cutaway-front","x":160,"y":689},
+      {"tile":"cutaway-front","x":224,"y":689},
+      {"tile":"cutaway-front","x":288,"y":689},
+      {"tile":"cutaway-front","x":352,"y":689},
+      {"tile":"cutaway-front","x":416,"y":689},
+      {"tile":"cutaway-front","x":480,"y":689},
+      {"tile":"cutaway-front","x":544,"y":689},
+      {"tile":"cutaway-front","x":608,"y":689},
+      {"tile":"cutaway-front","x":672,"y":689},
+      {"tile":"cutaway-front","x":736,"y":689},
+      {"tile":"cutaway-front","x":800,"y":689},
+      {"tile":"cutaway-front","x":864,"y":689},
+      {"tile":"cutaway-front","x":928,"y":689},
+      {"tile":"cutaway-front","x":992,"y":689},
+      {"tile":"cutaway-front","x":1056,"y":689}
+    ] },
+    { "name": "Kitchen doorway", "sortingLayer": "Front1", "order": 34, "tiles": [
+      {"tile":"kitchen-door-south","x":1020,"y":689}
+    ] }
+  ]
+}

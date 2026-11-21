@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>渡口外景 · 恶龙酒馆</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #eee5ce;
+      background: #1b211e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(1280px, calc(100% - 40px), max(700px, calc(150svh - 240px))); margin: 0 auto; padding: 22px 0; }
+    header, footer, nav { display: flex; align-items: center; gap: 12px; }
+    header { justify-content: space-between; margin: 0 0 14px; }
+    .inn { margin: 0 0 3px; color: #c3af85; font-size: 13px; letter-spacing: .15em; }
+    h1 { margin: 0; font: 600 clamp(22px, 2.7vw, 32px)/1.2 "STIX Two Text", "Songti SC", "SimSun", serif; }
+    h1:focus { outline: none; }
+    button, .route {
+      appearance: none; border: 1px solid #685d45; border-radius: 5px; color: #ede1c6;
+      background: #252b25; padding: 8px 13px; font: inherit; font-size: 14px;
+      line-height: 1.5; text-decoration: none; cursor: pointer;
+    }
+    button[aria-pressed="true"], .route:hover, button:hover { border-color: #c3a166; background: #36392b; }
+    button:focus-visible, .route:focus-visible { outline: 2px solid #f4d89a; outline-offset: 3px; }
+    .stage { position: relative; margin: 0; isolation: isolate; outline: 1px solid #766341; background: #272a22; }
+    .stage img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; }
+    .hotspots { position: absolute; inset: 0; }
+    .hotspot { position: absolute; display: grid; place-items: end center; outline: none; text-decoration: none; }
+    .hotspot::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; border: 2px dashed #ffe3a2;
+      background: #fff2bd17; opacity: 0;
+    }
+    .hotspot span {
+      z-index: 1; pointer-events: none; white-space: nowrap; border-radius: 3px;
+      padding: 3px 8px; font-size: clamp(12px, 1.3vw, 16px); color: #ffedc6; background: #24241bf5; opacity: 0;
+    }
+    .hints .hotspot::before, .hints .hotspot span,
+    .hotspot:focus-visible::before, .hotspot:focus-visible span { opacity: 1; }
+    @media (hover: hover) {
+      .hotspot:hover::before, .hotspot:hover span { opacity: 1; }
+    }
+    footer { margin-top: 13px; flex-wrap: wrap; }
+    footer > span { color: #c4bca9; font-size: 14px; }
+    nav { gap: 8px; flex-wrap: wrap; }
+    .route { display: inline-block; }
+    @media (max-width: 600px) {
+      main { width: calc(100% - 24px); padding: 14px 0 20px; }
+      button, .route { min-height: 44px; }
+      header { margin-bottom: 12px; }
+      footer { align-items: baseline; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p class="inn">恶龙酒馆</p><h1 id="scene-name" tabindex="-1">渡口外景</h1></div>
+      <button id="toggle" type="button" aria-pressed="false" aria-controls="hotspots">显示出入口</button>
+    </header>
+    <figure class="stage" aria-labelledby="scene-name">
+      <img id="art" src="exterior.png" width="1536" height="1024" alt="渡口马车道路旁的两层酒馆，龙招牌旁是正门">
+      <div class="hotspots" id="hotspots"></div>
+    </figure>
+    <footer>
+      <span>可前往</span><nav id="routes" aria-label="当前场景的出入口"></nav>
+    </footer>
+  </main>
+  <script>
+    const scenes = {
+      exterior: {
+        name: '渡口外景', alt: '渡口马车道路旁的两层酒馆，龙招牌旁是正门',
+        exits: [{ to: 'hall', label: '推门进酒馆', rect: [.321, .411, .411, .608] }]
+      },
+      hall: {
+        name: '一楼大厅', alt: '从主门进入酒馆，一楼内有吧台、厨房门与上楼梯',
+        exits: [
+          { to: 'exterior', label: '出门到渡口', rect: [.0716, .415, .1302, .869] },
+          { to: 'kitchen', label: '推门进厨房', rect: [.3164, .1836, .3900, .4521] },
+          { to: 'landing', label: '上楼到梯口', rect: [.8626, .2363, .999, .7324] }
+        ]
+      },
+      kitchen: {
+        name: '厨房', alt: '厨房室内，左后方的门通往大厅',
+        exits: [{ to: 'hall', label: '回到大厅', rect: [.135, .112, .355, .532] }]
+      },
+      landing: {
+        name: '二楼梯口', alt: '二楼梯口，画面左下的楼梯通往一楼',
+        exits: [{ to: 'hall', label: '下楼回大厅', rect: [.045, .811, .348, .986] }]
+      }
+    };
+    const art = document.querySelector('#art');
+    const heading = document.querySelector('#scene-name');
+    const hotspots = document.querySelector('#hotspots');
+    const routes = document.querySelector('#routes');
+    const toggle = document.querySelector('#toggle');
+    const stage = document.querySelector('.stage');
+
+    function routeLink(exit, className) {
+      const link = document.createElement('a');
+      link.className = className;
+      link.href = '#' + exit.to;
+      if (className === 'hotspot') {
+        const [left, top, right, bottom] = exit.rect;
+        link.style.left = left * 100 + '%';
+        link.style.top = top * 100 + '%';
+        link.style.width = (right - left) * 100 + '%';
+        link.style.height = (bottom - top) * 100 + '%';
+        const label = document.createElement('span');
+        label.textContent = exit.label;
+        link.append(label);
+      } else {
+        link.textContent = exit.label;
+      }
+      return link;
+    }
+
+    function render(moveFocus) {
+      const requested = location.hash.slice(1);
+      const key = Object.hasOwn(scenes, requested) ? requested : 'exterior';
+      const scene = scenes[key];
+      art.src = key + '.png';
+      art.alt = scene.alt;
+      heading.textContent = scene.name;
+      document.title = scene.name + ' · 恶龙酒馆';
+      hotspots.replaceChildren(...scene.exits.map(exit => routeLink(exit, 'hotspot')));
+      routes.replaceChildren(...scene.exits.map(exit => routeLink(exit, 'route')));
+      if (moveFocus) heading.focus({ preventScroll: true });
+    }
+
+    toggle.addEventListener('click', () => {
+      const on = stage.classList.toggle('hints');
+      toggle.setAttribute('aria-pressed', String(on));
+      toggle.textContent = on ? '隐藏出入口' : '显示出入口';
+    });
+    window.addEventListener('hashchange', () => render(true));
+    render(false);
+  </script>
+</body>
+</html>

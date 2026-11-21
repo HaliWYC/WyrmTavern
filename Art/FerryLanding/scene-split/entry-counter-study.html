@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>恶龙酒馆 · 门边的交易柜台</title>
+<style>
+:root{color-scheme:light;--paper:#f6f2e9;--ink:#292c25;--muted:#5d6255;--line:#cdc6b7;--green:#34594a;--cell:min(35px,4.25vw);font:16px/1.6 system-ui,-apple-system,"PingFang SC",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}main{max-width:1150px;margin:auto;padding:clamp(22px,4vw,54px) clamp(12px,3vw,42px) 60px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid #615944;padding-bottom:14px}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,"Songti SC","STSong",serif}h1{font-size:clamp(26px,3.7vw,43px);letter-spacing:.03em}h2{font-size:clamp(21px,2.6vw,30px)}h3{font-size:16px}header a{color:var(--green);text-underline-offset:4px}.section-head{margin:27px 0 12px}.section-head p,.notes{color:var(--muted);font-size:14px}
+.controls,.packs,.readouts{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:flex-end}fieldset{display:flex;flex-wrap:wrap;gap:5px;border:0;margin:0;padding:0}legend{font-size:13px;color:var(--muted);padding:0 0 4px}button{font:inherit;cursor:pointer}.chip{font-size:14px;line-height:1.4;border:1px solid var(--line);border-radius:5px;padding:6px 10px;background:#faf8f2;color:var(--ink)}.chip[aria-pressed=true]{border-color:var(--green);background:var(--green);color:white}.chip:focus-visible,.ware:focus-visible{outline:3px solid #e89845;outline-offset:2px;z-index:2}
+.controls{margin:18px 0}.workbench{background:#e9e3d7;border:1px solid var(--line);padding:clamp(8px,2vw,22px);border-radius:8px}.workbench section+section{margin-top:20px}.caption{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}.caption span{font-size:13px;color:#515647}
+.board{position:relative;width:calc(var(--cols)*var(--cell));height:calc(var(--rows)*var(--cell));display:grid;grid-template-columns:repeat(var(--cols),var(--cell));grid-template-rows:repeat(var(--rows),var(--cell));background-color:#4c5141;background-image:linear-gradient(to right,#979981 1px,transparent 1px),linear-gradient(to bottom,#979981 1px,transparent 1px);background-size:var(--cell) var(--cell);outline:1px solid #686e5d;margin:1px}.board.cabinet{background-color:#4f4539;background-image:linear-gradient(to right,#968673 1px,transparent 1px),linear-gradient(to bottom,#968673 1px,transparent 1px)}
+.ware{color:#fff4d5;background:#cdbb8335;border:1px solid #d6c499;position:relative;min-width:0;min-height:0;padding:2px;display:grid;place-items:center;overflow:hidden}.ware img{height:90%;width:90%;object-fit:contain;pointer-events:none}.ware:hover{background:#e7cf7e55}.ware .tag{position:absolute;left:1px;top:1px;font-size:clamp(9px,1.1vw,12px);font-weight:650;line-height:1.35;border-radius:2px;background:#262a22df;padding:1px 3px}.sample{font-family:Georgia,"Songti SC",serif;font-size:clamp(11px,1.6vw,20px);line-height:1.15;text-align:center}.sample small{display:block;font:11px/1.3 system-ui}.room{pointer-events:none;display:grid;place-items:center;border:2px dashed #a8d7b5;background:#5d96782e;color:#e1f2df;text-align:center;font-size:clamp(9px,1.3vw,14px);line-height:1.5}.room small{font-size:.9em}.readouts{gap:6px 14px;font-size:14px;margin-top:14px}.message{color:#3c5d49;font-size:14px;min-height:1.6em}.notes{margin-top:10px} @media(max-width:520px){.controls{gap:10px 16px}.readouts{display:block}.workbench{padding:7px}.section-head{margin-top:22px}}
+.countertop{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px 18px}.tray-group{align-self:flex-end}.tray-group h3{font-size:14px;margin-bottom:6px}.board.tray{background-color:#675940}.ware.compact .sample{font:600 clamp(9px,1.1vw,13px)/1.2 system-ui}.ware.tiny{padding:0}
+</style>
+</head>
+<body>
+<main>
+<header><h1>门边的交易柜台</h1><a href="trade-counter-shared.html">看原来的柜台 ↗</a></header>
+<div class="section-head"><h2>街门、柜台与客席</h2><p>从柜后看，右边是街门，左边是大厅。试着让同一位客人进店、入座，再回到柜前。</p></div>
+<div id="flow-study"></div>
+<div class="section-head"><h2>工匠来货试摆</h2><p>每格 18 × 18 厘米。盔甲按宽 72、长 90 厘米竖放。点货物可在台面和下柜间试挪，淡绿色虚线标出还能放下一件甲的位置。</p></div>
+<div class="controls">
+<fieldset id="table-sizes"><legend>台面</legend></fieldset>
+<fieldset id="cabinet-sizes"><legend>下柜</legend></fieldset>
+<fieldset id="loads"><legend>来货样本</legend></fieldset>
+<fieldset id="tray-choices"><legend>构图对照</legend></fieldset>
+<button class="chip" id="restart" type="button">重新摆货</button>
+</div>
+<div class="workbench">
+<section><div class="caption"><h3>验货台面</h3><span id="table-scale"></span></div><div class="countertop"><div id="table" class="board" role="group" aria-label="台面货物"></div><div id="tray-group" class="tray-group" hidden><h3>同批货物 · 小件托盘</h3><div id="tray" class="board tray" role="group" aria-label="柜边托盘货物"></div></div></div></section>
+<section><div class="caption"><h3>老板的下柜</h3><span id="cabinet-scale"></span></div><div id="cabinet" class="board cabinet" role="group" aria-label="下柜货物"></div></section>
+<div class="readouts"><strong id="fitted"></strong><span id="space"></span></div>
+<p class="message" id="action" role="status"></p>
+</div>
+<p class="notes">木箱是老板原有的存货。第一版按台面上的物品生成本次货单。混装样本从盔甲、长剑、铁盔、修理锤、磨刀石和两包带扣中试摆，杂货占格为估算值。切换选项会重新试摆，带托盘的构图仅供美术比较。</p>
+</main>
+<script src="entry-counter-flow.js"></script>
+<script>
+(() => {
+  const sets = {table:[[9,4],[12,6],[18,6]],cabinet:[[12,6],[18,8],[20,8]]};
+  const mixedGoods = ['sword','helmet','hammer','stone','buckles','buckles'];
+  const loads = [
+    {name:'猎人', types:['armor','antler']},
+    {name:'三件甲', armors:3, extras:['bracer','bracer']},
+    {name:'四件甲', armors:4, extras:['bracer','bracer']},
+    {name:'三甲混装',armors:3,extras:mixedGoods},
+    {name:'四甲混装',armors:4,extras:mixedGoods}
+  ];
+  const config = {table:2,cabinet:1,load:4,tray:0};
+  const byId = id => document.getElementById(id);
+  const btn = (title,fn) => {
+    const el = document.createElement('button');
+    el.type = 'button'; el.textContent = title; el.addEventListener('click',fn);
+    return el;
+  };
+  const chipSets = {};
+  function choices(container,key,labels){
+    chipSets[key] = labels.map((label,index) => {
+      const el = btn(label,() => {config[key]=index; reset();});
+      el.className = 'chip'; byId(container).append(el); return el;
+    });
+  }
+  choices('table-sizes','table',sets.table.map(s=>s.join(' × ')));
+  choices('cabinet-sizes','cabinet',sets.cabinet.map(s=>s.join(' × ')));
+  choices('loads','load',loads.map(l=>l.name));
+  choices('tray-choices','tray',['第一版 · 仅台面','美术对照 · 加 4 × 2 托盘']);
+  let goods = [];
+  const templates = {
+    armor:{name:'盔甲', w:4,h:5,img:'armor'},
+    bracer:{name:'护腕包',w:2,h:2},
+    sword:{name:'长剑',w:2,h:6},
+    helmet:{name:'铁盔',w:2,h:2},
+    hammer:{name:'修理锤',w:2,h:2},
+    stone:{name:'磨刀石',w:2,h:1},
+    buckles:{name:'带扣包',short:'扣',w:1,h:1},
+    antler:{name:'鹿角',w:3,h:2,img:'antler'},
+    chest:{name:'木箱',w:3,h:2,img:'chest'}
+  };
+  const sizes = board => board==='tray' ? [4,2] : sets[board][config[board]];
+  function findSpace(board,w,h){
+    const [cols,rows] = sizes(board);
+    const placed = goods.filter(g=>g.board===board);
+    for(let x=0; x+w<=cols; x++){
+      for(let y=0;y+h<=rows;y++){
+        if(placed.every(g=>x+w<=g.x || x>=g.x+g.w || y+h<=g.y || y>=g.y+g.h))return {x,y};
+      }
+    }
+    return null;
+  }
+  function put(g,board){
+    const where = findSpace(board,g.w,g.h);
+    if(!where) return false;
+    Object.assign(g,{board},where);
+    return true;
+  }
+  function displayForSale(g){
+    return put(g,'table') || (config.tray===1 && put(g,'tray'));
+  }
+  function reset(){
+    const sample=loads[config.load];
+    const load=sample.types || [...Array(sample.armors).fill('armor'),...sample.extras];
+    const counts = {};
+    goods = ['chest',...load].map((type,id)=>{
+      counts[type]=(counts[type]||0)+1;
+      const t=templates[type], n=counts[type];
+      return {...t,id,type,board:null,title:t.name+(load.filter(x=>x===type).length>1?' '+n:'')};
+    });
+    put(goods[0],'cabinet');
+    for(const g of goods.slice(1))displayForSale(g);
+    goods = goods.filter(g=>g.board);
+    for(const [key,chips] of Object.entries(chipSets))
+      chips.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===config[key])));
+    byId('action').textContent=''; render();
+  }
+  function move(g){
+    const intoCabinet=g.board==='table'||g.board==='tray';
+    const moved=intoCabinet ? put(g,'cabinet') : displayForSale(g);
+    if(moved){
+      render(); const next=document.querySelector('[data-good="'+g.id+'"]');
+      if(next)next.focus({preventScroll:true});
+      const boardName={table:'台面',cabinet:'下柜',tray:'托盘'}[g.board];
+      byId('action').textContent=g.title+'已移到'+boardName+'。';
+    }else{
+      const boardName=intoCabinet?'下柜':(config.tray?'台面和托盘':'台面');
+      byId('action').textContent=boardName+'腾不出连续的 '+g.w+' × '+g.h+' 格，'+g.title+'留在原处。';
+    }
+  }
+  function place(el,x,y,w,h){el.style.gridArea=(y+1)+' / '+(x+1)+' / span '+h+' / span '+w;}
+  function render(){
+    byId('tray-group').hidden=!config.tray;
+    byId('tray').replaceChildren();
+    for(const board of config.tray ? ['table','cabinet','tray'] : ['table','cabinet']){
+      const el=byId(board), [cols,rows]=sizes(board);
+      el.replaceChildren();el.style.setProperty('--cols',cols);el.style.setProperty('--rows',rows);
+      if(board!=='tray')byId(board+'-scale').textContent=cols+' × '+rows+' 格'+(board==='table'?' · '+(cols*0.18).toFixed(2)+' × '+(rows*0.18).toFixed(2)+' 米':' · '+(cols*rows)+' 格容量');
+      for(const g of goods.filter(g=>g.board===board)){
+        const title=g.title+'，'+g.w+' × '+g.h+' 格';
+        const b=btn('',()=>move(g)); b.className='ware';b.dataset.good=g.id;
+        b.title=title+'，点击试挪';b.setAttribute('aria-label',b.title);place(b,g.x,g.y,g.w,g.h);
+        if(g.img){
+          const pic=new Image();pic.src='trade-shared-items/'+g.img+'.png';pic.alt='';
+          const tag=document.createElement('span');tag.className='tag';tag.textContent=g.title;
+          b.append(pic,tag);
+        }else{
+          const label=document.createElement('span');label.className='sample'; label.textContent=g.short||g.title;
+          if(g.h===1){b.classList.add('compact');if(g.w===1)b.classList.add('tiny');}
+          else{const dims=document.createElement('small');dims.textContent=g.w+' × '+g.h;label.append(dims);}
+          b.append(label);
+        }
+        el.append(b);
+      }
+      const free=findSpace(board,4,5);
+      if(free){
+        const room=document.createElement('div'); room.className='room';room.innerHTML='<span>可放一件甲<br><small>4 × 5</small></span>';
+        place(room,free.x,free.y,4,5);el.append(room);
+      }
+    }
+    const delivery=goods.slice(1);
+    byId('fitted').textContent='本批 '+delivery.length+' 件 · 台面 '+delivery.filter(g=>g.board==='table').length+' 件'+(config.tray?' · 托盘 '+delivery.filter(g=>g.board==='tray').length+' 件':'')+' · 下柜 '+delivery.filter(g=>g.board==='cabinet').length+' 件';
+    byId('space').textContent=findSpace('table',4,5)?'台面还能竖放一件完整盔甲。':'台面已放不下另一件竖放的完整盔甲。';
+  }
+  byId('restart').addEventListener('click',reset);reset();
+})();
+</script>
+</body>
+</html>
