@@ -17,11 +17,23 @@
 
 两个参考项目对 ScriptableObject 的拼写有差异，例如 `SceneData_SO` 和 `RoomDataSO`。酒馆新增这类配置时统一用 `DataSO` 后缀，类型放系统的 `Data`，实例放 `GameData`。以后出现多处共用的客人、家具或 UI 组件组合时，预制体放 `Assets/Prefabs/<系统>`。素材的文件名被布局 JSON 当作查找键使用，改名时须一并更新配置。
 
+物品代码放 `Assets/Scripts/Item/Data/<一级分类>`。新增同类物品时，在 Unity 用 `Assets > Create > Wyrm Tavern > Items` 创建对应的款式资产，存到 `Assets/GameData/Item/<一级分类>`。给每个款式填一个稳定且唯一的 `definitionId`，再填名称、贴图、占格、参考价和该类特有的配置。`CreateItem(quality)` 从款式建立一件具有独立编号的实物。新分支只有在实物有专属状态时才需要新增 `ItemDetails` 子类。库存、任务、人物和战斗等系统待接入的部分先在对应数据类留注释。现有柜台示例继续读取渡口的布局 JSON。
+
 ## 场景与视角
 
 `Boot` 是 Build Profiles 的启动场景。它加载 `Persistent`，由其中唯一的 `SceneLoadManager` 接管地点。运行时地点通过 Addressables 的本地 `Scenes` 组加载，引用使用 `AssetReference`。游戏切换地点时，管理器先等新场景加载成功并设为活动场景，再卸载旧地点，`Persistent` 随游戏保留。需要离场保存或到场刷新的系统可以订阅 `BeforeSceneUnload` 和 `AfterSceneLoad`。
 
 `Persistent` 中的 `GameManager` 持有当前天数、时段和金币。游戏流程通过 `SetDate` 更新天数和时段，交易结算可调用 `TryAddGold` 和 `TrySpendGold`。`StatusBarView` 只负责显示，场景与交易画面在状态栏下方适配屏幕。顶栏素材放在 `Assets/Art/UI/HUD`，日期与时段靠左，金币靠右，中间留作后续扩展。
+
+角色模板由 `CharacterDefinitionDataSO.CreateCharacter()` 生成独立的 `CharacterDetails`。后续遭遇复用同一个角色和装备实物。角色数据在 `Assets/Scripts/Character/Data`，行动配置用 `BattleActionDataSO`。在 Unity 的 `Assets > Create > Wyrm Tavern` 下可以创建这两类配置。
+
+`Persistent` 中的 `BattleManager` 管理当前战斗。遭遇用 `TryBeginBattle` 交入参战者与其可用行动。本地玩家及权威端 AI 用 `Submit` 提交行动。接入联机时，由服务端把已认证的发送者编号与 `BattleActionRequest` 分开传给 `SubmitFromController`。管理器拥有的 `BattleSession` 统一核对控制权、行动序号和规则，计算扣费、恢复、伤害和伤势，角色实物记录最终值。表现层监听 `ActionResolved` 读取已结算的结果。角色字段与回合效果的时钟见 `Design/恶龙酒馆-人物面板与基础属性草案.txt` 第七至九节。
+
+普通攻击的伤害骰、固定伤害和命中骰修正配在武器款式上。遭遇把实际武器交给 `BattleParticipant`，玩家或 AI 以 `BattleManager.NormalAttackActionId` 申请打击目标部位。`BattleActionResult.NormalAttack` 记录实际骰点、盾和部位甲的抵挡与磨损、扣血前后值。编辑模式下从 `Tools > Wyrm Tavern > Combat > 猎人射击持盾敌人` 可在 Console 对比同一箭有无酒馆情报时的结果。遭遇通过参战者的 `openingIntel`、`cell` 提供开场破绽及格位，选择部位前调用 `GetOpening(targetId)`。主动攻击的 `AttackImpact` 记录破绽消耗、绕甲、伤势和派生反击。主副手及盾按实物传入；遭遇可给普通武器攻击配置 `normalAttackMagicBonus` 作为已知的固定附加法术伤害。
+
+修改战斗结算后，在 Unity 编辑模式运行 `Tools > Wyrm Tavern > Combat > 运行战斗回归测试`。测试使用固定种子和独立遭遇，Console 报告通过的用例与失败断言。批处理可用 `-executeMethod WyrmTavern.Combat.Editor.BattleRegressionSuite.Run`。
+
+遭遇已确认伏击成功时，通过 `TryBeginBattle` 额外传入 `BattleAmbush`。管理器先结算一次普通攻击，再为仍可行动的角色掷先攻。开场战报在 `OpeningAmbush`，先攻骰与固定顺序在 `InitiativeOrder`。编辑器的 `Tools > Wyrm Tavern > Combat > 猎人伏击持盾守卫` 可对照守卫首次行动前的出手次数。
 
 普通游玩过程中不显示悬停文字、按键说明或其他操作提示。操作教学统一放在开发末期接入的教程系统里。
 

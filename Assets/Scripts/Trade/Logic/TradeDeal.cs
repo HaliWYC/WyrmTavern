@@ -119,6 +119,7 @@ namespace WyrmTavern.FerryLanding
             if ((uint)itemIndex >= (uint)items.Length) return false;
             var item = items[itemIndex];
             if (item == null || item.delivered) return false;
+            if (zone == TradeZone.Table && !item.CanTrade) return false;
 
             if ((zone == TradeZone.Cabinet && item.guestItem) || (zone == TradeZone.GuestStock && !item.guestItem))
                 return false;
@@ -289,6 +290,6 @@ namespace WyrmTavern.FerryLanding
         }
 
         private static bool IsOffer(TradeScreenPlan.Item item) =>
-            item != null && !item.delivered && item.Zone == TradeZone.Table && item.price > 0;
+            item != null && item.CanTrade && !item.delivered && item.Zone == TradeZone.Table && item.price > 0;
     }
 }

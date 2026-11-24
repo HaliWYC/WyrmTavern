@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using WyrmTavern.Items;
 
 namespace WyrmTavern.FerryLanding
 {
@@ -42,10 +43,10 @@ namespace WyrmTavern.FerryLanding
             public float endFootX, endFootY, endHeight;
             public float duration, hold;
         }
-        [Serializable] public class Item
+        [Serializable] public class Item : ItemDetails
         {
             public string id, label, src;
-            public int cols, rows, tableCol, tableRow, cabinetCol, cabinetRow, guestCol, guestRow;
+            public int tableCol, tableRow, cabinetCol, cabinetRow, guestCol, guestRow;
             public bool inCabinet, inGuestStock, guestItem;
             public TradeCategory category;
             public int price;
@@ -54,6 +55,8 @@ namespace WyrmTavern.FerryLanding
             [NonSerialized] public int quarterTurns;
             [NonSerialized] public bool flipped;
 
+            public override string InstanceId => id;
+            public override string DisplayName => label;
             public int OccupiedCols => GetOccupiedSize(quarterTurns).x;
             public int OccupiedRows => GetOccupiedSize(quarterTurns).y;
             public TradeZone Zone => inGuestStock ? TradeZone.GuestStock : inCabinet ? TradeZone.Cabinet : TradeZone.Table;
@@ -69,9 +72,6 @@ namespace WyrmTavern.FerryLanding
                 };
                 return new RectInt(origin, GetOccupiedSize(quarterTurns));
             }
-
-            public Vector2Int GetOccupiedSize(int turns) =>
-                (turns & 1) == 0 ? new Vector2Int(cols, rows) : new Vector2Int(rows, cols);
 
             internal void SetPlacement(TradeZone zone, int col, int row)
             {
