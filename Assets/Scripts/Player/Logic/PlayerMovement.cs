@@ -33,7 +33,7 @@ namespace WyrmTavern.Player
 
         public Vector2 Feet => transform.position;
         public bool IsInside { get; private set; }
-        public bool BlocksHallInput => IsInside || SceneLoadManager.BlocksLocationInput ||
+        public bool BlocksHallInput => IsInside || GameManager.MenuBlocksLocationInput || SceneLoadManager.BlocksLocationInput ||
             (tradeView && tradeView.IsViewingTrade);
 
         public void Configure(SpriteRenderer renderer, Sprite[] frames, EntranceTradeView counter,
@@ -53,7 +53,7 @@ namespace WyrmTavern.Player
 
         private void Update()
         {
-            if (SceneLoadManager.BlocksLocationInput || (tradeView && tradeView.IsViewingTrade)) return;
+            if (GameManager.MenuBlocksLocationInput || SceneLoadManager.BlocksLocationInput || (tradeView && tradeView.IsViewingTrade)) return;
             var keyboard = Keyboard.current;
             if (keyboard == null) return;
 

@@ -15,8 +15,8 @@ namespace WyrmTavern.Combat.Editor
                 var guard = c.Character("守卫", constitution: 14);
                 var shield = c.Shield(physical: 2);
                 var chest = c.Armor(ArmorSlot.Torso, physical: 3);
-                c.Start(6, new BattleParticipant(hunter, "party", weapon: c.Weapon(bonus: 1)),
-                    new BattleParticipant(guard, "guard", protection: new BattleProtection(shield, new[] { chest })));
+                c.Start(6, BattleParticipant.ForScriptedLoadout(hunter, "party", weapon: c.Weapon(bonus: 1)),
+                    BattleParticipant.ForScriptedLoadout(guard, "guard", protection: new BattleProtection(shield, new[] { chest })));
                 c.AdvanceTo(hunter);
                 var shot = c.Attack(hunter, guard);
                 c.Equal(20, shot.HitRoll, "自然 20 命中");
@@ -34,7 +34,7 @@ namespace WyrmTavern.Combat.Editor
             {
                 var hunter = c.Character("猎人", strength: 16, perception: 20);
                 var guard = c.Character("守卫");
-                c.Start(20, new BattleParticipant(hunter, "party", weapon: c.Weapon(bonus: 1)),
+                c.Start(20, BattleParticipant.ForScriptedLoadout(hunter, "party", weapon: c.Weapon(bonus: 1)),
                     new BattleParticipant(guard, "guard"));
                 c.AdvanceTo(hunter);
                 var shot = c.Attack(hunter, guard);
@@ -58,8 +58,8 @@ namespace WyrmTavern.Combat.Editor
                 var hunter = c.Character("猎人", strength: 16, perception: 20);
                 var guard = c.Character("守卫", constitution: 14);
                 var shield = c.Shield(physical: 2);
-                c.Start(1, new BattleParticipant(hunter, "party", weapon: c.Weapon(bonus: 1), controllerId: "owner"),
-                    new BattleParticipant(guard, "guard", protection: new BattleProtection(shield)));
+                c.Start(1, BattleParticipant.ForScriptedLoadout(hunter, "party", weapon: c.Weapon(bonus: 1), controllerId: "owner"),
+                    BattleParticipant.ForScriptedLoadout(guard, "guard", protection: new BattleProtection(shield)));
                 c.AdvanceTo(hunter);
                 var manager = c.Manager;
                 int turn = manager.TurnNumber;
@@ -92,7 +92,7 @@ namespace WyrmTavern.Combat.Editor
                 }
                 var hunter = c.Character("猎人", strength: 16, perception: 20);
                 var guard = c.Character("守卫", constitution: 14);
-                c.Start(1, new BattleParticipant(hunter, "party", weapon: c.Weapon(bonus: 200)),
+                c.Start(1, BattleParticipant.ForScriptedLoadout(hunter, "party", weapon: c.Weapon(bonus: 200)),
                     new BattleParticipant(guard, "guard"));
                 c.AdvanceTo(hunter);
                 var shot = c.Attack(hunter, guard);
@@ -113,8 +113,8 @@ namespace WyrmTavern.Combat.Editor
                 var hunter = c.Character("猎人", strength: 16, perception: perception);
                 var guard = c.Character("守卫", dexterity: evasion);
                 var shield = c.Shield(physical: 2);
-                c.Start(seed, new BattleParticipant(hunter, "party", weapon: c.Weapon(bonus: 1, accuracy: accuracy)),
-                    new BattleParticipant(guard, "guard", protection: new BattleProtection(shield)));
+                c.Start(seed, BattleParticipant.ForScriptedLoadout(hunter, "party", weapon: c.Weapon(bonus: 1, accuracy: accuracy)),
+                    BattleParticipant.ForScriptedLoadout(guard, "guard", protection: new BattleProtection(shield)));
                 c.AdvanceTo(hunter);
                 var shot = c.Attack(hunter, guard, part);
                 c.Equal(threshold, shot.HitTargetRoll, "该部位的实际命中门槛");

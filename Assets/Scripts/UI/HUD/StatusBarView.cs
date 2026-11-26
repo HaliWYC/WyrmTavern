@@ -1,3 +1,4 @@
+using System;
 using System.Globalization;
 using UnityEngine;
 using UnityEngine.UI;
@@ -27,17 +28,20 @@ namespace WyrmTavern.UI
         private Text goldText;
         private RectTransform calendarRow;
         private RectTransform treasuryRow;
+        private RectTransform menuButton;
         private Sprite calendarFrame;
         private Sprite treasuryFrame;
         private int lastWidth = -1;
 
         private static float Scale => Mathf.Lerp(.72f, 1f, Mathf.InverseLerp(640f, 1280f, Screen.width));
         public static int Height => Mathf.RoundToInt(LogicalHeight * Scale);
+        internal Font DisplayFont => displayFont;
+        public event Action MenuRequested;
 
         public static StatusBarView Create(Transform parent, Texture2D band, Texture2D calendarPlate,
             Texture2D treasuryPlate, Texture2D icons)
         {
-            var panel = new GameObject("Status Bar", typeof(Canvas), typeof(StatusBarView));
+            var panel = new GameObject("Status Bar", typeof(Canvas), typeof(GraphicRaycaster), typeof(StatusBarView));
             panel.transform.SetParent(parent, false);
             var view = panel.GetComponent<StatusBarView>();
             view.Build(band, calendarPlate, treasuryPlate, icons);
@@ -89,6 +93,23 @@ namespace WyrmTavern.UI
             treasuryFrame = AddPlate(treasuryRow, treasuryPlate);
             AddIcon("Coin icon", treasuryRow, icons, 2);
             goldText = AddText("Gold", treasuryRow, GoldInk);
+            var menuFace = CreateChild<Image>("Character menu", bandRect);
+            menuButton = menuFace.rectTransform;
+            menuButton.anchorMin = menuButton.anchorMax = menuButton.pivot = new Vector2(0f, .5f);
+            menuButton.sizeDelta = new Vector2(82f, ReadoutHeight);
+            menuFace.sprite = calendarFrame;
+            menuFace.type = Image.Type.Sliced;
+            menuFace.raycastTarget = true;
+            var openMenu = menuFace.gameObject.AddComponent<Button>();
+            openMenu.targetGraphic = menuFace;
+            openMenu.navigation = new Navigation { mode = Navigation.Mode.None };
+            openMenu.onClick.AddListener(() => MenuRequested?.Invoke());
+            var menuText = AddText("角色", menuButton, Parchment);
+            menuText.text = "角色";
+            menuText.alignment = TextAnchor.MiddleCenter;
+            menuText.rectTransform.anchorMin = Vector2.zero;
+            menuText.rectTransform.anchorMax = Vector2.one;
+            menuText.rectTransform.offsetMin = menuText.rectTransform.offsetMax = Vector2.zero;
             FitToScreen();
         }
 
@@ -108,10 +129,11 @@ namespace WyrmTavern.UI
         {
             LayoutRebuilder.ForceRebuildLayoutImmediate(calendarRow);
             LayoutRebuilder.ForceRebuildLayoutImmediate(treasuryRow);
-            float requiredWidth = calendarRow.rect.width + treasuryRow.rect.width;
+            float requiredWidth = calendarRow.rect.width + treasuryRow.rect.width + menuButton.rect.width + 8f;
             float availableWidth = Screen.width / canvas.scaleFactor - 2f * OuterInset - 8f;
             float fit = Mathf.Clamp01(availableWidth / requiredWidth);
-            calendarRow.localScale = treasuryRow.localScale = new Vector3(fit, fit, 1f);
+            menuButton.localScale = calendarRow.localScale = treasuryRow.localScale = new Vector3(fit, fit, 1f);
+            menuButton.anchoredPosition = new Vector2(OuterInset + (calendarRow.rect.width + 8f) * fit, 0f);
         }
 
         private static RectTransform CreateRow(string label, Transform parent, bool right)

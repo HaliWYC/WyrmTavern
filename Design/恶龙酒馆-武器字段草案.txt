@@ -10,6 +10,7 @@ definitionId                 稳定的同款编号。用来关联物品定义、
 displayName / spriteRef      显示名、柜台图。需要鉴定的款式可配 appraisalProfileRef 关联整件、局部特写和缺陷线索。
 gridSize / basePrice         默认摆放宽高（交易格）、同款参考价（金币）。实际报价由交易读取品质、状态及买家需求后决定。
 weaponCategory / weaponFamily  前者选近战、远程、魔法之一。后者写剑、锤、弓、弩、法杖等具体种类，方便买家点名求购。附魔保留原分类。
+normalAttackSpecialization    普通物理攻击使用的角色熟练度，例如猎弓选弓。暂时无对应训练的武器留 None。战报分列武器本身的固定值和使用者的熟练加值。
 gripModes                    允许的握法，如单手、双手，或两者均可。左手、右手是实例的实际装备位置。双手握同一件武器时两个格指向同一件。
 maxDurability                该款的基础耐久上限。每件武器有自己的当前耐久。
 grantedActionRefs            这款武器授予的招式或使用动作。允许为空，例如纯粹辅助施放已学法术的媒介。角色已学招式由人物系统提供。

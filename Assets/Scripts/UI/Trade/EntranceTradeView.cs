@@ -274,9 +274,10 @@ namespace WyrmTavern.FerryLanding
 
         private void Update()
         {
-            if (SceneLoadManager.BlocksLocationInput || (player && player.IsInside))
+            if (GameManager.MenuBlocksLocationInput || SceneLoadManager.BlocksLocationInput || (player && player.IsInside))
             {
                 itemDrag?.Cancel();
+                ledger?.CancelPointer();
                 return;
             }
 

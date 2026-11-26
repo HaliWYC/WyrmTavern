@@ -6,7 +6,7 @@ using WyrmTavern.Items;
 
 namespace WyrmTavern.Combat
 {
-    /// <summary>The encounter supplies a character's actual equipment and legal actions at entry.</summary>
+    /// <summary>Authority-owned encounter information. The optional action catalog never grants an ability.</summary>
     public sealed class BattleParticipant
     {
         public CharacterDetails Character { get; }
@@ -15,6 +15,8 @@ namespace WyrmTavern.Combat
         public string ControllerId { get; }
         public IReadOnlyList<BattleActionDataSO> Actions { get; }
         public BattleProtection Protection { get; }
+        private readonly bool explicitProtection;
+        private bool scriptedLoadout;
         public WeaponItemDetails Weapon { get; }
         public WeaponItemDetails OffHandWeapon { get; }
         internal WeaponItemDetails NormalAttackWeapon => Weapon?.WeaponDefinition && Weapon.WeaponDefinition.HasNormalAttack
@@ -39,6 +41,7 @@ namespace WyrmTavern.Combat
             ControllerId = controllerId;
             Actions = actions == null ? Array.Empty<BattleActionDataSO>() :
                 new List<BattleActionDataSO>(actions).AsReadOnly();
+            explicitProtection = protection != null;
             Protection = protection ?? new BattleProtection();
             Weapon = weapon;
             OffHandWeapon = offHandWeapon;
@@ -49,5 +52,54 @@ namespace WyrmTavern.Combat
             NormalAttackMagicBonus = Math.Max(0, normalAttackMagicBonus);
             ResistsSurprise = resistsSurprise;
         }
+
+        // Authored examples can assign gear to a temporary fighter who owns no equipment.
+        // Persistent characters always use their own loadout, including in scripted encounters.
+        public static BattleParticipant ForScriptedLoadout(CharacterDetails character, string teamId,
+            IEnumerable<BattleActionDataSO> actions = null, BattleProtection protection = null,
+            string controllerId = null, WeaponItemDetails weapon = null, Vector2Int? cell = null,
+            WeaponItemDetails offHandWeapon = null, int physicalCounterBonus = 0, int magicCounterBonus = 0,
+            BattleOpeningIntel? openingIntel = null, int normalAttackMagicBonus = 0, bool resistsSurprise = false) =>
+            new BattleParticipant(character, teamId, actions, protection, controllerId, weapon, cell,
+                offHandWeapon, physicalCounterBonus, magicCounterBonus, openingIntel, normalAttackMagicBonus,
+                resistsSurprise) { scriptedLoadout = true };
+
+        internal bool TrySnapshot(out BattleParticipant snapshot, out string reason)
+        {
+            snapshot = null;
+            var equipment = Character.Equipment;
+            if (!equipment.IsValid)
+            {
+                reason = "角色装备实物或装备位无效。";
+                return false;
+            }
+            var main = Weapon;
+            var off = OffHandWeapon;
+            var protection = Protection;
+            if (!scriptedLoadout || !equipment.IsEmpty)
+            {
+                var armor = equipment.GetArmor();
+                if ((main != null && main != equipment.MainHandWeapon) ||
+                    (off != null && off != equipment.OffHandWeapon) ||
+                    (explicitProtection && !protection.Matches(equipment.Shield, armor)))
+                {
+                    reason = "遭遇提供的装备与角色实物不匹配。";
+                    return false;
+                }
+                main = equipment.MainHandWeapon;
+                off = equipment.OffHandWeapon;
+                protection = new BattleProtection(equipment.Shield, armor);
+            }
+            snapshot = new BattleParticipant(Character, TeamId, Actions, protection, ControllerId, main, Cell,
+                off, PhysicalCounterBonus, MagicCounterBonus, OpeningIntel, NormalAttackMagicBonus,
+                ResistsSurprise || Character.Traits.ResistsSurprise);
+            reason = null;
+            return true;
+        }
+
+        internal bool MeetsEquipmentRequirement(SpecializationId required) =>
+            required == SpecializationId.None || (required == SpecializationId.Shield ? Protection.HasShield :
+                Weapon?.WeaponDefinition?.NormalAttackSpecialization == required ||
+                OffHandWeapon?.WeaponDefinition?.NormalAttackSpecialization == required);
     }
 }

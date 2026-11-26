@@ -28,8 +28,8 @@ namespace WyrmTavern.Combat.Editor
             var chest = ScriptableObject.CreateInstance<ArmorDefinitionDataSO>();
             try
             {
-                SetWeapon(bow, WeaponCategory.Ranged, WeaponGrip.TwoHanded, 8, 1);
-                SetWeapon(sword, WeaponCategory.Melee, WeaponGrip.OneHanded, 6, 0);
+                SetWeapon(bow, WeaponCategory.Ranged, WeaponGrip.TwoHanded, 8, 1, SpecializationId.Bow);
+                SetWeapon(sword, WeaponCategory.Melee, WeaponGrip.OneHanded, 6, 0, SpecializationId.Sword);
                 SetProtection(shield, 2);
                 SetProtection(chest, 3);
                 var manager = host.GetComponent<BattleManager>();
@@ -50,10 +50,12 @@ namespace WyrmTavern.Combat.Editor
             }
         }
 
-        internal static void SetWeapon(WeaponDefinitionDataSO weapon, WeaponCategory category, WeaponGrip grip, int sides, int bonus)
+        internal static void SetWeapon(WeaponDefinitionDataSO weapon, WeaponCategory category, WeaponGrip grip, int sides,
+            int bonus, SpecializationId specialization = SpecializationId.None)
         {
             using var settings = new SerializedObject(weapon);
             settings.FindProperty("weaponCategory").intValue = (int)category;
+            settings.FindProperty("normalAttackSpecialization").intValue = (int)specialization;
             settings.FindProperty("gripModes").intValue = (int)grip;
             settings.FindProperty("attackDiceCount").intValue = 1;
             settings.FindProperty("attackDieSides").intValue = sides;
@@ -78,12 +80,15 @@ namespace WyrmTavern.Combat.Editor
             var guard = new CharacterDetails("持盾守卫", new CharacterAttributes(10, 10, 10, 10, veteran ? 30 : 14, 10));
             var shieldItem = (ShieldItemDetails)shield.CreateItem();
             var chestItem = (ArmorItemDetails)chest.CreateItem();
-            var protection = new BattleProtection(shieldItem, new[] { chestItem });
+            if (!hunter.Equipment.TryEquip(CharacterEquipmentSlot.MainHand, (WeaponItemDetails)bow.CreateItem()) ||
+                !guard.Equipment.TryEquip(CharacterEquipmentSlot.OffHand, shieldItem) ||
+                !guard.Equipment.TryEquip(CharacterEquipmentSlot.Torso, chestItem) ||
+                (veteran && !guard.Equipment.TryEquip(CharacterEquipmentSlot.MainHand, (WeaponItemDetails)guardSword.CreateItem())))
+                throw new InvalidOperationException("猎人或守卫的装备位配置无效。");
             var roster = new[] {
-                new BattleParticipant(hunter, "hunter", weapon: (WeaponItemDetails)bow.CreateItem(),
-                    cell: Vector2Int.zero, openingIntel: hasIntel ? new BattleOpeningIntel(guard.InstanceId, BodyPart.Torso) : null),
-                new BattleParticipant(guard, "guard", protection: protection, cell: new Vector2Int(2, 0),
-                    weapon: veteran ? (WeaponItemDetails)guardSword.CreateItem() : null)
+                new BattleParticipant(hunter, "hunter", cell: Vector2Int.zero,
+                    openingIntel: hasIntel ? new BattleOpeningIntel(guard.InstanceId, BodyPart.Torso) : null),
+                new BattleParticipant(guard, "guard", cell: new Vector2Int(2, 0))
             };
 
             if (!manager.TryBeginBattle(roster, out var reason, seed)) throw new InvalidOperationException(reason);
@@ -106,7 +111,7 @@ namespace WyrmTavern.Combat.Editor
             {
                 string confirm = shot.ConfirmationRoll.HasValue ? $"　确认骰 {shot.ConfirmationRoll}" : "";
                 log.AppendLine($"暴击率 {shot.CriticalChancePercent}%　暴击骰 {shot.CriticalRoll}{confirm}　{(shot.Critical ? "暴击" : "普通命中")}");
-                log.AppendLine($"伤害骰 {shot.DamageRolls.Count}d{shot.DieSides} [{string.Join(", ", shot.DamageRolls)}] + 物攻 {shot.PhysicalAttack} + 猎弓加值 {shot.WeaponDamageBonus} = {shot.RawDamage}");
+                log.AppendLine($"伤害骰 {shot.DamageRolls.Count}d{shot.DieSides} [{string.Join(", ", shot.DamageRolls)}] + 物攻 {shot.PhysicalAttack} + 猎弓加值 {shot.WeaponDamageBonus} + 武器熟练 {shot.SpecializationDamageBonus} = {shot.PhysicalRawDamage}");
                 var mitigation = shot.Protection.Value;
                 log.AppendLine($"盾挡 {mitigation.Shield.PhysicalBlocked}，盾后余伤 {shot.RawDamage - mitigation.Shield.PhysicalBlocked}，盾耐久 {mitigation.Shield.DurabilityBefore} → {mitigation.Shield.DurabilityAfter}");
                 string chestAction = shot.ExploitedOpening ? "绕过胸甲" : $"胸甲挡 {mitigation.Armor.PhysicalBlocked}";

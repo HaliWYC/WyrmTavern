@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 8d911eb5fc53571c9c44ee9ec2c51457
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: LXGW WenKai Lite Medium
+  fontNames:
+  - LXGW WenKai Lite Medium
+  fallbackFontReferences: []
+  customCharacters:
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData:
+  assetBundleName:
+  assetBundleVariant:

@@ -54,9 +54,9 @@ namespace WyrmTavern.Combat.Editor
             var shield = test.Shield(physical: 2);
             var armor = test.Armor(ArmorSlot.Torso, physical: 3);
             test.Start(Seed,
-                new BattleParticipant(hunter, "party", weapon: test.Weapon(bonus: hunterDealsDamage ? 1 : -9)),
-                new BattleParticipant(adventurer, "party", weapon: test.Weapon(sides: 4, bonus: bonus, accuracy: accuracy)),
-                new BattleParticipant(guard, "guard", protection: new BattleProtection(shield, new[] { armor })));
+                BattleParticipant.ForScriptedLoadout(hunter, "party", weapon: test.Weapon(bonus: hunterDealsDamage ? 1 : -9)),
+                BattleParticipant.ForScriptedLoadout(adventurer, "party", weapon: test.Weapon(sides: 4, bonus: bonus, accuracy: accuracy)),
+                BattleParticipant.ForScriptedLoadout(guard, "guard", protection: new BattleProtection(shield, new[] { armor })));
 
             test.Expect(test.Manager.GetOpening(guard.InstanceId) == null, "无情报时开场没有破绽");
             var first = test.Attack(hunter, guard);
@@ -137,11 +137,11 @@ namespace WyrmTavern.Combat.Editor
             var armor = test.Armor(slot, physical: 10);
             var markedPart = aim ?? BodyPart.Torso;
             test.Start(Seed,
-                new BattleParticipant(hunter, "party",
+                BattleParticipant.ForScriptedLoadout(hunter, "party",
                     weapon: test.Weapon(sides: 2, bonus: -2, accuracy: accuracy),
                     openingIntel: new BattleOpeningIntel(guard.InstanceId, markedPart)),
                 new BattleParticipant(spare, "party"),
-                new BattleParticipant(guard, "guard", protection: new BattleProtection(shield, new[] { armor })));
+                BattleParticipant.ForScriptedLoadout(guard, "guard", protection: new BattleProtection(shield, new[] { armor })));
 
             var before = test.Manager.GetOpening(guard.InstanceId);
             test.Expect(before?.FromIntel == true && before?.BodyPart == markedPart &&
@@ -171,6 +171,7 @@ namespace WyrmTavern.Combat.Editor
             var companion = test.Character("同行者");
             var guard = test.Character("守卫");
             var strike = test.Action("opening-strike", BattleActionKind.PhysicalDamage, 1);
+            test.Prepare(hunter, strike);
             test.Start(Seed,
                 new BattleParticipant(hunter, "party", actions: new[] { strike },
                     openingIntel: new BattleOpeningIntel(guard.InstanceId, BodyPart.Torso)),
@@ -194,6 +195,8 @@ namespace WyrmTavern.Combat.Editor
             var guard = test.Character("守卫");
             var heal = test.Action("opening-guard-heal", BattleActionKind.Heal, 3, BattleTargetRule.Self, manaCost: 1);
             var strike = test.Action("opening-other-strike", BattleActionKind.PhysicalDamage, 1);
+            test.Prepare(hunter, strike);
+            test.Prepare(guard, heal);
             test.Start(Seed,
                 new BattleParticipant(hunter, "party", actions: new[] { strike },
                     openingIntel: new BattleOpeningIntel(guard.InstanceId, BodyPart.Head)),
@@ -246,9 +249,9 @@ namespace WyrmTavern.Combat.Editor
             var chest = test.Armor(ArmorSlot.Torso, physical: 3);
             var helmet = test.Armor(ArmorSlot.Head, physical: 4);
             test.Start(Seed,
-                new BattleParticipant(hunter, "party", weapon: test.Weapon(bonus: 1)),
-                new BattleParticipant(adventurer, "party", weapon: test.Weapon(sides: 4, bonus: 6)),
-                new BattleParticipant(guard, "guard", protection: new BattleProtection(shield, new[] { chest, helmet })));
+                BattleParticipant.ForScriptedLoadout(hunter, "party", weapon: test.Weapon(bonus: 1)),
+                BattleParticipant.ForScriptedLoadout(adventurer, "party", weapon: test.Weapon(sides: 4, bonus: 6)),
+                BattleParticipant.ForScriptedLoadout(guard, "guard", protection: new BattleProtection(shield, new[] { chest, helmet })));
             test.Attack(hunter, guard);
             test.Attack(adventurer, guard);
             test.Pass(guard);

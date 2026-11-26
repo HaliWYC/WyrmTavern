@@ -69,12 +69,16 @@ namespace WyrmTavern.Combat.Editor
             var guard = new CharacterDetails("守卫", new CharacterAttributes(10, 10, 10, 10, 14, 10));
             var chestItem = (ArmorItemDetails)chest.CreateItem();
             var helmetItem = helmet ? (ArmorItemDetails)helmet.CreateItem() : null;
-            var armor = helmetItem == null ? new[] { chestItem } : new[] { chestItem, helmetItem };
-            var gear = new BattleProtection((ShieldItemDetails)shield.CreateItem(), armor);
+            if (!hunter.Equipment.TryEquip(CharacterEquipmentSlot.MainHand, (WeaponItemDetails)bow.CreateItem()) ||
+                !adventurer.Equipment.TryEquip(CharacterEquipmentSlot.MainHand, (WeaponItemDetails)blade.CreateItem()) ||
+                !guard.Equipment.TryEquip(CharacterEquipmentSlot.OffHand, (ShieldItemDetails)shield.CreateItem()) ||
+                !guard.Equipment.TryEquip(CharacterEquipmentSlot.Torso, chestItem) ||
+                (helmetItem != null && !guard.Equipment.TryEquip(CharacterEquipmentSlot.Head, helmetItem)))
+                throw new InvalidOperationException("参与破绽测试的角色装备有误。");
             var roster = new[] {
-                new BattleParticipant(hunter, "party", weapon: (WeaponItemDetails)bow.CreateItem()),
-                new BattleParticipant(adventurer, "party", weapon: (WeaponItemDetails)blade.CreateItem()),
-                new BattleParticipant(guard, "guard", protection: gear)
+                new BattleParticipant(hunter, "party"),
+                new BattleParticipant(adventurer, "party"),
+                new BattleParticipant(guard, "guard")
             };
             if (!manager.TryBeginBattle(roster, out var reason, Seed)) throw new InvalidOperationException(reason);
             var log = new StringBuilder($"无酒馆情报 · 冒险者武器 1d4 + {blade.AttackDamageBonus} · 种子 {Seed}\n");

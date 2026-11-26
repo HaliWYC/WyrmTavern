@@ -25,11 +25,13 @@
 
 `Persistent` 中的 `GameManager` 持有当前天数、时段和金币。游戏流程通过 `SetDate` 更新天数和时段，交易结算可调用 `TryAddGold` 和 `TrySpendGold`。`StatusBarView` 只负责显示，场景与交易画面在状态栏下方适配屏幕。顶栏素材放在 `Assets/Art/UI/HUD`，日期与时段靠左，金币靠右，中间留作后续扩展。
 
+点击顶栏「角色」或按 Tab 可打开随身菜单。菜单在左上读取同一笔金币，角色页读取 `GameManager.PlayerCharacter`。各页共用 `Assets/Resources/UI/CharacterMenuSkin.asset` 中的羊皮纸、酒馆徽记、半透明九切片边框、中文字库与墨迹材质。新增列表时复用 `Assets/Prefabs/UI/Menu/MenuScrollList.prefab`，每个列表独立裁切、滚动。性格和天赋统一显示为「特性」。
+
 角色模板由 `CharacterDefinitionDataSO.CreateCharacter()` 生成独立的 `CharacterDetails`。后续遭遇复用同一个角色和装备实物。角色数据在 `Assets/Scripts/Character/Data`，行动配置用 `BattleActionDataSO`。在 Unity 的 `Assets > Create > Wyrm Tavern` 下可以创建这两类配置。
 
-`Persistent` 中的 `BattleManager` 管理当前战斗。遭遇用 `TryBeginBattle` 交入参战者与其可用行动。本地玩家及权威端 AI 用 `Submit` 提交行动。接入联机时，由服务端把已认证的发送者编号与 `BattleActionRequest` 分开传给 `SubmitFromController`。管理器拥有的 `BattleSession` 统一核对控制权、行动序号和规则，计算扣费、恢复、伤害和伤势，角色实物记录最终值。表现层监听 `ActionResolved` 读取已结算的结果。角色字段与回合效果的时钟见 `Design/恶龙酒馆-人物面板与基础属性草案.txt` 第七至九节。
+`Persistent` 中的 `BattleManager` 管理当前战斗。每个 `CharacterDetails` 自己保存装备、永久习得的行动与六格准备。遭遇用 `TryBeginBattle` 交入参战者、阵营及控制者；可选行动目录用于解析可信定义。管理器在伏击及先攻前校验角色、装备实物和已准备行动，锁定本场清单。开战失败或战斗结束会释放锁。本地玩家及权威端 AI 用 `Submit` 提交行动。接入联机时，由服务端把已认证的发送者编号与 `BattleActionRequest` 分开传给 `SubmitFromController`。管理器拥有的 `BattleSession` 统一核对控制权、行动序号和规则，计算扣费、恢复、伤害和伤势，角色实物记录最终值。表现层监听 `ActionResolved` 读取已结算的结果。角色字段与回合效果的时钟见 `Design/恶龙酒馆-人物面板与基础属性草案.txt` 第七至十节。
 
-普通攻击的伤害骰、固定伤害和命中骰修正配在武器款式上。遭遇把实际武器交给 `BattleParticipant`，玩家或 AI 以 `BattleManager.NormalAttackActionId` 申请打击目标部位。`BattleActionResult.NormalAttack` 记录实际骰点、盾和部位甲的抵挡与磨损、扣血前后值。编辑模式下从 `Tools > Wyrm Tavern > Combat > 猎人射击持盾敌人` 可在 Console 对比同一箭有无酒馆情报时的结果。遭遇通过参战者的 `openingIntel`、`cell` 提供开场破绽及格位，选择部位前调用 `GetOpening(targetId)`。主动攻击的 `AttackImpact` 记录破绽消耗、绕甲、伤势和派生反击。主副手及盾按实物传入；遭遇可给普通武器攻击配置 `normalAttackMagicBonus` 作为已知的固定附加法术伤害。
+普通攻击的伤害骰、固定伤害和命中骰修正配在武器款式上。角色通过 `Equipment.TryEquip` 穿戴武器，遭遇将角色交给 `BattleParticipant`，玩家或 AI 以 `BattleManager.NormalAttackActionId` 申请打击目标部位。`BattleActionResult.NormalAttack` 记录实际骰点、盾和部位甲的抵挡与磨损、扣血前后值。编辑模式下从 `Tools > Wyrm Tavern > Combat > 猎人射击持盾敌人` 可在 Console 对比同一箭有无酒馆情报时的结果。遭遇通过参战者的 `openingIntel`、`cell` 提供开场破绽及格位，选择部位前调用 `GetOpening(targetId)`。主动攻击的 `AttackImpact` 记录破绽消耗、绕甲、伤势和派生反击。盾甲耐久写回角色穿戴的实物；遭遇可给普通武器攻击配置 `normalAttackMagicBonus` 作为已知的固定附加法术伤害。
 
 修改战斗结算后，在 Unity 编辑模式运行 `Tools > Wyrm Tavern > Combat > 运行战斗回归测试`。测试使用固定种子和独立遭遇，Console 报告通过的用例与失败断言。批处理可用 `-executeMethod WyrmTavern.Combat.Editor.BattleRegressionSuite.Run`。
 

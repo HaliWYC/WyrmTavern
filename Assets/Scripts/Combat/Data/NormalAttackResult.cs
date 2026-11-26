@@ -24,6 +24,11 @@ namespace WyrmTavern.Combat
         public IReadOnlyList<int> DamageRolls { get; internal set; } = Array.Empty<int>();
         public int PhysicalAttack { get; internal set; }
         public int WeaponDamageBonus { get; internal set; }
+        public SpecializationId WeaponSpecialization { get; internal set; }
+        public int SpecializationDamageBonus { get; internal set; }
+        public int SpecializationBonusChancePercent { get; internal set; }
+        public int? SpecializationBonusRoll { get; internal set; }
+        public int ConditionalDamageBonus { get; internal set; }
         public int PhysicalRawDamage { get; internal set; }
         public int MagicRawDamage { get; internal set; }
         public int RawDamage => (int)Math.Min(int.MaxValue, (long)PhysicalRawDamage + MagicRawDamage);

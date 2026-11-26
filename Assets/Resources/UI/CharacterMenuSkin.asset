@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6caafad99afa596d967ab43f8eb7a1b8, type: 3}
+  m_Name: CharacterMenuSkin
+  m_EditorClassIdentifier: 
+  inkFont: {fileID: 12800000, guid: 8d911eb5fc53571c9c44ee9ec2c51457, type: 3}
+  inkMaterial: {fileID: 2100000, guid: 420b8bdded5956c29becdfecc3f64c90, type: 2}
+  scrollListPrefab: {fileID: 11400001, guid: 7df404a3f45d48c3b0296f367645287b, type: 3}
+  parts:
+  - key: Icons/amulet
+    sprite: {fileID: 21300000, guid: ea36a40abf105a299f496638a630cb40, type: 3}
+  - key: Icons/belt
+    sprite: {fileID: 21300000, guid: 02174ef49dd55e5f865cc46444925e1b, type: 3}
+  - key: Icons/boots
+    sprite: {fileID: 21300000, guid: 882d3039f99c50039e437a752f0af2f7, type: 3}
+  - key: Icons/bow
+    sprite: {fileID: 21300000, guid: eee5818b1c6f5f2684d037b7cf9840da, type: 3}
+  - key: Icons/bracelet
+    sprite: {fileID: 21300000, guid: 720e18df2fe45c189d650338b8662c4e, type: 3}
+  - key: Icons/chest
+    sprite: {fileID: 21300000, guid: f36205131d0b5d5d8223be290f0e35ae, type: 3}
+  - key: Icons/coin
+    sprite: {fileID: 21300000, guid: 777051397801587c92633a4843222283, type: 3}
+  - key: Icons/dagger
+    sprite: {fileID: 21300000, guid: 2e55d9ad19fe523eab0fd6d44edc555c, type: 3}
+  - key: Icons/gloves
+    sprite: {fileID: 21300000, guid: a31e6f06eff65106a4d0e8f8da60dcb3, type: 3}
+  - key: Icons/hammer
+    sprite: {fileID: 21300000, guid: daf59f7ab3725ee6a5d53d1e5ec737a3, type: 3}
+  - key: Icons/helmet
+    sprite: {fileID: 21300000, guid: 4a46a0898a685e23a3213ca31ee33819, type: 3}
+  - key: Icons/linked
+    sprite: {fileID: 21300000, guid: 6f2e792e7b2258818602b04be45ab301, type: 3}
+  - key: Icons/ring
+    sprite: {fileID: 21300000, guid: 4cc6b8ccca69533c86493dea4d363680, type: 3}
+  - key: Icons/shield
+    sprite: {fileID: 21300000, guid: 71165469be5455eea6f61a1229eb6e14, type: 3}
+  - key: Icons/spear
+    sprite: {fileID: 21300000, guid: 73c1c687692f50688a5aedf60aedabc2, type: 3}
+  - key: Icons/sword
+    sprite: {fileID: 21300000, guid: c1a70e2fed045d63b8cec7b6a693ae63, type: 3}
+  - key: Icons/trinket
+    sprite: {fileID: 21300000, guid: d4ba4d5f76cf5cb49ff29c98b0051134, type: 3}
+  - key: divider
+    sprite: {fileID: 21300000, guid: 4657ef2013b05885bb4181a8cbbe263c, type: 3}
+  - key: item-row
+    sprite: {fileID: 21300000, guid: 7d8186cfaeee5770a3ffcf3584090d5a, type: 3}
+  - key: meter-fill
+    sprite: {fileID: 21300000, guid: b9b183e26bef5844b43fe133bb24ba50, type: 3}
+  - key: meter-track
+    sprite: {fileID: 21300000, guid: 52b2b634c96550d6912c1cca4cdaa558, type: 3}
+  - key: navigation-band
+    sprite: {fileID: 21300000, guid: 68c06b2ce695503da4d232d7889375fe, type: 3}
+  - key: navigation-selected
+    sprite: {fileID: 21300000, guid: ac98d430f0e55035b1bf55c5e54967b7, type: 3}
+  - key: panel-frame
+    sprite: {fileID: 21300000, guid: b5652cb87ee2537e865d55d797be2c42, type: 3}
+  - key: parchment-background
+    sprite: {fileID: 21300000, guid: 45a8d76a49215c9a9ca4a897295aa070, type: 3}
+  - key: portrait-arthur
+    sprite: {fileID: 21300000, guid: 5d852c612f715350b9cc2182bde68614, type: 3}
+  - key: resource-plate
+    sprite: {fileID: 21300000, guid: 9d6a0e3bb830561a8670eea0cd9449b2, type: 3}
+  - key: scroll-thumb
+    sprite: {fileID: 21300000, guid: 35fae3246d5f55b285fb6343d7caf066, type: 3}
+  - key: scroll-track
+    sprite: {fileID: 21300000, guid: f1c98cefa87355559d6862a6a3a833f4, type: 3}
+  - key: slot-frame
+    sprite: {fileID: 21300000, guid: 92d8defb4fb8510192d06e16b5300129, type: 3}
+  - key: tavern-crest
+    sprite: {fileID: 21300000, guid: 53332aa2ce055702994f9719d329bc36, type: 3}
+  - key: trait-chip
+    sprite: {fileID: 21300000, guid: a455a89f87ce5d24986fb35d4e66278e, type: 3}
+  - key: Icons/fire
+    sprite: {fileID: 21300000, guid: bec700afdff257cc95dd12a2ea4d40d0, type: 3}
+  - key: Icons/frost
+    sprite: {fileID: 21300000, guid: 7cb9cb8946715cae87baecdd977a4675, type: 3}
+  - key: Icons/light
+    sprite: {fileID: 21300000, guid: 4b0b64e3f95355a682aa88756a1d802f, type: 3}
+  - key: Icons/shadow
+    sprite: {fileID: 21300000, guid: 2641940466fb5d90bf60774c410897d9, type: 3}
+  - key: Icons/life
+    sprite: {fileID: 21300000, guid: 0a87398dcdd7552e98bd37dc1f23b626, type: 3}
+  - key: Icons/necromancy
+    sprite: {fileID: 21300000, guid: 987b33c0752b598fbab2a7ceb0b7ce28, type: 3}
+  - key: Icons/metal
+    sprite: {fileID: 21300000, guid: 678a7d478f06509195c2460686462856, type: 3}
+  - key: Icons/corrosion
+    sprite: {fileID: 21300000, guid: af1f1f73eb0e51d698161b37a3f948f4, type: 3}
+  - key: Icons/logging
+    sprite: {fileID: 21300000, guid: 55435a08f2965aa79259e2051764db9e, type: 3}
+  - key: Icons/digging
+    sprite: {fileID: 21300000, guid: 301efddcf0b55907a2806095b1f80319, type: 3}
+  - key: Icons/harvesting
+    sprite: {fileID: 21300000, guid: 36465d1cab985dd48efcc8742097d7f4, type: 3}
+  - key: Icons/smithing
+    sprite: {fileID: 21300000, guid: 81e6b5b8cbef536a881746b48caf0e5f, type: 3}
+  - key: Icons/potionmaking
+    sprite: {fileID: 21300000, guid: 18add0d3ed5d5205b40a7959d92d091a, type: 3}
+  - key: Icons/scrollcrafting
+    sprite: {fileID: 21300000, guid: 036a0992c6df57b382392fd992156af7, type: 3}
+  - key: Icons/appraisal
+    sprite: {fileID: 21300000, guid: d475cce18d1656ae9f539debd87f1f17, type: 3}
+  - key: Icons/cooking
+    sprite: {fileID: 21300000, guid: 1026b520c5795868bdd5799a3df3c21a, type: 3}
+  - key: Icons/trading
+    sprite: {fileID: 21300000, guid: 19a85339bb0a54e682eed1c3cba9b17e, type: 3}

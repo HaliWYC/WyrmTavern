@@ -24,6 +24,10 @@ namespace WyrmTavern.Combat.Editor
         public static void Run()
         {
             var suite = new BattleRegressionSuite();
+            CharacterDataChecks.Run(suite);
+            CharacterLoadoutChecks.Run(suite);
+            BattlePreparationChecks.Run(suite);
+            BattleSpecializationChecks.Run(suite);
             BattleNormalAttackChecks.Run(suite);
             BattleProtectionChecks.Run(suite);
             BattleOpeningChecks.Run(suite);
@@ -87,10 +91,12 @@ namespace WyrmTavern.Combat.Editor
             new(name, new CharacterAttributes(strength, dexterity, intelligence, perception, constitution, willpower), hasTail);
 
         internal WeaponItemDetails Weapon(int sides = 8, int bonus = 0, int diceCount = 1, int accuracy = 0,
-            WeaponGrip grip = WeaponGrip.OneHanded, WeaponCategory category = WeaponCategory.Melee) =>
+            WeaponGrip grip = WeaponGrip.OneHanded, WeaponCategory category = WeaponCategory.Melee,
+            SpecializationId specialization = SpecializationId.None) =>
             (WeaponItemDetails)Definition<WeaponDefinitionDataSO>(
                 ("attackDiceCount", diceCount), ("attackDieSides", sides), ("attackDamageBonus", bonus),
-                ("accuracyModifier", accuracy), ("gripModes", (int)grip), ("weaponCategory", (int)category)).CreateItem();
+                ("accuracyModifier", accuracy), ("gripModes", (int)grip), ("weaponCategory", (int)category),
+                ("normalAttackSpecialization", (int)specialization)).CreateItem();
 
         internal ShieldItemDetails Shield(int physical = 0, int magic = 0, int durability = 100) =>
             (ShieldItemDetails)Definition<ShieldDefinitionDataSO>(("protection.physicalResistance", physical),
@@ -112,7 +118,7 @@ namespace WyrmTavern.Combat.Editor
             return definition;
         }
 
-        private T Definition<T>(params (string name, int value)[] fields) where T : ScriptableObject
+        internal T Definition<T>(params (string name, int value)[] fields) where T : ScriptableObject
         {
             var definition = ScriptableObject.CreateInstance<T>();
             definitions.Add(definition);
@@ -120,6 +126,17 @@ namespace WyrmTavern.Combat.Editor
             foreach (var (name, value) in fields) serialized.FindProperty(name).intValue = value;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             return definition;
+        }
+
+        internal void Prepare(CharacterDetails character, params BattleActionDataSO[] actions)
+        {
+            for (int i = 0; i < actions.Length; i++)
+            {
+                var action = actions[i];
+                if (!character.KnowsAction(action.ActionId))
+                    Expect(character.Knowledge.TryLearn(action.ActionId, action), "测试角色学会 " + action.ActionId);
+                Expect(character.TryPrepareAction(i, action.ActionId), "测试角色准备 " + action.ActionId);
+            }
         }
 
         internal void Start(int seed, params BattleParticipant[] roster)

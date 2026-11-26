@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using UnityEditor;
 using UnityEngine;
@@ -40,6 +42,9 @@ namespace WyrmTavern.Combat.Editor
                 Compare(log, manager, bow, shield, chest, "伏击成功，守卫先攻", 8, true, 1);
                 AppendAlertComparison(log, manager, bow, sword, shield, chest, alert: false);
                 AppendAlertComparison(log, manager, bow, sword, shield, chest, alert: true);
+                HunterAttackExample.SetWeapon(sword, WeaponCategory.Melee, WeaponGrip.OneHanded, 6, 40);
+                AppendAlertComparison(log, manager, bow, sword, shield, chest, alert: true, expectKnockout: true);
+                AppendAlertComparison(log, manager, bow, sword, shield, chest, alert: true, expectKnockout: true, withAdventurer: true);
                 Debug.Log(log.ToString());
             }
             finally
@@ -60,8 +65,8 @@ namespace WyrmTavern.Combat.Editor
             var guard = new CharacterDetails("持盾守卫", new CharacterAttributes(10, 10, 10, 10, 14, 10));
             var roster = new[]
             {
-                new BattleParticipant(hunter, "hunter", weapon: (WeaponItemDetails)bow.CreateItem()),
-                new BattleParticipant(guard, "guard", protection: new BattleProtection((ShieldItemDetails)shield.CreateItem(),
+                BattleParticipant.ForScriptedLoadout(hunter, "hunter", weapon: (WeaponItemDetails)bow.CreateItem()),
+                BattleParticipant.ForScriptedLoadout(guard, "guard", protection: new BattleProtection((ShieldItemDetails)shield.CreateItem(),
                     new[] { (ArmorItemDetails)chest.CreateItem() }))
             };
             log.AppendLine().AppendLine().AppendLine($"{label}（种子 {seed}）");
@@ -83,7 +88,7 @@ namespace WyrmTavern.Combat.Editor
             else if (ambush)
                 throw new InvalidOperationException("成功伏击应记录一次先攻前的额外攻击。");
 
-            AppendInitiative(log, manager, hunter, guard);
+            AppendInitiative(log, manager, roster);
 
             if (manager.CurrentActorId == hunter.InstanceId)
             {
@@ -104,18 +109,27 @@ namespace WyrmTavern.Combat.Editor
         }
 
         private static void AppendAlertComparison(StringBuilder log, BattleManager manager, WeaponDefinitionDataSO bow,
-            WeaponDefinitionDataSO sword, ShieldDefinitionDataSO shield, ArmorDefinitionDataSO chest, bool alert)
+            WeaponDefinitionDataSO sword, ShieldDefinitionDataSO shield, ArmorDefinitionDataSO chest, bool alert,
+            bool expectKnockout = false, bool withAdventurer = false)
         {
             var hunter = new CharacterDetails("猎人", new CharacterAttributes(16, 10, 10, 20, 10, 10));
             var guard = new CharacterDetails("持盾守卫", new CharacterAttributes(10, 10, 10, 10, 30, 10));
-            var roster = new[]
+            var roster = new List<BattleParticipant>
             {
-                new BattleParticipant(hunter, "hunter", weapon: (WeaponItemDetails)bow.CreateItem(), cell: Vector2Int.zero),
-                new BattleParticipant(guard, "guard", weapon: (WeaponItemDetails)sword.CreateItem(), cell: new Vector2Int(2, 0),
+                BattleParticipant.ForScriptedLoadout(hunter, "hunter", weapon: (WeaponItemDetails)bow.CreateItem(), cell: Vector2Int.zero),
+                BattleParticipant.ForScriptedLoadout(guard, "guard", weapon: (WeaponItemDetails)sword.CreateItem(), cell: new Vector2Int(2, 0),
                     protection: new BattleProtection((ShieldItemDetails)shield.CreateItem(), new[] { (ArmorItemDetails)chest.CreateItem() }),
                     resistsSurprise: alert)
             };
-            log.AppendLine().AppendLine().AppendLine($"守卫{(alert ? "有" : "无")}警觉（种子 {AlertComparisonSeed}，双方相距两格）");
+            if (withAdventurer)
+            {
+                var adventurer = new CharacterDetails("冒险者", CharacterAttributes.Baseline);
+                roster.Add(new BattleParticipant(adventurer, "hunter", cell: new Vector2Int(0, 1)));
+            }
+            string title = expectKnockout
+                ? (withAdventurer ? "开场反击击倒猎人 · 冒险者参战" : "开场反击击倒猎人 · 单挑")
+                : $"守卫{(alert ? "有" : "无")}警觉";
+            log.AppendLine().AppendLine().AppendLine($"{title}（种子 {AlertComparisonSeed}，猎人与守卫相距两格）");
             var plan = new BattleAmbush(hunter.InstanceId, guard.InstanceId, BodyPart.Torso);
             if (!manager.TryBeginBattle(roster, plan, out string reason, AlertComparisonSeed))
                 throw new InvalidOperationException(reason);
@@ -128,29 +142,45 @@ namespace WyrmTavern.Combat.Editor
             if (opening.TargetSurprised == alert || (alert ? counter?.Triggered != true : counter != null))
                 throw new InvalidOperationException("警觉与开场反击的结果不符合重放预期。");
             if (counter != null)
-                log.AppendLine($"守卫免受惊，当场判定反击。成功率 {counter.PhysicalChancePercent}%，d200 掷出 {counter.PhysicalRoll}，长剑伤害骰 [{string.Join(", ", counter.DamageRolls)}]，猎人生命 {counter.HitPointsBefore} → {counter.HitPointsAfter}。");
+                log.AppendLine($"守卫免受惊，当场判定反击。成功率 {counter.PhysicalChancePercent}%，d200 掷出 {counter.PhysicalRoll}，长剑伤害骰 [{string.Join(", ", counter.DamageRolls)}]，减伤后为 {counter.DamageAfterDefense} 点，猎人生命 {counter.HitPointsBefore} → {counter.HitPointsAfter}。");
             else
                 log.AppendLine($"守卫受惊，跳过开场反击检定，猎人生命保持 {hunter.CurrentHitPoints}。");
-            AppendInitiative(log, manager, hunter, guard);
 
-            if (manager.Round != 1 || manager.TurnNumber != 1 || manager.CurrentActorId != guard.InstanceId)
-                throw new InvalidOperationException("本组固定骰点应由守卫在第 1 轮首先行动。");
-            foreach (var character in new[] { guard, hunter })
+            if (hunter.IsDown != expectKnockout)
+                throw new InvalidOperationException("猎人倒地状态与重放预期不符。");
+            if (expectKnockout) log.AppendLine($"猎人倒地，长期健康剩余 {hunter.Health}。");
+            if (expectKnockout && !withAdventurer)
             {
+                if (manager.InBattle || manager.WinningTeamId != "guard" || manager.InitiativeOrder.Count != 0)
+                    throw new InvalidOperationException("单挑应在伏击阶段结算守卫胜利。");
+                log.Append("守卫胜利。先攻记录为空，战斗在伏击阶段结束。");
+                return;
+            }
+
+            AppendInitiative(log, manager, roster);
+            if (manager.Round != 1 || manager.TurnNumber != 1 || manager.InitiativeOrder.Count != 2)
+                throw new InvalidOperationException("两名可行动角色应进入第 1 轮。");
+            foreach (var roll in manager.InitiativeOrder)
+            {
+                var character = roster.Single(participant => participant.Character.InstanceId == roll.ActorId).Character;
+                if (manager.Round != 1 || character.IsDown)
+                    throw new InvalidOperationException("第 1 轮的先攻列表中出现了无效行动位。");
                 var result = manager.Submit(new BattleActionRequest(manager.BattleId, manager.TurnNumber,
                     character.InstanceId, null, BattleManager.PassActionId));
                 if (!result.Accepted) throw new InvalidOperationException(result.Reason);
+                log.AppendLine($"第 1 轮，{character.DisplayName}完成等待行动。");
             }
-            log.Append("守卫先、猎人后，双方都已在第 1 轮成功提交正常行动。");
+            if (manager.Round != 2) throw new InvalidOperationException("两名角色完成行动后应进入第 2 轮。");
+            log.Append("第 1 轮正常结束，进入第 2 轮。");
             manager.EndBattle();
         }
 
-        private static void AppendInitiative(StringBuilder log, BattleManager manager, CharacterDetails hunter, CharacterDetails guard)
+        private static void AppendInitiative(StringBuilder log, BattleManager manager, IReadOnlyList<BattleParticipant> roster)
         {
             log.Append("先攻顺序");
             foreach (var roll in manager.InitiativeOrder)
             {
-                string name = roll.ActorId == hunter.InstanceId ? hunter.DisplayName : guard.DisplayName;
+                string name = roster.Single(participant => participant.Character.InstanceId == roll.ActorId).Character.DisplayName;
                 log.Append($"　{name} {roll.DieRoll} + {roll.Bonus} = {roll.Total}");
             }
             log.AppendLine();

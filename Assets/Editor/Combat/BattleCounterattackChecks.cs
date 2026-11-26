@@ -30,10 +30,10 @@ namespace WyrmTavern.Combat.Editor
             var guardShield = c.Shield(physical: 20);
 
             // Seed 146 hits and counters, rolls Torso, and would also pass a second counter roll if one were made.
-            c.Start(146, new BattleParticipant(hunter, "猎人方", weapon: c.Weapon(bonus: 1),
+            c.Start(146, BattleParticipant.ForScriptedLoadout(hunter, "猎人方", weapon: c.Weapon(bonus: 1),
                 protection: new BattleProtection(hunterShield, new[] { hunterArmor }), cell: Vector2Int.zero,
                 physicalCounterBonus: 120),
-                new BattleParticipant(guard, "守卫方", weapon: c.Weapon(sides: 6, bonus: 2),
+                BattleParticipant.ForScriptedLoadout(guard, "守卫方", weapon: c.Weapon(sides: 6, bonus: 2),
                     protection: new BattleProtection(guardShield), cell: new Vector2Int(2, 2),
                     openingIntel: new BattleOpeningIntel(hunter.InstanceId, BodyPart.Torso)));
 
@@ -69,8 +69,8 @@ namespace WyrmTavern.Combat.Editor
         {
             var hunter = c.Character("猎人", strength: 30, perception: 20);
             var guard = c.Character("守卫", dexterity: 30, perception: 30, constitution: 30);
-            c.Start(146, new BattleParticipant(hunter, "猎人方", weapon: c.Weapon(), cell: Vector2Int.zero),
-                new BattleParticipant(guard, "守卫方", weapon: c.Weapon(sides: 6),
+            c.Start(146, BattleParticipant.ForScriptedLoadout(hunter, "猎人方", weapon: c.Weapon(), cell: Vector2Int.zero),
+                BattleParticipant.ForScriptedLoadout(guard, "守卫方", weapon: c.Weapon(sides: 6),
                     protection: new BattleProtection(c.Shield(physical: 20)), cell: Vector2Int.one));
             var attack = c.Attack(hunter, guard);
             c.Equal(0, attack.HitPointsBefore - attack.HitPointsAfter, "正向攻击没有实际伤害");
@@ -88,9 +88,10 @@ namespace WyrmTavern.Combat.Editor
             var striker = c.Character("守卫队友", strength: 30, perception: 25);
             var guard = c.Character("守卫", perception: 30, constitution: 30);
             var strike = c.Action("固定打击", BattleActionKind.PhysicalDamage, 3);
+            c.Prepare(striker, strike);
             c.Start(5, new BattleParticipant(striker, "守卫方", actions: new[] { strike }, cell: Vector2Int.up),
-                new BattleParticipant(hunter, "猎人方", weapon: c.Weapon(), cell: Vector2Int.zero),
-                new BattleParticipant(guard, "守卫方", weapon: c.Weapon(sides: 6),
+                BattleParticipant.ForScriptedLoadout(hunter, "猎人方", weapon: c.Weapon(), cell: Vector2Int.zero),
+                BattleParticipant.ForScriptedLoadout(guard, "守卫方", weapon: c.Weapon(sides: 6),
                     protection: new BattleProtection(c.Shield(physical: 20)), cell: Vector2Int.right));
             c.Equal(-8, c.Use(striker, hunter, strike).HealthDelta, "守卫队友先主动扣血");
             var hit = c.Attack(hunter, guard);
@@ -125,8 +126,8 @@ namespace WyrmTavern.Combat.Editor
             {
                 var hunter = c.Character("猎人", strength: 30, perception: 20);
                 var guard = c.Character("守卫", constitution: sample.Constitution, willpower: sample.Willpower);
-                c.Start(sample.Seed, new BattleParticipant(hunter, "猎人方", weapon: c.Weapon(), cell: Vector2Int.zero),
-                    new BattleParticipant(guard, "守卫方", weapon: c.Weapon(sides: 6), cell: sample.Cell));
+                c.Start(sample.Seed, BattleParticipant.ForScriptedLoadout(hunter, "猎人方", weapon: c.Weapon(), cell: Vector2Int.zero),
+                    BattleParticipant.ForScriptedLoadout(guard, "守卫方", weapon: c.Weapon(sides: 6), cell: sample.Cell));
                 c.AdvanceTo(hunter);
                 var hit = c.Attack(hunter, guard);
                 string label = $"格位 {sample.Cell}，体魄 {sample.Constitution}，意志 {sample.Willpower}，种子 {sample.Seed}";
@@ -145,9 +146,9 @@ namespace WyrmTavern.Combat.Editor
             var ally = c.Character("冒险者", strength: 30, perception: 20);
             var guard = c.Character("守卫", constitution: 30);
             var shield = c.Shield(physical: 20);
-            c.Start(168, new BattleParticipant(hunter, "猎人方", weapon: c.Weapon(bonus: 1), cell: Vector2Int.zero),
-                new BattleParticipant(ally, "猎人方", weapon: c.Weapon(bonus: 1), cell: Vector2Int.up),
-                new BattleParticipant(guard, "守卫方", weapon: c.Weapon(sides: 6),
+            c.Start(168, BattleParticipant.ForScriptedLoadout(hunter, "猎人方", weapon: c.Weapon(bonus: 1), cell: Vector2Int.zero),
+                BattleParticipant.ForScriptedLoadout(ally, "猎人方", weapon: c.Weapon(bonus: 1), cell: Vector2Int.up),
+                BattleParticipant.ForScriptedLoadout(guard, "守卫方", weapon: c.Weapon(sides: 6),
                     protection: new BattleProtection(shield), cell: Vector2Int.right));
             var first = c.Attack(hunter, guard);
             var second = c.Attack(ally, guard);
@@ -169,10 +170,10 @@ namespace WyrmTavern.Combat.Editor
                 var shield = c.Shield(physical: 2, magic: 2);
                 var chest = c.Armor(ArmorSlot.Torso, physical: 3, magic: 3);
                 var boots = c.Armor(ArmorSlot.Feet, magic: 1);
-                c.Start(27, new BattleParticipant(hunter, "猎人方", weapon: c.Weapon(bonus: 1),
+                c.Start(27, BattleParticipant.ForScriptedLoadout(hunter, "猎人方", weapon: c.Weapon(bonus: 1),
                     protection: new BattleProtection(c.Shield(physical: 1, magic: 1), new[] { boots }),
                     normalAttackMagicBonus: 9, cell: Vector2Int.zero),
-                    new BattleParticipant(guard, "守卫方", weapon: c.Weapon(sides: 6, bonus: 2),
+                    BattleParticipant.ForScriptedLoadout(guard, "守卫方", weapon: c.Weapon(sides: 6, bonus: 2),
                         protection: new BattleProtection(shield, new[] { chest }),
                         magicCounterBonus: magicBonus, cell: Vector2Int.right));
 
@@ -199,6 +200,7 @@ namespace WyrmTavern.Combat.Editor
             var hunter = c.Character("猎人", strength: 30);
             var guard = c.Character("守卫", constitution: 19, willpower: 25);
             var spell = c.Action("固定魔法攻击", BattleActionKind.MagicDamage, 6);
+            c.Prepare(hunter, spell);
             c.Start(95, new BattleParticipant(hunter, "猎人方", actions: new[] { spell }, cell: Vector2Int.zero),
                 new BattleParticipant(guard, "守卫方", magicCounterBonus: 5, cell: Vector2Int.right));
             c.AdvanceTo(hunter);
@@ -227,8 +229,9 @@ namespace WyrmTavern.Combat.Editor
                 var mainWeapon = c.Weapon(sides: sample.MainSides, diceCount: sample.MainCount, bonus: 4);
                 var offhand = c.Weapon(sides: sample.OffhandSides, diceCount: sample.OffhandCount, bonus: 7);
                 var buff = c.Action("临时物攻", BattleActionKind.ApplyBuff, 3, BattleTargetRule.Self);
-                c.Start(3, new BattleParticipant(hunter, "猎人方", weapon: c.Weapon(), cell: Vector2Int.zero),
-                    new BattleParticipant(guard, "守卫方", actions: new[] { buff }, weapon: mainWeapon, offHandWeapon: offhand,
+                c.Prepare(guard, buff);
+                c.Start(3, BattleParticipant.ForScriptedLoadout(hunter, "猎人方", weapon: c.Weapon(), cell: Vector2Int.zero),
+                    BattleParticipant.ForScriptedLoadout(guard, "守卫方", actions: new[] { buff }, weapon: mainWeapon, offHandWeapon: offhand,
                         physicalCounterBonus: 2, cell: Vector2Int.right));
                 c.Use(guard, guard, buff);
                 var counter = c.Attack(hunter, guard).Counterattack;
@@ -246,16 +249,16 @@ namespace WyrmTavern.Combat.Editor
         {
             var hunter = c.Character("猎人", strength: 30, perception: 20);
             var guard = c.Character("守卫", constitution: 30);
-            c.Start(3, new BattleParticipant(hunter, "猎人方", weapon: c.Weapon(bonus: 100), cell: Vector2Int.zero),
-                new BattleParticipant(guard, "守卫方", weapon: c.Weapon(sides: 6), cell: Vector2Int.right));
+            c.Start(3, BattleParticipant.ForScriptedLoadout(hunter, "猎人方", weapon: c.Weapon(bonus: 100), cell: Vector2Int.zero),
+                BattleParticipant.ForScriptedLoadout(guard, "守卫方", weapon: c.Weapon(sides: 6), cell: Vector2Int.right));
             var attack = c.Attack(hunter, guard);
             c.Expect(guard.IsDown && attack.Counterattack == null && c.Manager.WinningTeamId == "猎人方",
                 "被主动伤害击倒的一方不能反击");
 
             hunter = c.Character("另一名猎人", strength: 30, perception: 20);
             guard = c.Character("另一名守卫", constitution: 30);
-            c.Start(3, new BattleParticipant(hunter, "猎人方", weapon: c.Weapon(), cell: Vector2Int.zero),
-                new BattleParticipant(guard, "守卫方", weapon: c.Weapon(sides: 6, bonus: 100), cell: Vector2Int.right));
+            c.Start(3, BattleParticipant.ForScriptedLoadout(hunter, "猎人方", weapon: c.Weapon(), cell: Vector2Int.zero),
+                BattleParticipant.ForScriptedLoadout(guard, "守卫方", weapon: c.Weapon(sides: 6, bonus: 100), cell: Vector2Int.right));
             attack = c.Attack(hunter, guard);
             c.Expect(attack.Counterattack?.HitPointsAfter == 0 && hunter.IsDown && hunter.Health == 99,
                 "致倒反击只扣除剩余生命与一次倒地损失");

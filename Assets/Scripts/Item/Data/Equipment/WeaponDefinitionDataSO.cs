@@ -1,4 +1,5 @@
 using UnityEngine;
+using WyrmTavern.Characters;
 
 namespace WyrmTavern.Items
 {
@@ -11,6 +12,8 @@ namespace WyrmTavern.Items
         [SerializeField] private ProjectileMode projectileMode;
         [SerializeField, Min(0)] private int maxCharges;
         [Header("普通物理攻击")]
+        [Tooltip("本款武器的普通攻击使用的熟练度。可选剑、矛、匕首、锤、弓，尚无对应专精的款式选 None。")]
+        [SerializeField] private SpecializationId normalAttackSpecialization;
         [Tooltip("基础伤害骰颗数。0 表示该款式没有物理普攻。")]
         [SerializeField, Range(0, 100)] private int attackDiceCount;
         [SerializeField, Min(2)] private int attackDieSides = 6;
@@ -25,6 +28,8 @@ namespace WyrmTavern.Items
         public WeaponGrip GripModes => gripModes;
         public ProjectileMode ProjectileMode => weaponCategory == WeaponCategory.Ranged ? projectileMode : ProjectileMode.None;
         public int MaxCharges => weaponCategory == WeaponCategory.Magic ? Mathf.Max(0, maxCharges) : 0;
+        public SpecializationId NormalAttackSpecialization => SpecializationRules.IsAttackWeapon(normalAttackSpecialization)
+            ? normalAttackSpecialization : SpecializationId.None;
         public int AttackDiceCount => attackDiceCount;
         public int AttackDieSides => attackDieSides;
         public int AttackDamageBonus => attackDamageBonus;

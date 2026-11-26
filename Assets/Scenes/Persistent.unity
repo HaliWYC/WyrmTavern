@@ -220,6 +220,7 @@ MonoBehaviour:
   calendarPlate: {fileID: 2800000, guid: 69e7d738647c4c1ea48fd084234637b8, type: 3}
   treasuryPlate: {fileID: 2800000, guid: e2ca496def5e4bd29d0f9cca5e2d780a, type: 3}
   statusIcons: {fileID: 2800000, guid: d0a4194a20ce4a18a4321221b828cec9, type: 3}
+  startingCharacter: {fileID: 11400000, guid: 372cb775e25a4c098a3b6839e70facfe, type: 2}
 --- !u!1 &644417519
 GameObject:
   m_ObjectHideFlags: 0

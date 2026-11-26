@@ -81,8 +81,9 @@ namespace WyrmTavern.Combat.Editor
             var shield = c.Shield(physical: 2);
             var chest = c.Armor(ArmorSlot.Torso, physical: 3);
             var action = c.Action("shield-coverage", BattleActionKind.PhysicalDamage, 6);
+            c.Prepare(attacker, action);
             c.Start(1, new BattleParticipant(attacker, "party", actions: new[] { action }),
-                new BattleParticipant(defender, "guard", protection: new BattleProtection(shield, new[] { chest })));
+                BattleParticipant.ForScriptedLoadout(defender, "guard", protection: new BattleProtection(shield, new[] { chest })));
 
             var parts = new[] { BodyPart.Head, BodyPart.Torso, BodyPart.Hands, BodyPart.Feet, BodyPart.Tail };
             foreach (var part in parts)
@@ -104,8 +105,8 @@ namespace WyrmTavern.Combat.Editor
             var defender = c.Character("守卫", willpower: 14);
             var shield = c.Shield(physical: 7);
             var chest = c.Armor(ArmorSlot.Torso, physical: 4, magic: 3);
-            c.Start(1, new BattleParticipant(attacker, "party", weapon: c.Weapon(bonus: 1), normalAttackMagicBonus: 7),
-                new BattleParticipant(defender, "guard", protection: new BattleProtection(shield, new[] { chest })));
+            c.Start(1, BattleParticipant.ForScriptedLoadout(attacker, "party", weapon: c.Weapon(bonus: 1), normalAttackMagicBonus: 7),
+                BattleParticipant.ForScriptedLoadout(defender, "guard", protection: new BattleProtection(shield, new[] { chest })));
 
             c.AdvanceTo(attacker);
             var attack = c.Attack(attacker, defender);
@@ -127,8 +128,8 @@ namespace WyrmTavern.Combat.Editor
             var defender = c.Character("持盾守卫");
             var shield = c.Shield(physical: 1, magic: 1);
             var chest = c.Armor(ArmorSlot.Torso, physical: 4, magic: 4);
-            c.Start(1, new BattleParticipant(attacker, "party", weapon: c.Weapon(bonus: weaponBonus), normalAttackMagicBonus: 7),
-                new BattleParticipant(defender, "guard", protection: new BattleProtection(shield, new[] { chest })));
+            c.Start(1, BattleParticipant.ForScriptedLoadout(attacker, "party", weapon: c.Weapon(bonus: weaponBonus), normalAttackMagicBonus: 7),
+                BattleParticipant.ForScriptedLoadout(defender, "guard", protection: new BattleProtection(shield, new[] { chest })));
 
             c.AdvanceTo(attacker);
             var attack = c.Attack(attacker, defender);
@@ -157,8 +158,9 @@ namespace WyrmTavern.Combat.Editor
             var chest = c.Armor(ArmorSlot.Torso, physical: 4, magic: 4);
             var physical = c.Action("physical-wear", BattleActionKind.PhysicalDamage, physicalBase);
             var magic = c.Action("magic-wear", BattleActionKind.MagicDamage, magicBase);
+            c.Prepare(attacker, physical, magic);
             c.Start(1, new BattleParticipant(attacker, "party", actions: new[] { physical, magic }),
-                new BattleParticipant(defender, "guard", protection: new BattleProtection(shield, new[] { chest })));
+                BattleParticipant.ForScriptedLoadout(defender, "guard", protection: new BattleProtection(shield, new[] { chest })));
 
             c.AdvanceTo(attacker);
             var physicalHit = c.Use(attacker, defender, physical).AttackImpact.Protection.Value;
@@ -178,8 +180,9 @@ namespace WyrmTavern.Combat.Editor
             var shield = c.Shield(physical: 4, durability: 4);
             var chest = c.Armor(ArmorSlot.Torso, physical: 4, durability: 4);
             var action = c.Action("wear-tier", BattleActionKind.PhysicalDamage, 6);
+            c.Prepare(attacker, action);
             c.Start(1, new BattleParticipant(attacker, "party", actions: new[] { action }),
-                new BattleParticipant(defender, "guard", protection: new BattleProtection(shield, new[] { chest })));
+                BattleParticipant.ForScriptedLoadout(defender, "guard", protection: new BattleProtection(shield, new[] { chest })));
 
             var expectedTiers = new[] { 100, 100, 75, 50, 0, 0 };
             var expectedShieldBlocks = new[] { 4, 4, 3, 2, 0 };
@@ -210,8 +213,9 @@ namespace WyrmTavern.Combat.Editor
             var defender = c.Character("守卫");
             var chest = c.Armor(ArmorSlot.Torso, physical: 1, durability: 4);
             var action = c.Action("low-resistance", BattleActionKind.PhysicalDamage, 2);
+            c.Prepare(attacker, action);
             c.Start(1, new BattleParticipant(attacker, "party", actions: new[] { action }),
-                new BattleParticipant(defender, "guard", protection: new BattleProtection(armor: new[] { chest })));
+                BattleParticipant.ForScriptedLoadout(defender, "guard", protection: new BattleProtection(armor: new[] { chest })));
 
             c.AdvanceTo(attacker);
             c.Use(attacker, defender, action);
@@ -231,8 +235,9 @@ namespace WyrmTavern.Combat.Editor
         {
             var attacker = c.Character("冒险者");
             var action = c.Action("fixed-hit", kind, amount);
+            c.Prepare(attacker, action);
             c.Start(1, new BattleParticipant(attacker, "party", actions: new[] { action }),
-                new BattleParticipant(defender, "guard", protection: new BattleProtection(shield, new[] { chest })));
+                BattleParticipant.ForScriptedLoadout(defender, "guard", protection: new BattleProtection(shield, new[] { chest })));
             c.AdvanceTo(attacker);
             return c.Use(attacker, defender, action);
         }

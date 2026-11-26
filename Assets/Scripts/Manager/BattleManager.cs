@@ -9,6 +9,10 @@ namespace WyrmTavern.Combat
     {
         public const string PassActionId = "pass";
         public const string NormalAttackActionId = "normal-attack";
+        public const string BasicAttackActionId = "basic-attack";
+
+        internal static bool IsBuiltInAction(string id) =>
+            id == PassActionId || id == NormalAttackActionId || id == BasicAttackActionId;
 
         [Tooltip("失能时扣的长期健康值。暂用 1 点，可在战斗平衡阶段调整。")]
         [SerializeField, Min(1)] private int knockoutHealthLoss = 1;

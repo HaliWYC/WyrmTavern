@@ -13,6 +13,14 @@ namespace WyrmTavern.Combat
         private readonly HashSet<string> itemIds = new(StringComparer.Ordinal);
         internal bool HasShield => shield != null;
 
+        internal bool Matches(ShieldItemDetails equippedShield, IReadOnlyList<ArmorItemDetails> armor)
+        {
+            if (shield != equippedShield || armorByPart.Count != armor.Count) return false;
+            foreach (var item in armor)
+                if (!armorByPart.ContainsValue(item)) return false;
+            return true;
+        }
+
         public BattleProtection(ShieldItemDetails shield = null, IReadOnlyList<ArmorItemDetails> armor = null)
         {
             this.shield = shield;

@@ -22,6 +22,10 @@ namespace WyrmTavern.Combat.Editor
             suite.Case("无效伏击在改变伤势、生命或装备前被拒绝", CheckInvalidAmbush);
             suite.Case("伏击结果先提交再通知，事件与客户端都不能重复结算", CheckAmbushReplay);
             suite.Case("伏击击倒最后一名敌人，直接结束而不掷先攻", CheckLethalAmbush);
+            suite.Case("单挑时警觉守卫反击击倒猎人，开场即分出胜负",
+                test => CheckLethalOpeningCounter(test, withAlly: false));
+            suite.Case("队友仍站立，警觉反击击倒猎人后由其余角色掷先攻",
+                test => CheckLethalOpeningCounter(test, withAlly: true));
             suite.Case("只有伏击造成了伤害，第一个正常回合不因此判定自然破绽", CheckOpeningDamageDoesNotCountForFirstRound);
         }
 
@@ -210,6 +214,80 @@ namespace WyrmTavern.Combat.Editor
             test.Expect(manager.OpeningAmbush.HasValue, "战斗关闭后仍可读取开场一击结果");
         }
 
+        private static void CheckLethalOpeningCounter(BattleRegressionCase test, bool withAlly)
+        {
+            var duel = CreateDuel(test, guardCanCounter: true, resistsSurprise: true, guardWeaponBonus: 40);
+            var adventurer = withAlly ? test.Character("冒险者") : null;
+            var roster = withAlly
+                ? duel.Roster.Append(new BattleParticipant(adventurer, "party")).ToArray()
+                : duel.Roster;
+            var manager = test.Manager;
+            int openingNotifications = 0;
+            bool committedDuringNotification = false;
+            manager.ActionResolved += result =>
+            {
+                if (result.Request.TurnNumber != 0) return;
+                openingNotifications++;
+                committedDuringNotification = manager.OpeningAmbush?.Attack.NormalAttack == result.NormalAttack &&
+                    duel.Hunter.IsDown && duel.Hunter.Health == 99 && manager.InBattle == withAlly &&
+                    (withAlly
+                        ? manager.CurrentActorId == adventurer.InstanceId && manager.InitiativeOrder.Count == 2
+                        : manager.CurrentActorId == null && manager.InitiativeOrder.Count == 0 && manager.WinningTeamId == "guard");
+            };
+
+            var plan = new BattleAmbush(duel.Hunter.InstanceId, duel.Guard.InstanceId, BodyPart.Torso);
+            test.Expect(manager.TryBeginBattle(roster, plan, out var reason, BattleAmbushExample.AlertComparisonSeed),
+                $"伏击与反击应完成结算。{reason}");
+            test.Expect(manager.OpeningAmbush.HasValue, "即使猎人倒地也保留开场记录");
+            var opening = manager.OpeningAmbush.Value;
+            var shot = opening.Attack.NormalAttack;
+            var counter = shot.Counterattack;
+            test.Expect(!opening.TargetSurprised && shot.Hit && shot.HitRoll == 12, "守卫保有警觉，开场箭按固定骰点命中");
+            test.Equal(-2, opening.Attack.HealthDelta, "开场箭先造成守卫 2 点实际伤害");
+            test.Equal(68, duel.Guard.CurrentHitPoints, "守卫的箭伤保留");
+            test.Equal(99, duel.Shield.Durability.Current, "守卫盾牌磨损 1");
+            test.Equal(96, duel.Armor.Durability.Current, "守卫胸甲磨损 4");
+            test.Expect(counter != null && counter.PhysicalTriggered && counter.PhysicalRoll == 15 &&
+                counter.BodyPart == BodyPart.Torso, "守卫以 d200 的 15 触发躯干反击");
+            test.Expect(counter.DamageRolls.SequenceEqual(new[] { 2 }), "反击伤害骰保持为 2");
+            test.Equal(42, counter.DamageAfterDefense, "测试用长剑加值让开场反击足以击倒猎人");
+            test.Equal(30, counter.HitPointsBefore, "反击前猎人 30 点生命");
+            test.Equal(0, counter.HitPointsAfter, "实际扣血限于猎人剩余生命");
+            test.Expect(duel.Hunter.IsDown && !duel.Hunter.IsDead, "猎人倒地，仍存活");
+            test.Equal(99, duel.Hunter.Health, "倒地只扣一次长期健康");
+            test.Equal(0, test.Injury(duel.Hunter, BodyPart.Torso).InjuryProgress, "反击照常不增加部位伤势");
+            test.Expect(openingNotifications == 1 && committedDuringNotification, "开场反击及随后胜负或先攻都在通知前完成");
+
+            if (!withAlly)
+            {
+                test.Expect(!manager.InBattle && manager.CurrentActorId == null, "单挑时当场结束，无正常行动者");
+                test.Equal("guard", manager.WinningTeamId, "单挑时守卫所在阵营获胜");
+                test.Equal(0, manager.InitiativeOrder.Count, "单挑结束时双方都不掷先攻");
+                return;
+            }
+
+            test.Expect(manager.InBattle && manager.WinningTeamId == null, "冒险者仍可作战，双方未分出胜负");
+            test.Equal(2, manager.InitiativeOrder.Count, "只对仍可作战的两人掷先攻");
+            test.Equal(adventurer.InstanceId, manager.InitiativeOrder[0].ActorId, "冒险者掷得先手");
+            test.Equal(3, manager.InitiativeOrder[0].Total, "冒险者先攻为 3");
+            test.Equal(duel.Guard.InstanceId, manager.InitiativeOrder[1].ActorId, "守卫排在冒险者之后");
+            test.Equal(1, manager.InitiativeOrder[1].Total, "守卫先攻为 1");
+            test.Equal(1, manager.Round, "正常进入第 1 轮");
+            test.Equal(1, manager.TurnNumber, "猎人倒地不额外占用首轮行动位");
+            test.Equal(adventurer.InstanceId, manager.CurrentActorId, "第 1 轮从冒险者开始");
+            var hunterPass = new BattleActionRequest(manager.BattleId, manager.TurnNumber, duel.Hunter.InstanceId,
+                null, BattleManager.PassActionId);
+            test.Expect(!manager.Submit(hunterPass).Accepted && manager.TurnNumber == 1, "倒地猎人不能抢占当前行动位");
+            test.Pass(adventurer);
+            test.Equal(duel.Guard.InstanceId, manager.CurrentActorId, "冒险者之后正常轮到守卫");
+            test.Equal(1, manager.Round, "守卫仍在第 1 轮");
+            test.Equal(2, manager.TurnNumber, "守卫占用第 2 个普通行动位");
+            test.Pass(duel.Guard);
+            test.Equal(2, manager.Round, "剩余双方各行动一次后进入第 2 轮");
+            test.Equal(3, manager.TurnNumber, "首轮仅使用两个正常行动位");
+            test.Equal(adventurer.InstanceId, manager.CurrentActorId, "第 2 轮仍按既定先攻");
+        }
+
         private static void CheckOpeningDamageDoesNotCountForFirstRound(BattleRegressionCase test)
         {
             var duel = CreateDuel(test);
@@ -232,18 +310,18 @@ namespace WyrmTavern.Combat.Editor
         }
 
         private static Duel CreateDuel(BattleRegressionCase test, int weaponBonus = 1, bool guardCanCounter = false,
-            bool resistsSurprise = false, string controllerId = null)
+            bool resistsSurprise = false, string controllerId = null, int guardWeaponBonus = 0)
         {
             var hunter = test.Character("猎人", strength: 16, perception: 20);
             var guard = test.Character("持盾守卫", constitution: guardCanCounter ? 30 : 14);
             var bow = test.Weapon(bonus: weaponBonus, grip: WeaponGrip.TwoHanded, category: WeaponCategory.Ranged);
-            var sword = guardCanCounter ? test.Weapon(sides: 6) : null;
+            var sword = guardCanCounter ? test.Weapon(sides: 6, bonus: guardWeaponBonus) : null;
             var shield = test.Shield(physical: 2);
             var armor = test.Armor(ArmorSlot.Torso, physical: 3);
             var roster = new[]
             {
-                new BattleParticipant(hunter, "party", weapon: bow, cell: Vector2Int.zero, controllerId: controllerId),
-                new BattleParticipant(guard, "guard", weapon: sword, cell: new Vector2Int(2, 0), resistsSurprise: resistsSurprise,
+                BattleParticipant.ForScriptedLoadout(hunter, "party", weapon: bow, cell: Vector2Int.zero, controllerId: controllerId),
+                BattleParticipant.ForScriptedLoadout(guard, "guard", weapon: sword, cell: new Vector2Int(2, 0), resistsSurprise: resistsSurprise,
                     protection: new BattleProtection(shield, new[] { armor }))
             };
             return new Duel(hunter, guard, shield, armor, roster);
