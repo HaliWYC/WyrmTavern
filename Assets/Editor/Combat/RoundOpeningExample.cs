@@ -30,7 +30,7 @@ namespace WyrmTavern.Combat.Editor
             var helmet = ScriptableObject.CreateInstance<ArmorDefinitionDataSO>();
             try
             {
-                HunterAttackExample.SetWeapon(bow, WeaponCategory.Ranged, WeaponGrip.TwoHanded, 8, 1);
+                HunterAttackExample.SetWeapon(bow, WeaponCategory.Ranged, WeaponGrip.OneHanded, 8, 1, bowKind: BowKind.Longbow);
                 HunterAttackExample.SetProtection(shield, 2);
                 HunterAttackExample.SetProtection(chest, 3);
                 HunterAttackExample.SetProtection(helmet, 4, ArmorSlot.Head);
@@ -69,12 +69,13 @@ namespace WyrmTavern.Combat.Editor
             var guard = new CharacterDetails("守卫", new CharacterAttributes(10, 10, 10, 10, 14, 10));
             var chestItem = (ArmorItemDetails)chest.CreateItem();
             var helmetItem = helmet ? (ArmorItemDetails)helmet.CreateItem() : null;
-            if (!hunter.Equipment.TryEquip(CharacterEquipmentSlot.MainHand, (WeaponItemDetails)bow.CreateItem()) ||
+            if (!hunter.Equipment.TryEquip(CharacterEquipmentSlot.OffHand, (WeaponItemDetails)bow.CreateItem()) ||
                 !adventurer.Equipment.TryEquip(CharacterEquipmentSlot.MainHand, (WeaponItemDetails)blade.CreateItem()) ||
                 !guard.Equipment.TryEquip(CharacterEquipmentSlot.OffHand, (ShieldItemDetails)shield.CreateItem()) ||
                 !guard.Equipment.TryEquip(CharacterEquipmentSlot.Torso, chestItem) ||
                 (helmetItem != null && !guard.Equipment.TryEquip(CharacterEquipmentSlot.Head, helmetItem)))
                 throw new InvalidOperationException("参与破绽测试的角色装备有误。");
+            HunterAttackExample.LoadQuiver(hunter, 2);
             var roster = new[] {
                 new BattleParticipant(hunter, "party"),
                 new BattleParticipant(adventurer, "party"),

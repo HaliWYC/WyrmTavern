@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a475fd2fe90e458384935110a906115c, type: 3}
+  m_Name: GuardShield
+  m_EditorClassIdentifier:
+  definitionId: expedition.guard-shield
+  displayName: 包铁木盾
+  sprite: {fileID: 21300000, guid: 71165469be5455eea6f61a1229eb6e14, type: 3}
+  defaultQuality: 0
+  defaultQualityScore: 50
+  gridSize: {x: 3, y: 4}
+  basePrice: 18
+  weightGrams: 5000
+  shieldFamily: ironbound
+  protection:
+    physicalResistance: 2
+    magicResistance: 0

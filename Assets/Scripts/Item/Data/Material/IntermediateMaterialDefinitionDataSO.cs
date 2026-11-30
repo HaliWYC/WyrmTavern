@@ -19,6 +19,6 @@ namespace WyrmTavern.Items
         public override ItemBranch Branch => ItemBranch.IntermediateMaterial;
         public IntermediateMaterialKind ProductKind => productKind;
 
-        // Refining and crafting will fold ingredient purity or freshness into the finished item's Quality.
+        // Refining and crafting will fold ingredient purity or freshness into the finished item's QualityScore.
     }
 }

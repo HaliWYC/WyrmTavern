@@ -10,6 +10,7 @@ namespace WyrmTavern.Items
         [SerializeField] private string weaponFamily;
         [SerializeField] private WeaponGrip gripModes = WeaponGrip.OneHanded;
         [SerializeField] private ProjectileMode projectileMode;
+        [SerializeField, Tooltip("远程武器属于长弓或短弓时选择对应款式。两者使用相同的左手装备格。")] private BowKind bowKind;
         [SerializeField, Min(0)] private int maxCharges;
         [Header("普通物理攻击")]
         [Tooltip("本款武器的普通攻击使用的熟练度。可选剑、矛、匕首、锤、弓，尚无对应专精的款式选 None。")]
@@ -27,6 +28,8 @@ namespace WyrmTavern.Items
         public string WeaponFamily => weaponFamily;
         public WeaponGrip GripModes => gripModes;
         public ProjectileMode ProjectileMode => weaponCategory == WeaponCategory.Ranged ? projectileMode : ProjectileMode.None;
+        public BowKind BowKind => weaponCategory == WeaponCategory.Ranged ? bowKind : BowKind.None;
+        public bool IsBow => BowKind == BowKind.Longbow || BowKind == BowKind.Shortbow;
         public int MaxCharges => weaponCategory == WeaponCategory.Magic ? Mathf.Max(0, maxCharges) : 0;
         public SpecializationId NormalAttackSpecialization => SpecializationRules.IsAttackWeapon(normalAttackSpecialization)
             ? normalAttackSpecialization : SpecializationId.None;

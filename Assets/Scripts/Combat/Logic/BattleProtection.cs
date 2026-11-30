@@ -103,12 +103,13 @@ namespace WyrmTavern.Combat
         {
             var durability = item.Durability;
             int before = durability.Current;
-            int percent = ProtectionPercent(before, durability.Max);
+            int percent = ProtectionValues.PercentAt(durability);
             if (mode == HitMode.Opening && item is ArmorItemDetails)
                 return new BattleEquipmentBlock(item, 0, 0, before, percent, percent);
 
-            int blockedPhysical = Math.Min(physical, CurrentResistance(resistance.PhysicalResistance, percent));
-            int blockedMagic = Math.Min(magic, CurrentResistance(resistance.MagicResistance, percent));
+            var current = resistance.AtPercent(percent);
+            int blockedPhysical = Math.Min(physical, current.PhysicalResistance);
+            int blockedMagic = Math.Min(magic, current.MagicResistance);
             int extraWear = 0;
             // 本次两种分量均使用受击前档位。跨档只影响下一击，混伤只扣一次基础耐久。
             if (mode != HitMode.Counterattack && (blockedPhysical > 0 || blockedMagic > 0))
@@ -128,7 +129,7 @@ namespace WyrmTavern.Combat
             physical -= blockedPhysical;
             magic -= blockedMagic;
             return new BattleEquipmentBlock(item, blockedPhysical, blockedMagic, before, percent,
-                ProtectionPercent(durability.Current, durability.Max), extraWear);
+                ProtectionValues.PercentAt(durability), extraWear);
         }
 
         private static long ArmorBreakWear(long physicalWear, long magicWear, CharacterAttributes attacker)
@@ -145,19 +146,6 @@ namespace WyrmTavern.Combat
         {
             int steps = Math.Clamp(score, 20, 30) - 20;
             return steps * (steps + 10);
-        }
-
-        private static int ProtectionPercent(int remaining, int maximum)
-        {
-            if (remaining == 0) return 0;
-            if (remaining * 2L > maximum) return 100;
-            return remaining * 4L > maximum ? 75 : 50;
-        }
-
-        private static int CurrentResistance(int intactResistance, int percent)
-        {
-            if (percent == 0 || intactResistance == 0) return 0;
-            return Math.Max(1, (int)((long)intactResistance * percent / 100));
         }
     }
 }

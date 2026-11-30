@@ -213,19 +213,35 @@ namespace WyrmTavern.Combat
 
             bool surprised = !target.participant.ResistsSurprise;
             var timing = surprised ? AttackTiming.AmbushAgainstSurprisedTarget : AttackTiming.Ambush;
+            if (!TrySpendAmmunition(actor, actor.participant.NormalAttackWeapon.WeaponDefinition.IsBow,
+                ambush.ArrowDefinitionId, out var arrow, out reason)) return false;
             var shot = ResolveNormalAttack(actor, target, partIndex, ambush.BodyPart, knockoutHealthLoss, woundThreshold, timing);
+            shot.ArrowSpent = arrow;
             var request = new BattleActionRequest(Id, 0, ambush.AttackerId, ambush.TargetId,
-                BattleManager.NormalAttackActionId, ambush.BodyPart);
+                BattleManager.NormalAttackActionId, ambush.BodyPart, ambush.ArrowDefinitionId);
             var result = new BattleActionResult(request, true, null, shot.HitPointsAfter - shot.HitPointsBefore, attackImpact: shot);
             OpeningAmbush = new BattleAmbushResult(result, surprised);
             reason = null;
             return true;
         }
 
-        private static bool HasNormalAttack(Seat actor)
+        private static bool HasNormalAttack(Seat actor) => actor.participant.NormalAttackWeapon != null;
+
+        private static bool TrySpendAmmunition(Seat actor, bool shootsBow, string requestedArrow,
+            out BattleArrowSpent? spent, out string reason)
         {
-            var weapon = actor.participant.NormalAttackWeapon;
-            return weapon != null && weapon.WeaponDefinition && weapon.WeaponDefinition.HasNormalAttack;
+            spent = null;
+            reason = null;
+            if (!shootsBow)
+            {
+                if (requestedArrow == null) return true;
+                reason = "此行动无法使用箭矢。";
+                return false;
+            }
+            var quiver = actor.Character.Equipment.Quiver;
+            if (BattleArrowSpent.TrySpend(quiver, requestedArrow, out spent)) return true;
+            reason = quiver == null ? "射击需要装备箭袋。" : quiver.Count == 0 ? "箭袋已空。" : "所选箭种已用完。";
+            return false;
         }
 
         private void RollInitiative(IReadOnlyList<Seat> roster)
@@ -243,7 +259,8 @@ namespace WyrmTavern.Combat
         private static int HandsUsed(WeaponItemDetails weapon)
         {
             if (weapon == null) return 0;
-            return weapon.WeaponDefinition.GripModes == WeaponGrip.TwoHanded ? 2 : 1;
+            var definition = weapon.WeaponDefinition;
+            return !definition.IsBow && definition.GripModes == WeaponGrip.TwoHanded ? 2 : 1;
         }
 
         internal BattleOpening? GetOpening(string targetId) => openings?.Get(targetId);
@@ -279,7 +296,7 @@ namespace WyrmTavern.Combat
                 return Reject("该请求方无权操作当前行动角色。");
             if (request.ActionId == BattleManager.PassActionId)
             {
-                if (request.BodyPart.HasValue || !string.IsNullOrEmpty(request.TargetId))
+                if (request.BodyPart.HasValue || !string.IsNullOrEmpty(request.TargetId) || request.ArrowDefinitionId != null)
                     return Reject("等待行动无需指定目标。");
                 FinishTurn(actor);
                 return new BattleActionResult(request, true, null);
@@ -314,16 +331,24 @@ namespace WyrmTavern.Combat
             int partIndex = damage ? target.Character.FindBodyPart(part) : -1;
             if (damage ? partIndex < 0 : request.BodyPart.HasValue)
                 return Reject("这项行动不能指定该部位。");
+            if (action && actor.Character.CurrentMana < action.ManaCost) return Reject("魔力不足。");
+            if (action && actor.Character.CurrentStamina < action.StaminaCost) return Reject("耐力不足。");
+
+            bool shootsBow = normalAttack
+                ? !basicAttack && actor.participant.NormalAttackWeapon.WeaponDefinition.IsBow
+                : damage && action.RequiredWeaponSpecialization == SpecializationId.Bow &&
+                  actor.participant.OffHandWeapon?.WeaponDefinition?.IsBow == true;
+            if (!TrySpendAmmunition(actor, shootsBow, request.ArrowDefinitionId, out var arrow, out var reason))
+                return Reject(reason);
             if (normalAttack)
             {
                 var attack = ResolveNormalAttack(actor, target, partIndex, request.BodyPart, knockoutHealthLoss, woundThreshold,
                     basicAttack: basicAttack);
+                attack.ArrowSpent = arrow;
                 FinishTurn(actor);
                 return new BattleActionResult(request, true, null, attack.HitPointsAfter - attack.HitPointsBefore,
                     attackImpact: attack);
             }
-            if (actor.Character.CurrentMana < action.ManaCost) return Reject("魔力不足。");
-            if (actor.Character.CurrentStamina < action.StaminaCost) return Reject("耐力不足。");
 
             // All validation precedes spending, wear, injury and effect registration.
             actor.Character.RecordMana(actor.Character.CurrentMana - action.ManaCost);
@@ -340,7 +365,7 @@ namespace WyrmTavern.Combat
                     power, CharacterTraitTrigger.OnHit);
                 if (magical) power = Math.Min(20, power);
                 int incoming = (int)Math.Clamp((long)action.BaseAmount + power, 0L, int.MaxValue);
-                impact = new BattleAttackImpact { HitPointsBefore = target.Character.CurrentHitPoints };
+                impact = new BattleAttackImpact { HitPointsBefore = target.Character.CurrentHitPoints, ArrowSpent = arrow };
                 impact.ConsumedOpening = openings.Consume(request.TargetId);
                 ResolveActiveImpact(actor, target, partIndex, request.BodyPart, magical ? null : incoming, magical ? incoming : null,
                     knockoutHealthLoss, woundThreshold, impact);
@@ -380,9 +405,9 @@ namespace WyrmTavern.Combat
             int knockoutHealthLoss, int woundThreshold, AttackTiming timing = AttackTiming.Round, bool basicAttack = false)
         {
             var part = target.Character.Injuries[partIndex].BodyPart;
-            var equipped = actor.participant.NormalAttackWeapon;
+            var equipped = basicAttack ? null : actor.participant.NormalAttackWeapon;
             int power = basicAttack ? 0 : actor.Modified(BattleModifierStat.PhysicalAttack, actor.Character.PhysicalAttack);
-            var result = NormalAttackRolls.Roll(dice, actor.Character, target.Character, basicAttack ? null : equipped, part, power);
+            var result = NormalAttackRolls.Roll(dice, actor.Character, target.Character, equipped, part, power);
             // The request has been accepted. Even a miss or an attack on another part closes the opening.
             result.ConsumedOpening = openings.Consume(target.Character.InstanceId);
             if (result.Hit)

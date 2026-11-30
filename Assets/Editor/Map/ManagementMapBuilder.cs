@@ -7,6 +7,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Tilemaps;
+using WyrmTavern.Items;
 using WyrmTavern.Player;
 
 namespace WyrmTavern.FerryLanding.Editor
@@ -243,12 +244,28 @@ namespace WyrmTavern.FerryLanding.Editor
                 sources = sources.Append(plan.door.src);
             var images = sources.Distinct().Select(src => LoadTradeArtwork(TradeArtwork + src)).ToArray();
             var view = cam.AddComponent<EntranceTradeView>();
-            view.Configure(layout, images, hit, layer);
+            view.Configure(layout, images, hit, layer, ResolveTradeDefinitions(plan));
             view.ConfigureTradeSkin(
                 LoadTradeArtwork(TradeSkin + "parchment.png"),
                 LoadTradeArtwork(TradeSkin + "wood-button.png"),
                 LoadTradeArtwork(TradeSkin + "wood-button-hover.png"),
                 LoadTradeArtwork(TradeSkin + "wood-button-pressed.png"));
+        }
+
+        internal static ItemDefinitionDataSO[] ResolveTradeDefinitions(TradeScreenPlan plan)
+        {
+            var ids = plan.items.Select(item => item.definitionId).Where(id => !string.IsNullOrEmpty(id)).Distinct().ToArray();
+            if (ids.Length == 0) return Array.Empty<ItemDefinitionDataSO>();
+            var definitions = AssetDatabase.FindAssets("t:ScriptableObject", new[] { "Assets/GameData/Item" })
+                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<ItemDefinitionDataSO>)
+                .Where(definition => definition).ToLookup(definition => definition.DefinitionId);
+            var result = new List<ItemDefinitionDataSO>(ids.Length);
+            foreach (string id in ids)
+            {
+                if (definitions[id].Count() != 1) throw new InvalidDataException("Expected one trade item definition for: " + id);
+                result.Add(definitions[id].First());
+            }
+            return result.ToArray();
         }
 
         private static Texture2D LoadTradeArtwork(string path)

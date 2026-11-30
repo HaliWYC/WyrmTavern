@@ -140,16 +140,20 @@ namespace WyrmTavern.Characters
                 return false;
             }
 
-            public bool TryLearn(SpecializationTreeDataSO definition, string nodeId)
+            public bool CanLearn(SpecializationTreeDataSO definition, string nodeId, out SpecializationTreeDataSO.Node node)
             {
-                if (!definition.TryGetNode(nodeId, out var node) || HasLearned(nodeId)) return false;
+                if (!definition.TryGetNode(nodeId, out node) || HasLearned(nodeId)) return false;
                 if (SpecializationRules.GetUnlockedTier(level) < node.Tier ||
                     AvailablePoints < SpecializationRules.GetTierCost(node.Tier)) return false;
 
                 bool isFinal = node.Tier == SpecializationRules.FinalTier;
                 if (node.Tier > 1 && !HasTier(node.Tier - 1, isFinal ? node.StyleId : null)) return false;
-                if (isFinal && HasTier(SpecializationRules.FinalTier)) return false;
+                return !isFinal || !HasTier(SpecializationRules.FinalTier);
+            }
 
+            public bool TryLearn(SpecializationTreeDataSO definition, string nodeId)
+            {
+                if (!CanLearn(definition, nodeId, out var node)) return false;
                 // Snapshot the purchase so editing the tree never erases its cost or prerequisites.
                 LearnedNodes.Add(new LearnedNode(node));
                 return true;
@@ -209,13 +213,7 @@ namespace WyrmTavern.Characters
             return false;
         }
 
-        internal bool TryInvestFocus(SpecializationId id, int points = 1)
-        {
-            if (SpecializationRules.GetGroup(id) == SpecializationGroup.None || points <= 0 ||
-                points > SpecializationRules.MaxInvestedFocusPerBranch - GetInvestedFocusPoints(id)) return false;
-            GetOrCreate(id).InvestFocus(points);
-            return true;
-        }
+        internal void InvestFocus(SpecializationId id, int points) => GetOrCreate(id).InvestFocus(points);
 
         private int GetEffectiveFocus(SpecializationId id, int bonusFocusPoints) =>
             (int)Math.Max(0L, Math.Min(int.MaxValue, (long)GetInvestedFocusPoints(id) + bonusFocusPoints));
@@ -253,6 +251,9 @@ namespace WyrmTavern.Characters
             GetOrCreate(id).RaiseTo(newLevel);
             return true;
         }
+
+        public bool CanLearn(SpecializationTreeDataSO tree, string nodeId) =>
+            tree != null && Find(tree.Specialization)?.CanLearn(tree, nodeId, out _) == true;
 
         public bool TryLearn(SpecializationTreeDataSO tree, string nodeId) =>
             tree != null && Find(tree.Specialization)?.TryLearn(tree, nodeId) == true;

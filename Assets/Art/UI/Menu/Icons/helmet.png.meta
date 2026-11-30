@@ -3,8 +3,8 @@ guid: 4a46a0898a685e23a3213ca31ee33819
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4548992743620234918
-    second: helmet_0
+      213: 21300000
+    second: helmet
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 0
@@ -128,15 +128,15 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: helmet_0
+      name: helmet
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 48
-        height: 48
+        x: 4
+        y: 7
+        width: 41
+        height: 35
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -144,7 +144,7 @@ TextureImporter:
       tessellationDetail: -1
       bones: []
       spriteID: a51bfa6833bbed0c0800000000000000
-      internalID: -4548992743620234918
+      internalID: 21300000
       vertices: []
       indices: 
       edges: []
@@ -162,7 +162,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      helmet: 21300000
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

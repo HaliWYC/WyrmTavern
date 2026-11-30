@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b86231cb1e14d6c8a89cdb64c8c5d9f, type: 3}
+  m_Name: GuardCuirass
+  m_EditorClassIdentifier:
+  definitionId: expedition.guard-cuirass
+  displayName: 守卫重胸甲
+  sprite: {fileID: 21300000, guid: f36205131d0b5d5d8223be290f0e35ae, type: 3}
+  defaultQuality: 0
+  defaultQualityScore: 50
+  gridSize: {x: 4, y: 5}
+  basePrice: 34
+  weightGrams: 13000
+  equipSlot: 1
+  weightClass: 2
+  protection:
+    physicalResistance: 5
+    magicResistance: 0

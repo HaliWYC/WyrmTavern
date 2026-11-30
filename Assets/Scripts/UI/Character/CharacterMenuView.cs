@@ -12,16 +12,27 @@ namespace WyrmTavern.UI
     {
         private static readonly string[] Pages = { "角色", "专精", "背包", "招式与魔法", "任务", "地图", "设置" };
         private static readonly Color Ink = new Color32(58, 41, 29, 255);
+        private const float DegreesPerTab = 21f;
 
         private RectTransform pageBody;
         private MenuSkinDataSO skin;
+        private CharacterDetails character;
         private CharacterSheetView sheet;
+        private SpecializationPageView specializationPage;
+        private BackpackPageView backpackPage;
+        private Sprite portrait;
+        private int memberIndex;
         private Text gold;
         private Image watermark;
         private Font font;
         private readonly Image[] selectionPlates = new Image[Pages.Length];
-        private readonly Text[] tabLabels = new Text[Pages.Length];
+        private readonly CanvasGroup[] tabGroups = new CanvasGroup[Pages.Length];
+        private RectTransform ring;
         private int selected;
+        private float ringPosition;
+        private int ringTarget;
+        private float ringVelocity;
+        private float lastRingWidth = -1;
 
         public static CharacterMenuView Create(Transform owner, Action close, Font fallbackFont)
         {
@@ -79,27 +90,17 @@ namespace WyrmTavern.UI
             gold.resizeTextMinSize = 17;
             gold.resizeTextMaxSize = 28;
 
-            RectTransform pages = AddRect("Pages", header);
-            Stretch(pages, 260, 16, 112, 16);
-            var layout = pages.gameObject.AddComponent<HorizontalLayoutGroup>();
-            layout.spacing = 8;
-            layout.childControlHeight = layout.childControlWidth = true;
-            layout.childForceExpandHeight = true;
-            layout.childForceExpandWidth = false;
+            ring = AddRect("Pages", header);
+            Stretch(ring, 246, 4, 246, 4);
             for (int index = 0; index < Pages.Length; index++)
             {
                 int pageIndex = index;
-                if (index == 4)
-                {
-                    var space = AddRect("Page group spacing", pages).gameObject.AddComponent<LayoutElement>();
-                    space.flexibleWidth = .38f;
-                }
-                var plate = AddFace(Pages[index], pages, "navigation-selected", true);
-                plate.gameObject.AddComponent<LayoutElement>().flexibleWidth = index == 3 ? 1.5f : 1f;
+                var plate = AddFace(Pages[index], ring, "navigation-selected", true);
+                plate.rectTransform.sizeDelta = new Vector2(246, 65);
                 selectionPlates[index] = plate;
-                var label = AddLabel("Title", plate.rectTransform, Pages[index], 33);
-                tabLabels[index] = label;
-                AddButton(plate, () => SelectPage(pageIndex));
+                tabGroups[index] = plate.gameObject.AddComponent<CanvasGroup>();
+                AddLabel("Title", plate.rectTransform, Pages[index], 36);
+                AddButton(plate, () => SelectPage(Mathf.RoundToInt(ringPosition + RingDistance(pageIndex, ringPosition))));
             }
             var exit = AddFace("Close menu", header, "resource-plate", true);
             exit.rectTransform.anchorMin = exit.rectTransform.anchorMax = exit.rectTransform.pivot = new Vector2(1f, .5f);
@@ -111,32 +112,109 @@ namespace WyrmTavern.UI
             Stretch(pageBody, 36, 130, 36, 34);
         }
 
-        internal void ShowCharacter(CharacterDetails character, int balance)
+        internal void ShowCharacter(CharacterDetails currentCharacter, int balance)
         {
+            character = currentCharacter;
+            memberIndex = 0;
+            portrait = skin ? skin.GetSprite("portrait-arthur") : null;
             gameObject.SetActive(true);
-            var portrait = skin ? skin.GetSprite("portrait-arthur") : null;
-            if (!sheet) sheet = CharacterSheetView.Create(pageBody, character, font, portrait);
-            else sheet.Refresh(character, portrait);
             SetGold(balance);
-            SelectPage(0);
+            ringPosition = 0;
+            ringVelocity = 0;
+            SelectPage(0, true);
+            DrawRing();
             if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
         }
 
         internal void SetGold(int balance) => gold.text = $"{balance.ToString("N0", CultureInfo.InvariantCulture)} 金币";
-        internal void Cycle(int direction) => SelectPage((Pages.Length + selected + direction) % Pages.Length);
+        internal void Cycle(int direction) => SelectPage(ringTarget + direction);
 
-        private void SelectPage(int index)
+        internal void RefreshBackpack()
         {
-            selected = index;
-            watermark.color = new Color(1f, 1f, 1f, index == 0 ? .15f : .31f);
+            if (backpackPage && backpackPage.isActiveAndEnabled)
+                backpackPage.Refresh(character, portrait);
+        }
+
+        private void CycleBackpackMember(int direction)
+        {
+            var members = GameManager.Instance.BackpackSession.Members;
+            if (members.Count < 2) return;
+            memberIndex = (memberIndex + direction + members.Count) % members.Count;
+            var member = members[memberIndex];
+            character = member.Character;
+            portrait = memberIndex == 0 && !member.Portrait ? skin.GetSprite("portrait-arthur") : member.Portrait;
+            SelectPage(ringTarget, true);
+        }
+
+        private void SelectPage(int target, bool refresh = false)
+        {
+            ringTarget = target;
+            int previous = selected;
+            selected = (target % Pages.Length + Pages.Length) % Pages.Length;
+            if (selected == previous && !refresh) return;
+            if (sheet) sheet.gameObject.SetActive(selected == 0);
+            if (specializationPage) specializationPage.gameObject.SetActive(selected == 1);
+            if (backpackPage) backpackPage.gameObject.SetActive(selected == 2);
+            if (selected == 0)
+            {
+                if (!sheet) sheet = CharacterSheetView.Create(pageBody, character, font, portrait);
+                else sheet.Refresh(character, portrait);
+            }
+            else if (selected == 1)
+            {
+                if (!specializationPage) specializationPage = SpecializationPageView.Create(pageBody, character, font, portrait);
+                else specializationPage.Refresh(character, portrait);
+            }
+            else if (selected == 2)
+            {
+                if (!backpackPage) backpackPage = BackpackPageView.Create(pageBody, character, font, portrait, CycleBackpackMember);
+                else backpackPage.Refresh(character, portrait);
+            }
+            watermark.enabled = watermark.sprite && selected != 1;
+            watermark.color = new Color(1f, 1f, 1f, selected <= 2 ? .15f : .31f);
+        }
+
+        private static float RingDistance(int page, float position)
+        {
+            float half = Pages.Length * .5f;
+            return Mathf.Repeat(page - position + half, Pages.Length) - half;
+        }
+
+        private void LateUpdate()
+        {
+            if (!ring) return;
+            if (ringPosition == ringTarget && Mathf.Approximately(ring.rect.width, lastRingWidth)) return;
+            ringPosition = Mathf.SmoothDamp(ringPosition, ringTarget, ref ringVelocity, .09f,
+                Mathf.Infinity, Time.unscaledDeltaTime);
+            if (Mathf.Abs(ringPosition - ringTarget) < .002f)
+            {
+                ringTarget = selected;
+                ringPosition = selected;
+                ringVelocity = 0;
+            }
+            DrawRing();
+        }
+
+        private void DrawRing()
+        {
+            lastRingWidth = ring.rect.width;
+            float radius = Mathf.Min(805, lastRingWidth * .55f);
             for (int i = 0; i < Pages.Length; i++)
             {
-                bool active = i == index;
-                selectionPlates[i].color = active ? Color.white : Color.clear;
-                tabLabels[i].color = active ? new Color32(49, 32, 18, 255) : Ink;
-                tabLabels[i].fontSize = active ? 37 : 30;
+                float distance = RingDistance(i, ringPosition);
+                float steps = Mathf.Abs(distance);
+                float angle = distance * DegreesPerTab;
+                float depth = 1f - Mathf.Cos(angle * Mathf.Deg2Rad);
+                var plate = selectionPlates[i];
+                var rect = plate.rectTransform;
+                rect.anchoredPosition = new Vector2(radius * Mathf.Sin(angle * Mathf.Deg2Rad), -5f + 54f * depth);
+                rect.localRotation = Quaternion.Euler(0, -angle * .78f, 0);
+                rect.localScale = Vector3.one * (1f - depth * .65f);
+                plate.color = new Color(1, 1, 1, Mathf.Lerp(1f, .38f, Mathf.Clamp01(steps)));
+                // Fade out behind the ring before a tab re-enters from the opposite edge.
+                tabGroups[i].alpha = Mathf.Clamp01(1f - .115f * steps) * (1f - Mathf.SmoothStep(0, 1, steps - 2f));
+                tabGroups[i].blocksRaycasts = tabGroups[i].alpha > .25f;
             }
-            if (sheet) sheet.gameObject.SetActive(index == 0);
         }
 
         private Image AddFace(string label, Transform parent, string key, bool sliced)

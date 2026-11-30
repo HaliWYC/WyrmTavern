@@ -30,6 +30,15 @@ namespace WyrmTavern.Characters
             (long)(CharacterLevel - 1) * (rules ? rules.StaminaPerLevel : CharacterGrowthDataSO.StaminaIncrease));
         public int RecoveryPerTurn => rules ? rules.Recovery : CharacterGrowthDataSO.TurnRecovery;
 
+        /// <summary>Experience earned in the current level and its full cost. A zero cost denotes the last level.</summary>
+        public (double earned, double required) GetLevelExperience()
+        {
+            int level = CharacterLevel;
+            if (level == (rules ? rules.LastLevel : int.MaxValue)) return (0d, 0d);
+            double start = ExperienceAt(level);
+            return (Math.Max(0d, totalExperience - start), ExperienceAt(level + 1) - start);
+        }
+
         internal CharacterProgression(CharacterGrowthDataSO rules = null, int startingLevel = 1)
         {
             this.rules = rules;

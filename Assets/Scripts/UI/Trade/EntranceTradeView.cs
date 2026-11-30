@@ -4,8 +4,10 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using WyrmTavern.Items;
 using WyrmTavern.Player;
 using WyrmTavern.Transition;
+using WyrmTavern.UI;
 
 namespace WyrmTavern.FerryLanding
 {
@@ -13,6 +15,7 @@ namespace WyrmTavern.FerryLanding
     public sealed class EntranceTradeView : MonoBehaviour
     {
         [SerializeField] private TextAsset composition;
+        [SerializeField] private ItemDefinitionDataSO[] itemDefinitions;
         [SerializeField] private Texture2D[] artwork;
         [SerializeField] private Rect counterBounds;
         [SerializeField] private Transform counterLayer;
@@ -42,16 +45,22 @@ namespace WyrmTavern.FerryLanding
         private string transactionStatus;
         private long? settledGold;
         private bool ownsUiFont;
-        private bool viewingTrade, hasArrived;
-        private float arrivalBegan = -1f;
+        private enum GuestPhase { BeforeFirstVisit, Entering, AtCounter, LeavingForStreet, LeavingForHall, Empty }
+        private GuestPhase guestPhase;
+        private bool viewingTrade;
+        private float motionBegan;
+        private IDisposable guestTimePause;
 
         public bool IsViewingTrade => viewingTrade;
+        public bool IsServingGuest => guestPhase != GuestPhase.BeforeFirstVisit && guestPhase != GuestPhase.Empty;
+        private bool GuestMoving => IsServingGuest && guestPhase != GuestPhase.AtCounter;
 
         public void SetPlayer(PlayerMovement hallPlayer) => player = hallPlayer;
 
-        public void Configure(TextAsset layout, Texture2D[] images, Rect hit, Transform owner)
+        public void Configure(TextAsset layout, Texture2D[] images, Rect hit, Transform owner, ItemDefinitionDataSO[] definitions = null)
         {
             composition = layout;
+            itemDefinitions = definitions;
             artwork = images;
             counterBounds = hit;
             counterLayer = owner;
@@ -78,6 +87,7 @@ namespace WyrmTavern.FerryLanding
             if (composition)
             {
                 plan = JsonUtility.FromJson<TradeScreenPlan>(composition.text);
+                plan.BindItemDefinitions(itemDefinitions);
                 foreach (var texture in artwork) textures.Add(texture.name, texture);
             }
             else if (tradeImage)
@@ -197,7 +207,7 @@ namespace WyrmTavern.FerryLanding
             var item = plan.items[i];
             TradeItemDrag.PlaceItem(wares[i], new Vector2(plan.width, plan.height), TradeItemDrag.GetCells(plan, item),
                 item.quarterTurns, item.flipped);
-            wares[i].enabled = !item.delivered && (!item.guestItem || arrivalBegan < 0f);
+            wares[i].enabled = !item.delivered && (!item.guestItem || guestPhase == GuestPhase.AtCounter);
         }
 
         private void UpdateWares()
@@ -207,51 +217,98 @@ namespace WyrmTavern.FerryLanding
 
         private void StartArrival()
         {
-            if (!guest || plan.arrival == null) return;
+            if (!guest || IsServingGuest) return;
+            guestPhase = plan.arrival == null ? GuestPhase.AtCounter : GuestPhase.Entering;
+            HoldGuestClock();
+            motionBegan = Time.unscaledTime;
             guest.enabled = true;
-            arrivalBegan = Time.unscaledTime;
-            if (streetDoor) streetDoor.enabled = true;
+            transactionStatus = null;
+            settledGold = null;
+            ledger?.Open();
             UpdateWares();
             RefreshLedger();
-            UpdateArrival();
+            UpdateGuestMotion();
         }
 
-        private void UpdateArrival(bool finish = false)
+        private void HoldGuestClock()
         {
-            if (arrivalBegan < 0f) return;
+            if (IsServingGuest && guestTimePause == null && GameManager.IsInitialized)
+                guestTimePause = GameManager.Instance.Clock.PauseNaturalTime();
+        }
+
+        private void StartDeparture(bool toHall)
+        {
+            if (guestPhase != GuestPhase.AtCounter) return;
+            guestPhase = toHall ? GuestPhase.LeavingForHall : GuestPhase.LeavingForStreet;
+            motionBegan = Time.unscaledTime;
+            deal?.PackGuestWares();
+            if (sidebar != null) sidebar.ChoosingDestination = false;
+            CancelTradePointer();
+            UpdateWares();
+            RefreshLedger();
+            if (plan.arrival == null) FinishDeparture();
+        }
+
+        private void UpdateGuestMotion()
+        {
+            if (!GuestMoving) return;
             var a = plan.arrival;
-            float progress = finish ? 1f : Mathf.Clamp01((Time.unscaledTime - arrivalBegan - a.hold) / Mathf.Max(a.duration, .001f));
+            bool entering = guestPhase == GuestPhase.Entering;
+            bool toHall = guestPhase == GuestPhase.LeavingForHall;
+            float elapsed = Time.unscaledTime - motionBegan;
+            float progress = Mathf.Clamp01((elapsed - (entering ? a.hold : 0f)) / Mathf.Max(a.duration, .001f));
             float eased = Mathf.SmoothStep(0f, 1f, progress);
-            // Ease the torso through four quiet steps while keeping the soles on their path.
             float step = Mathf.Sin(4f * Mathf.PI * progress);
             float rise = 1.1f * Mathf.Sin(Mathf.PI * progress) * step * step;
-            float height = Mathf.Lerp(a.startHeight, a.endHeight, eased) + rise;
+            float towardCounter = entering ? eased : 1f - eased;
+            float height = Mathf.Lerp(toHall ? a.endHeight : a.startHeight, a.endHeight, towardCounter) + rise;
             float width = height * guest.texture.width / guest.texture.height;
-            float footX = Mathf.Lerp(a.startFootX, a.endFootX, eased);
-            float footY = Mathf.Lerp(a.startFootY, a.endFootY, eased);
+            float footX = Mathf.Lerp(toHall ? -width * .5f : a.startFootX, a.endFootX, towardCounter);
+            float footY = Mathf.Lerp(toHall ? a.endFootY : a.startFootY, a.endFootY, towardCounter);
             guestBounds = new Rect(footX - width * .5f, footY - height, width, height);
             Place(guest, guestBounds);
-            if (streetDoor) streetDoor.enabled = progress < .45f;
-            if (progress >= 1f)
+            if (streetDoor) streetDoor.enabled = !toHall && towardCounter < .45f;
+            if (progress < 1f) return;
+            if (entering)
             {
-                hasArrived = true;
-                arrivalBegan = -1f;
+                guestPhase = GuestPhase.AtCounter;
                 UpdateWares();
                 RefreshLedger();
             }
+            else FinishDeparture();
+        }
+
+        private void FinishDeparture()
+        {
+            if (guestPhase != GuestPhase.LeavingForHall && guestPhase != GuestPhase.LeavingForStreet) return;
+            guestPhase = GuestPhase.Empty;
+            guest.enabled = false;
+            if (streetDoor) streetDoor.enabled = false;
+            guestTimePause?.Dispose();
+            guestTimePause = null;
+            if (GameManager.IsInitialized)
+                GameManager.Instance.Clock.AdvanceMinutes(GameManager.Instance.GuestVisitMinutes);
         }
 
         private void OnDestroy()
         {
+            guestTimePause?.Dispose();
             if (ownsUiFont && uiFont) Destroy(uiFont);
             if (inkFont) Destroy(inkFont);
         }
 
-        private void OnDisable() => itemDrag?.Cancel();
+        private void OnDisable() => CancelTradePointer();
 
         private void OnApplicationFocus(bool focused)
         {
-            if (!focused) itemDrag?.Cancel();
+            if (!focused) CancelTradePointer();
+        }
+
+        private void CancelTradePointer()
+        {
+            itemDrag?.Cancel();
+            ledger?.CancelPointer();
+            if (frame) ItemTooltipView.Hide(frame);
         }
 
         private bool IsStaffExit(Vector2 point)
@@ -274,12 +331,16 @@ namespace WyrmTavern.FerryLanding
 
         private void Update()
         {
-            if (GameManager.MenuBlocksLocationInput || SceneLoadManager.BlocksLocationInput || (player && player.IsInside))
+            // Directly opened editor scenes may load Persistent after the entrance has started.
+            HoldGuestClock();
+            if (GameManager.MenuBlocksLocationInput || SceneLoadManager.BlocksLocationInput || ItemAppraisalPrompt.BlocksInput)
             {
-                itemDrag?.Cancel();
-                ledger?.CancelPointer();
+                CancelTradePointer();
                 return;
             }
+            // The customer's route keeps progressing when the keeper switches back to the hall.
+            UpdateGuestMotion();
+            if (player && player.IsInside) return;
 
             var pointer = Pointer.current;
             Vector2 screen = pointer != null ? pointer.position.ReadValue() : Vector2.zero;
@@ -287,7 +348,6 @@ namespace WyrmTavern.FerryLanding
             bool pressed = inPlayArea && pointer.press.wasPressedThisFrame;
             if (viewingTrade)
             {
-                UpdateArrival();
                 var gui = new Vector2(screen.x, Screen.height - screen.y);
                 var fit = TradeRect();
                 FitTradeFrame(fit);
@@ -298,6 +358,14 @@ namespace WyrmTavern.FerryLanding
                 bool escape = keyboard != null && keyboard.escapeKey.wasPressedThisFrame;
                 float scroll = inTradeFrame && Mouse.current != null ? Mouse.current.scroll.ReadValue().y : 0f;
                 if (GameManager.IsInitialized && GameManager.Instance.Gold != quotedGold) RefreshLedger();
+                if (sidebar != null && sidebar.ChoosingDestination && (escape || pressed))
+                {
+                    if (!escape && inTradeFrame && sidebar.IsOver(pt) && (ledger == null || !ledger.Covers(pt)))
+                        StartDeparture(sidebar.IsHallChoice(pt));
+                    sidebar.ChoosingDestination = false;
+                    RefreshSidebar(pt, inTradeFrame, pointerDown);
+                    return;
+                }
                 bool captured;
                 if (itemDrag != null && itemDrag.Active)
                 {
@@ -311,21 +379,37 @@ namespace WyrmTavern.FerryLanding
                 else
                 {
                     captured = ledger != null && ledger.HandlePointer(pt, inTradeFrame, pressed && inTradeFrame, pointerDown, scroll);
-                    if (!captured && !escape && arrivalBegan < 0f)
+                    if (!captured && !escape && !GuestMoving)
                         captured = HandleItemPointer(pt, inTradeFrame, false, pressed, pointerDown, keyboard);
                 }
 
                 bool leave = !captured && pressed && inTradeFrame && IsStaffExit(pt);
                 if (leave || escape)
                 {
-                    UpdateArrival(true);
+                    ItemTooltipView.Hide(frame);
                     ledger?.HandlePointer(Vector2.zero, false, false, false, 0f);
                     canvasObject.SetActive(false);
                     viewingTrade = false;
                 }
-                else if (!captured && pressed && inTradeFrame) ActAt(pt);
-                sidebar?.Refresh(pt, inTradeFrame && !captured, pointerDown,
-                    arrivalBegan >= 0f, streetDoor.enabled);
+                else
+                {
+                    if (!captured && pressed && inTradeFrame) ActAt(pt);
+                    bool canInspect = inTradeFrame && !captured && !pointerDown && pointer is Mouse &&
+                        !GuestMoving && (sidebar == null || (!sidebar.IsOver(pt) && !sidebar.ChoosingDestination));
+                    int index = canInspect && itemDrag != null ? itemDrag.ItemIndexAt(pt) : -1;
+                    if (index >= 0)
+                    {
+                        var item = plan.items[index];
+                        if (Mouse.current.rightButton.wasPressedThisFrame)
+                        {
+                            ItemAppraisalPrompt.Open(frame, item);
+                            return;
+                        }
+                        ItemTooltipView.Show(frame, item, screen, wares[index].texture, item.quarterTurns);
+                    }
+                    else ItemTooltipView.Hide(frame);
+                }
+                RefreshSidebar(pt, inTradeFrame && !captured, pointerDown);
                 return;
             }
             if (!pressed || !hallCamera.pixelRect.Contains(screen) ||
@@ -335,13 +419,21 @@ namespace WyrmTavern.FerryLanding
             if (counterLayer) counterPoint = counterLayer.InverseTransformPoint(counterPoint);
             if (!counterBounds.Contains(counterPoint)) return;
 
-            if (streetDoor) streetDoor.enabled = false;
+            if (streetDoor && !GuestMoving) streetDoor.enabled = false;
             FitTradeFrame(TradeRect());
             canvasObject.SetActive(true);
             viewingTrade = true;
-            if (!hasArrived) StartArrival();
+            if (guestPhase == GuestPhase.BeforeFirstVisit) StartArrival();
             RefreshLedger();
-            sidebar?.Refresh(Vector2.zero, false, false, arrivalBegan >= 0f, streetDoor.enabled);
+            RefreshSidebar(Vector2.zero, false, false);
+        }
+
+        private void RefreshSidebar(Vector2 point, bool inFrame, bool down)
+        {
+            if (sidebar == null) return;
+            string caption = streetDoor.enabled ? "关闭街门" : "打开街门";
+            if (guest) caption = IsServingGuest ? "送客" : "迎客";
+            sidebar.Refresh(point, inFrame, down, GuestMoving, caption);
         }
 
         private bool HandleItemPointer(Vector2 point, bool inFrame, bool blocked, bool pressed, bool down, Keyboard keyboard)
@@ -363,10 +455,12 @@ namespace WyrmTavern.FerryLanding
 
         private void ActAt(Vector2 point)
         {
-            if (arrivalBegan >= 0f) return;
+            if (GuestMoving) return;
             if (sidebar != null && sidebar.IsOver(point))
             {
-                streetDoor.enabled = !streetDoor.enabled;
+                if (!guest) streetDoor.enabled = !streetDoor.enabled;
+                else if (guestPhase == GuestPhase.AtCounter) sidebar.ChoosingDestination = true;
+                else StartArrival();
                 return;
             }
             if (guest && guest.enabled && point.y < foregroundTop && guestBounds.Contains(point))
@@ -382,7 +476,7 @@ namespace WyrmTavern.FerryLanding
         private void RefreshLedger()
         {
             if (ledger == null || deal == null) return;
-            bool canTrade = arrivalBegan < 0f;
+            bool canTrade = guestPhase == GuestPhase.AtCounter;
             ledger.SetGuestVisible(canTrade);
             quotedGold = GameManager.IsInitialized ? GameManager.Instance.Gold : 0;
             var quote = deal.GetQuote(quotedGold);
@@ -396,7 +490,7 @@ namespace WyrmTavern.FerryLanding
 
         private void CompleteTrade()
         {
-            if (arrivalBegan >= 0f || !GameManager.IsInitialized) return;
+            if (guestPhase != GuestPhase.AtCounter || !GameManager.IsInitialized) return;
             var wallet = GameManager.Instance;
             long netGold = deal.GetQuote(wallet.Gold).NetGold;
             if (deal.TryComplete(wallet, out transactionStatus))

@@ -10,6 +10,7 @@ namespace WyrmTavern.Items
 
         public override ItemDefinitionDataSO Definition => definition;
         public ArmorDefinitionDataSO ArmorDefinition => definition;
+        public ProtectionValues CurrentProtection => definition.Protection.AtPercent(ProtectionValues.PercentAt(Durability));
 
         internal ArmorItemDetails(ArmorDefinitionDataSO definition) : base(definition.MaxDurability)
         {

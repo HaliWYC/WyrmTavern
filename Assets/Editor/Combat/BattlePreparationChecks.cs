@@ -95,19 +95,23 @@ namespace WyrmTavern.Combat.Editor
             c.Expect(hunter.Knowledge.TryLearn("bow-book", shot) && hunter.TryPrepareAction(0, shot.ActionId), "学会并准备弓技");
             var roster = new[] { new BattleParticipant(hunter, "甲"), new BattleParticipant(guard, "乙") };
             c.Expect(!c.Manager.TryBeginBattle(roster, out _), "未装备弓时不能匹配该套准备");
-            var bow = c.Weapon(category: WeaponCategory.Ranged, specialization: SpecializationId.Bow);
+            var bow = c.Weapon(category: WeaponCategory.Ranged, specialization: SpecializationId.Bow, bowKind: BowKind.Longbow);
             var forged = new[] { new BattleParticipant(hunter, "甲", new[] { shot }, weapon: bow), roster[1] };
             c.Expect(!c.Manager.TryBeginBattle(forged, out _), "普通遭遇不能给空手角色临时伪造武器");
-            c.Expect(hunter.Equipment.TryEquip(CharacterEquipmentSlot.MainHand, bow), "角色实物穿戴猎弓");
+            c.Expect(hunter.Equipment.TryEquip(CharacterEquipmentSlot.OffHand, bow), "角色实物穿戴猎弓");
+            var quiver = HunterAttackExample.LoadQuiver(hunter, 1);
             var bad = new[] { new BattleParticipant(hunter, "甲", weapon: c.Weapon()), roster[1] };
             c.Expect(!c.Manager.TryBeginBattle(bad, out _), "拒绝身份正确但实物不匹配的遭遇装备");
             var invalidAmbush = new BattleAmbush(guard.InstanceId, hunter.InstanceId);
             c.Expect(!c.Manager.TryBeginBattle(roster, invalidAmbush, out _) &&
                 !hunter.IsBattlePreparationLocked && !guard.IsBattlePreparationLocked, "非法伏击释放所有已加的锁");
             c.Start(2, roster);
-            c.Expect(!hunter.Equipment.TryUnequip(CharacterEquipmentSlot.MainHand), "入场后装备锁定");
+            c.Expect(!hunter.Equipment.TryUnequip(CharacterEquipmentSlot.OffHand), "入场后装备锁定");
             c.AdvanceTo(hunter);
-            c.Use(hunter, guard, shot);
+            c.Expect(c.Use(hunter, guard, shot).AttackImpact.ArrowSpent?.CountAfter == 0 && quiver.Count == 0,
+                "已准备的弓技从实际装备的箭袋消耗最后一支箭");
+            c.AdvanceTo(hunter);
+            c.Expect(!Submit(c, hunter, guard, shot.ActionId).Accepted, "弓技不能在空袋时继续射击");
         }
 
         private static void CheckResourcesAndPractice(BattleRegressionCase c)

@@ -13,6 +13,12 @@ namespace WyrmTavern.Items
         public WeaponDefinitionDataSO WeaponDefinition => definition;
         public int CurrentCharges => definition ? Mathf.Clamp(currentCharges, 0, definition.MaxCharges) : 0;
 
+        internal static WeaponItemDetails SelectNormalAttack(WeaponItemDetails main, WeaponItemDetails off)
+        {
+            if (main?.WeaponDefinition && main.WeaponDefinition.HasNormalAttack) return main;
+            return off?.WeaponDefinition && off.WeaponDefinition.HasNormalAttack ? off : null;
+        }
+
         internal WeaponItemDetails(WeaponDefinitionDataSO definition) : base(definition.MaxDurability)
         {
             this.definition = definition;

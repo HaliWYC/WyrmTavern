@@ -8,12 +8,14 @@ namespace WyrmTavern.Combat
         public string AttackerId { get; }
         public string TargetId { get; }
         public BodyPart? BodyPart { get; }
+        public string ArrowDefinitionId { get; }
 
-        public BattleAmbush(string attackerId, string targetId, BodyPart? bodyPart = null)
+        public BattleAmbush(string attackerId, string targetId, BodyPart? bodyPart = null, string arrowDefinitionId = null)
         {
             AttackerId = attackerId;
             TargetId = targetId;
             BodyPart = bodyPart;
+            ArrowDefinitionId = arrowDefinitionId;
         }
     }
 

@@ -215,12 +215,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startingDay: 1
   startingPhase: 0
+  guestVisitMinutes: 5
+  appraisalMinutes: 3
   startingGold: 100
   statusBand: {fileID: 2800000, guid: be73865a45e94c32ba48edbd49078dc2, type: 3}
   calendarPlate: {fileID: 2800000, guid: 69e7d738647c4c1ea48fd084234637b8, type: 3}
   treasuryPlate: {fileID: 2800000, guid: e2ca496def5e4bd29d0f9cca5e2d780a, type: 3}
   statusIcons: {fileID: 2800000, guid: d0a4194a20ce4a18a4321221b828cec9, type: 3}
   startingCharacter: {fileID: 11400000, guid: 372cb775e25a4c098a3b6839e70facfe, type: 2}
+  expeditionLoadout: {fileID: 11400000, guid: 885f3a86bff05349a565e185bc014941, type: 2}
 --- !u!1 &644417519
 GameObject:
   m_ObjectHideFlags: 0

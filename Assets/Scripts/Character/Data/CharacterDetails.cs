@@ -26,6 +26,7 @@ namespace WyrmTavern.Characters
         [SerializeField] private CharacterTraits traits = new();
         [SerializeField] private CharacterKnowledge knowledge = new();
         [SerializeField] private CharacterEquipment equipment = new();
+        [SerializeField] private CharacterBackpack backpack = new();
         [SerializeField] private CharacterRelationships relationships = new();
         [SerializeField] private string[] favoriteItemDefinitionIds = Array.Empty<string>();
         [SerializeField] private string[] preparedActionIds = new string[PreparedActionSlotCount];
@@ -44,7 +45,21 @@ namespace WyrmTavern.Characters
             }
         }
         public CharacterKnowledge Knowledge => knowledge ??= new CharacterKnowledge();
-        public CharacterEquipment Equipment => equipment ??= new CharacterEquipment();
+        public CharacterEquipment Equipment
+        {
+            get { BindInventory(); return equipment; }
+        }
+        public CharacterBackpack Backpack
+        {
+            get { BindInventory(); return backpack; }
+        }
+        private void BindInventory()
+        {
+            equipment ??= new CharacterEquipment();
+            backpack ??= new CharacterBackpack();
+            equipment.Bind(backpack);
+            backpack.Bind(equipment);
+        }
         public CharacterRelationships Relationships => relationships ??= new CharacterRelationships();
         public IReadOnlyList<string> FavoriteItemDefinitionIds =>
             Array.AsReadOnly(favoriteItemDefinitionIds ?? Array.Empty<string>());
@@ -108,6 +123,26 @@ namespace WyrmTavern.Characters
         public int PhysicalDefense => Traits.Apply(CharacterTraitStat.PhysicalDefense, Mathf.Min(5, (Attributes.Constitution - Baseline) / 4));
         public int MagicResistance => Math.Min(10, Traits.Apply(CharacterTraitStat.MagicResistance, Mathf.Min(5, (Attributes.Willpower - Baseline) / 4)));
         public int MovementModifier => Traits.Apply(CharacterTraitStat.Movement, (Attributes.Dexterity - Baseline) / 4);
+        public long NormalCarryWeightGrams => 30000L + 1500L * (Attributes.Constitution - Baseline);
+        public long CarriedWeightGrams => Backpack.PackedWeightGrams + Equipment.EquippedWeightGrams;
+        public int MovementCellsPerTurn
+        {
+            get
+            {
+                const int baseMovement = 4;
+                int movement = Traits.Apply(CharacterTraitStat.Movement,
+                    baseMovement + (Attributes.Dexterity - Baseline) / 4);
+                if (movement <= 0 || IsDown) return 0;
+                long weight = CarriedWeightGrams;
+                long capacity = NormalCarryWeightGrams;
+                if (weight <= capacity) return movement;
+                // Compare in grams before rounding so exactly 115%, 130% and 150% are unambiguous.
+                long scaled = weight * 100;
+                if (scaled >= capacity * 150) return 0;
+                int quarters = scaled <= capacity * 115 ? 3 : scaled <= capacity * 130 ? 2 : 1;
+                return Math.Max(1, (int)((long)movement * quarters / 4));
+            }
+        }
         public int AccuracyModifier => Traits.Apply(CharacterTraitStat.Accuracy, Attributes.Perception - Baseline);
         public int EvasionModifier => Traits.Apply(CharacterTraitStat.Evasion, Attributes.Dexterity - Baseline);
         public int TenacityPercent => Mathf.Clamp(Traits.Apply(CharacterTraitStat.TenacityPercent, 0), 0, 100);
@@ -197,8 +232,17 @@ namespace WyrmTavern.Characters
             return true;
         }
 
-        public bool TryInvestFocus(SpecializationId id, int points = 1) =>
-            points > 0 && points <= AvailableFocusPoints && Specializations.TryInvestFocus(id, points);
+        public bool CanInvestFocus(SpecializationId id, int points = 1) =>
+            SpecializationRules.GetGroup(id) != SpecializationGroup.None &&
+            points > 0 && points <= AvailableFocusPoints &&
+            points <= SpecializationRules.MaxInvestedFocusPerBranch - Specializations.GetInvestedFocusPoints(id);
+
+        public bool TryInvestFocus(SpecializationId id, int points = 1)
+        {
+            if (!CanInvestFocus(id, points)) return false;
+            Specializations.InvestFocus(id, points);
+            return true;
+        }
 
         public int GetTrainingSoftLimit(SpecializationId id) =>
             Specializations.GetTrainingSoftLimit(id, Traits.GetFocusBonus(id), Traits.GetTrainingLimitBonus(id));

@@ -314,13 +314,15 @@ namespace WyrmTavern.Combat.Editor
         {
             var hunter = test.Character("猎人", strength: 16, perception: 20);
             var guard = test.Character("持盾守卫", constitution: guardCanCounter ? 30 : 14);
-            var bow = test.Weapon(bonus: weaponBonus, grip: WeaponGrip.TwoHanded, category: WeaponCategory.Ranged);
+            var bow = test.Weapon(bonus: weaponBonus, category: WeaponCategory.Ranged, bowKind: BowKind.Longbow);
             var sword = guardCanCounter ? test.Weapon(sides: 6, bonus: guardWeaponBonus) : null;
             var shield = test.Shield(physical: 2);
             var armor = test.Armor(ArmorSlot.Torso, physical: 3);
+            test.Expect(hunter.Equipment.TryEquip(CharacterEquipmentSlot.OffHand, bow), "装备伏击用猎弓");
+            HunterAttackExample.LoadQuiver(hunter, 2);
             var roster = new[]
             {
-                BattleParticipant.ForScriptedLoadout(hunter, "party", weapon: bow, cell: Vector2Int.zero, controllerId: controllerId),
+                new BattleParticipant(hunter, "party", cell: Vector2Int.zero, controllerId: controllerId),
                 BattleParticipant.ForScriptedLoadout(guard, "guard", weapon: sword, cell: new Vector2Int(2, 0), resistsSurprise: resistsSurprise,
                     protection: new BattleProtection(shield, new[] { armor }))
             };

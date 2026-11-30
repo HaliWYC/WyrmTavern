@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using WyrmTavern.Items;
 
@@ -46,6 +47,7 @@ namespace WyrmTavern.FerryLanding
         [Serializable] public class Item : ItemDetails
         {
             public string id, label, src;
+            public string definitionId;
             public int tableCol, tableRow, cabinetCol, cabinetRow, guestCol, guestRow;
             public bool inCabinet, inGuestStock, guestItem;
             public TradeCategory category;
@@ -54,6 +56,9 @@ namespace WyrmTavern.FerryLanding
             [NonSerialized] public bool delivered;
             [NonSerialized] public int quarterTurns;
             [NonSerialized] public bool flipped;
+
+            // The reference supplies catalogue information. Placement, condition and pricing stay with the counter item.
+            public ItemDefinitionDataSO ReferenceDefinition { get; internal set; }
 
             public override string InstanceId => id;
             public override string DisplayName => label;
@@ -111,6 +116,23 @@ namespace WyrmTavern.FerryLanding
         public Customer customer;
         public GridArea table, cabinet, guestStock;
         public Item[] items;
+
+        public void BindItemDefinitions(IReadOnlyList<ItemDefinitionDataSO> definitions)
+        {
+            if (items == null) return;
+            foreach (var item in items)
+            {
+                if (item == null) continue;
+                item.ReferenceDefinition = null;
+                if (string.IsNullOrEmpty(item.definitionId) || definitions == null) continue;
+                foreach (var definition in definitions)
+                {
+                    if (!definition || definition.DefinitionId != item.definitionId) continue;
+                    item.ReferenceDefinition = definition;
+                    break;
+                }
+            }
+        }
 
         public GridArea GetGrid(TradeZone zone) => zone switch
         {

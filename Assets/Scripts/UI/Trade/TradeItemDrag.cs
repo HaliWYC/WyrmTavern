@@ -148,30 +148,35 @@ namespace WyrmTavern.FerryLanding
                 flipX ? -1f : 1f, flipY ? -1f : 1f);
         }
 
-        private bool TryGrab(Vector2 point)
+        public int ItemIndexAt(Vector2 point)
         {
             for (int i = wares.Length - 1; i >= 0; i--)
             {
-                var image = wares[i];
                 var item = plan.items[i];
-                if (!image.isActiveAndEnabled || item.delivered) continue;
-
-                var cells = GetCells(plan, item);
-                if (!cells.Contains(point)) continue;
-
-                activeIndex = i;
-                quarterTurns = item.quarterTurns & 3;
-                flipped = item.flipped;
-                grip = new Vector2((point.x - cells.xMin) / cells.width, (point.y - cells.yMin) / cells.height);
-                sourceTint = image.color;
-                image.color = new Color(sourceTint.r, sourceTint.g, sourceTint.b, 0f);
-                ghost.texture = image.texture;
-                footprint.transform.SetAsLastSibling();
-                ghost.transform.SetAsLastSibling();
-                ghost.gameObject.SetActive(true);
-                return true;
+                if (wares[i].isActiveAndEnabled && !item.delivered && GetCells(plan, item).Contains(point))
+                    return i;
             }
-            return false;
+            return -1;
+        }
+
+        private bool TryGrab(Vector2 point)
+        {
+            activeIndex = ItemIndexAt(point);
+            if (!Active) return false;
+
+            var image = wares[activeIndex];
+            var item = plan.items[activeIndex];
+            var cells = GetCells(plan, item);
+            quarterTurns = item.quarterTurns & 3;
+            flipped = item.flipped;
+            grip = new Vector2((point.x - cells.xMin) / cells.width, (point.y - cells.yMin) / cells.height);
+            sourceTint = image.color;
+            image.color = new Color(sourceTint.r, sourceTint.g, sourceTint.b, 0f);
+            ghost.texture = image.texture;
+            footprint.transform.SetAsLastSibling();
+            ghost.transform.SetAsLastSibling();
+            ghost.gameObject.SetActive(true);
+            return true;
         }
 
         private void Rotate(int turn)

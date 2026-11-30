@@ -34,6 +34,13 @@ namespace WyrmTavern.Combat
             if (result.PhysicalTriggered)
             {
                 WeaponItemDetails weapon = ChooseWeapon(defender.Weapon, defender.OffHandWeapon);
+                if (weapon?.WeaponDefinition?.IsBow == true)
+                {
+                    if (BattleArrowSpent.TrySpend(defender.Character.Equipment.Quiver, null, out var arrow))
+                        result.ArrowSpent = arrow;
+                    else
+                        weapon = null; // The unarmed physical reply still has its non-attribute bonuses.
+                }
                 long damage = (long)nonAttributePhysicalAttack + defender.PhysicalCounterBonus;
                 if (weapon != null)
                 {

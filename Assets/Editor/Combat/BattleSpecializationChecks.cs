@@ -55,7 +55,10 @@ namespace WyrmTavern.Combat.Editor
             var skills = hunter.Specializations;
             c.Expect(skills.TryRaiseLevel(Bow, 50), "初始化 50 级的猎人");
             c.Equal(0.25d, hunter.GetTrainingMultiplier(Bow), "无专注到软上限时保留四分之一速度");
-            c.Expect(hunter.TryInvestFocus(Bow), "开局专注投入弓术");
+            c.Expect(hunter.CanInvestFocus(Bow) && !hunter.CanInvestFocus(Bow, 2) &&
+                !hunter.CanInvestFocus(SpecializationId.None) && hunter.AvailableFocusPoints == 1,
+                "预览合法门类和可用预算时不扣专注点");
+            c.Expect(hunter.TryInvestFocus(Bow) && !hunter.CanInvestFocus(Bow), "开局专注投入弓术且不能重复花费");
             c.Equal(0.75d, hunter.GetTrainingMultiplier(Bow), "首点专注将当前速度提高到 75%");
             c.Expect(!hunter.TryInvestFocus(SpecializationId.Cooking), "同一自由点不能再投烹饪");
             c.Expect(hunter.TryTrain(Bow, 14d), "登记一次实扣七血的射击");
@@ -114,11 +117,16 @@ namespace WyrmTavern.Combat.Editor
                 apprentice.TryLearn(tree, "another"), "50 级可以同时尝试同层的两个选项");
             c.Equal(0, apprentice.GetAvailablePoints(Bow), "两个入门选项共花 6 点");
             c.Expect(skills.TryRaiseLevel(Bow, 200), "升到第四层门槛");
+            c.Expect(skills.CanLearn(tree, "one") && !skills.HasLearned(Bow, "one") &&
+                skills.GetAvailablePoints(Bow) == 36 && !skills.CanLearn(tree, "two") &&
+                !skills.CanLearn(null, "one"), "浏览节点只读取资格，空树和缺少前置的节点不可选");
             c.Expect(!skills.TryLearn(tree, "two"), "尚未学习上层");
             c.Expect(!skills.TryLearn(tree, "last-a"), "不能提前学习顶层");
             c.Expect(skills.TryLearn(tree, "one") && skills.TryLearn(tree, "two") &&
                 skills.TryLearn(tree, "three") && skills.TryLearn(tree, "core-a"), "逐层学习到第四层");
             c.Equal(8, skills.GetAvailablePoints(Bow), "第四层主修共花 28 点");
+            c.Expect(!skills.CanLearn(tree, "one") && !skills.CanLearn(tree, "core-b"),
+                "节点学过或余额不足时，预览与购买一致");
             c.Expect(!skills.TryLearn(tree, "one") && !skills.TryLearn(tree, "core-b"),
                 "拒绝重复购买和余额不足的选项");
             c.Equal(8, skills.GetAvailablePoints(Bow), "拒绝后余额不变");
@@ -193,9 +201,12 @@ namespace WyrmTavern.Combat.Editor
             var hunter = c.Character("猎人", strength: 16, perception: 20);
             var guard = c.Character("持盾守卫", constitution: 14);
             var weapon = c.Weapon(bonus: 1, category: weaponSkill == Bow ? WeaponCategory.Ranged : WeaponCategory.Melee,
-                specialization: weaponSkill);
+                specialization: weaponSkill, bowKind: weaponSkill == Bow ? BowKind.Longbow : BowKind.None);
             c.Expect(hunter.Specializations.TryRaiseLevel(Bow, 300), "猎人只有弓术达到 300 级");
-            c.Start(6, BattleParticipant.ForScriptedLoadout(hunter, "hunters", weapon: weapon),
+            c.Expect(hunter.Equipment.TryEquip(weaponSkill == Bow ? CharacterEquipmentSlot.OffHand : CharacterEquipmentSlot.MainHand, weapon),
+                "使用实际装备训练武器");
+            if (weaponSkill == Bow) HunterAttackExample.LoadQuiver(hunter, 1);
+            c.Start(6, new BattleParticipant(hunter, "hunters"),
                 BattleParticipant.ForScriptedLoadout(guard, "guards", protection: new BattleProtection(c.Shield(physical: 2),
                     new[] { c.Armor(ArmorSlot.Torso, physical: 3) })));
             c.AdvanceTo(hunter);
@@ -213,9 +224,11 @@ namespace WyrmTavern.Combat.Editor
             {
                 var hunter = c.Character("猎人", strength: 16, perception: 20);
                 var guard = c.Character("守卫", constitution: 14);
-                var bow = c.Weapon(category: WeaponCategory.Ranged, specialization: Bow, bonus: 1);
+                var bow = c.Weapon(category: WeaponCategory.Ranged, specialization: Bow, bonus: 1, bowKind: BowKind.Longbow);
                 c.Expect(hunter.Specializations.TryRaiseLevel(Bow, 325), "设定 325 弓术的猎人");
-                c.Start(seed, BattleParticipant.ForScriptedLoadout(hunter, "hunter", weapon: bow),
+                c.Expect(hunter.Equipment.TryEquip(CharacterEquipmentSlot.OffHand, bow), "装备猎弓");
+                HunterAttackExample.LoadQuiver(hunter, 1);
+                c.Start(seed, new BattleParticipant(hunter, "hunter"),
                     BattleParticipant.ForScriptedLoadout(guard, "guard", protection: new BattleProtection(c.Shield(physical: 2))));
                 c.AdvanceTo(hunter);
                 var shot = c.Attack(hunter, guard);

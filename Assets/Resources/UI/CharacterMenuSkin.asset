@@ -14,8 +14,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   inkFont: {fileID: 12800000, guid: 8d911eb5fc53571c9c44ee9ec2c51457, type: 3}
   inkMaterial: {fileID: 2100000, guid: 420b8bdded5956c29becdfecc3f64c90, type: 2}
+  folioQualityHeader: {fileID: 2100000, guid: be3549725c3941afbaeeefd03246d7fa, type: 2}
+  itemTooltipStyle: 0
   scrollListPrefab: {fileID: 11400001, guid: 7df404a3f45d48c3b0296f367645287b, type: 3}
+  traitQualityInks:
+  - {r: 0.2039, g: 0.3451, b: 0.2314, a: 1}
+  - {r: 0.1765, g: 0.3176, b: 0.4588, a: 1}
+  - {r: 0.4275, g: 0.2353, b: 0.4078, a: 1}
+  - {r: 0.4941, g: 0.2824, b: 0.0863, a: 1}
   parts:
+  - key: Specialization/FocusSeal
+    sprite: {fileID: 21300000, guid: a6737f2f8bb24070b7e60afb48e24621, type: 3}
+  - key: Specialization/DragonDivider
+    sprite: {fileID: 21300000, guid: 37ed3a5b44a5459db69635cfbc6c4ea2, type: 3}
+  - key: Icons/injury-feet
+    sprite: {fileID: 21300000, guid: d903612289b2484dbf8b07a817eb402a, type: 3}
+  - key: Icons/injury-hands
+    sprite: {fileID: 21300000, guid: 61dacb8e7a4c46c5bc1aa980d9c3a265, type: 3}
+  - key: Icons/injury-torso
+    sprite: {fileID: 21300000, guid: 2bbead56ce434416a5fab3187d47ab03, type: 3}
+  - key: Icons/injury-head
+    sprite: {fileID: 21300000, guid: 3e777d076efd45e0a1ca23226c0a3bc8, type: 3}
+  - key: injury-meridians
+    sprite: {fileID: 21300000, guid: 81809d03706f4c12a69b67d470967f2e, type: 3}
+  - key: injury-silhouette
+    sprite: {fileID: 21300000, guid: 9ea238fecb8c4778ad6dbeed80fac33e, type: 3}
   - key: Icons/amulet
     sprite: {fileID: 21300000, guid: ea36a40abf105a299f496638a630cb40, type: 3}
   - key: Icons/belt
@@ -24,6 +47,8 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 882d3039f99c50039e437a752f0af2f7, type: 3}
   - key: Icons/bow
     sprite: {fileID: 21300000, guid: eee5818b1c6f5f2684d037b7cf9840da, type: 3}
+  - key: Icons/quiver
+    sprite: {fileID: 21300000, guid: 8e882293bfc849c68b1ff8c6c7225233, type: 3}
   - key: Icons/bracelet
     sprite: {fileID: 21300000, guid: 720e18df2fe45c189d650338b8662c4e, type: 3}
   - key: Icons/chest

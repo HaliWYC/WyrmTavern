@@ -19,10 +19,10 @@
   "cabinet": {"x":410,"y":352,"cols":18,"rows":8},
   "cell": 14,
   "items": [
-    {"id":"jerkin","label":"猎人皮甲","src":"leather-jerkin.png","cols":4,"rows":5,"tableCol":1,"tableRow":0,"cabinetCol":6,"cabinetRow":2,"guestCol":1,"guestRow":0,"inGuestStock":true,"guestItem":true,"category":3,"price":15},
-    {"id":"pouch","label":"带扣皮袋","src":"buckle-pouch.png","cols":1,"rows":1,"tableCol":8,"tableRow":3,"cabinetCol":13,"cabinetRow":4,"guestCol":8,"guestRow":2,"inGuestStock":true,"guestItem":true,"category":5,"price":4},
-    {"id":"whetstone","label":"磨刀石","src":"whetstone.png","cols":2,"rows":1,"tableCol":13,"tableRow":2,"cabinetCol":15,"cabinetRow":6,"guestCol":13,"guestRow":2,"inGuestStock":true,"guestItem":true,"category":4,"price":3},
-    {"id":"chest","label":"木箱","src":"wooden-chest.png","cols":3,"rows":2,"tableCol":0,"tableRow":0,"cabinetCol":1,"cabinetRow":6,"inCabinet":true,"guestItem":false},
-    {"id":"spare-jerkin","label":"备用皮甲","src":"leather-jerkin.png","cols":4,"rows":5,"tableCol":9,"tableRow":0,"cabinetCol":0,"cabinetRow":0,"inCabinet":true,"guestItem":false,"category":3,"price":32}
+    {"id":"jerkin","definitionId":"expedition.hunter-jerkin","label":"猎人皮甲","src":"leather-jerkin.png","cols":4,"rows":5,"tableCol":1,"tableRow":0,"cabinetCol":6,"cabinetRow":2,"guestCol":1,"guestRow":0,"inGuestStock":true,"qualityTier":0,"quality":50,"guestItem":true,"category":3,"price":15},
+    {"id":"pouch","label":"带扣皮袋","src":"buckle-pouch.png","cols":1,"rows":1,"tableCol":8,"tableRow":3,"cabinetCol":13,"cabinetRow":4,"guestCol":8,"guestRow":2,"inGuestStock":true,"qualityTier":0,"quality":50,"guestItem":true,"category":5,"price":4},
+    {"id":"whetstone","label":"磨刀石","src":"whetstone.png","cols":2,"rows":1,"tableCol":13,"tableRow":2,"cabinetCol":15,"cabinetRow":6,"guestCol":13,"guestRow":2,"inGuestStock":true,"qualityTier":0,"quality":50,"guestItem":true,"category":4,"price":3},
+    {"id":"chest","label":"木箱","src":"wooden-chest.png","cols":3,"rows":2,"tableCol":0,"tableRow":0,"cabinetCol":1,"cabinetRow":6,"inCabinet":true,"qualityTier":0,"quality":50,"guestItem":false},
+    {"id":"spare-jerkin","definitionId":"expedition.hunter-jerkin","label":"备用皮甲","src":"leather-jerkin.png","cols":4,"rows":5,"tableCol":9,"tableRow":0,"cabinetCol":0,"cabinetRow":0,"inCabinet":true,"qualityTier":0,"quality":50,"guestItem":false,"category":3,"price":32}
   ]
 }

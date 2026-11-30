@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aceec346821342fd88f494b87ec57606, type: 3}
+  m_Name: HunterBow
+  m_EditorClassIdentifier:
+  definitionId: expedition.hunter-bow
+  displayName: 猎人长弓
+  sprite: {fileID: 21300000, guid: eee5818b1c6f5f2684d037b7cf9840da, type: 3}
+  defaultQuality: 0
+  defaultQualityScore: 50
+  gridSize: {x: 2, y: 5}
+  basePrice: 14
+  weightGrams: 2000
+  weaponCategory: 1
+  weaponFamily: hunter-bow
+  gripModes: 1
+  projectileMode: 1
+  bowKind: 1
+  normalAttackSpecialization: 6
+  attackDiceCount: 1
+  attackDieSides: 6

@@ -3,8 +3,8 @@ guid: a31e6f06eff65106a4d0e8f8da60dcb3
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3960259407536092533
-    second: gloves_0
+      213: 21300000
+    second: gloves
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 0
@@ -128,15 +128,15 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: gloves_0
+      name: gloves
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 48
-        height: 48
+        x: 6
+        y: 4
+        width: 36
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -144,7 +144,7 @@ TextureImporter:
       tessellationDetail: -1
       bones: []
       spriteID: b8a896b1d055a09c0800000000000000
-      internalID: -3960259407536092533
+      internalID: 21300000
       vertices: []
       indices: 
       edges: []
@@ -162,7 +162,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      gloves: 21300000
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

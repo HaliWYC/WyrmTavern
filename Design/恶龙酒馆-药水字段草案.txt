@@ -17,8 +17,8 @@ appraisalProfileRef / freshnessProfileRef
 二、实际的一瓶药 ItemDetails
 
 instanceId、definitionId、ownerId、location　追踪本瓶的真实身份、真实药液款式、物主与位置。买回同一瓶后，真实内容与状态继续沿用。
-effectList　必填、有序。存本瓶每剂实际具有的效果条目。各条引用可复用的效果定义，可携带该瓶专有参数。不同品质或真实内容的药瓶可得到不同的列表或参数。调节某一瓶不会回写同款或其他瓶。若制作时已将品质换算为药效数值，服用时直接读取该数值。展示与成交保持列表原样。
-quality　制成品必填，0–100 整数，沿用五档；药效和价格怎样随品质修正，留给共用的品质规则。无需把最终治疗量或面板加成重复存进每瓶药。
+effectList　必填、有序。存本瓶每剂实际具有的效果条目。各条引用可复用的效果定义，可携带该瓶专有参数。不同品质或真实内容的药瓶可得到不同的列表或参数。调节某一瓶不会回写同款或其他瓶。若制作时已将品质和成色换算为药效数值，服用时直接读取该数值。展示与成交保持列表原样。
+Quality、QualityScore　记录品质和 0–100 的整数成色。药效和价格怎样受两者修正，留待共用品质规则确定。无需把最终治疗量或面板加成重复存进每瓶药。
 freshnessState、defects[]　适用时记录真实鲜度及污染等独立缺陷。变质的外观由该份鲜度产生。鉴定记录另存老板已经查明什么。
 presentedAsId　仅在货品按另一种药水出售时填写，区分标签宣称与真实内容。伪药可以装在真瓶里，未识破的标签可影响报价，喝下去时执行真实内容受品质、变质等影响后的效果。
 remainingDoses　仅多剂款保存瓶内余量。几瓶是件数，一瓶还可服几剂是剂数，普通单剂瓶无需重复保存两个余额。特殊可重复使用款沿用 maxDurability 与 currentDurability，磨损与剩余剂量各自记录。
@@ -51,4 +51,4 @@ remainingDoses　仅多剂款保存瓶内余量。几瓶是件数，一瓶还可
 
 解毒范围和完全清除／减层规则后续按配方讨论。
 
-依据：同目录的物品一级分类与制作五档品质草案；渡口鉴定外观草案；《恶龙酒馆 战斗系统策划书》v0.2 第 10.1、10.2 节；Mysterious_Cards/Assets/Scripts/Ability/Ability_SO.cs 和 Assets/Scripts/Effects/EffectData_SO.cs。
+依据：同目录的物品一级分类与制作品质与成色草案；渡口鉴定外观草案；《恶龙酒馆 战斗系统策划书》v0.2 第 10.1、10.2 节；Mysterious_Cards/Assets/Scripts/Ability/Ability_SO.cs 和 Assets/Scripts/Effects/EffectData_SO.cs。

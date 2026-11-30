@@ -21,10 +21,19 @@ namespace WyrmTavern.Items
         public string ServingUnit => servingUnit;
         public bool Perishable => perishable;
 
-        public FoodAndDrinkDetails CreateBatch(int producedServings, int quality = 50)
+        public FoodAndDrinkDetails CreateBatch(int producedServings) =>
+            CreateBatch(producedServings, DefaultQuality, DefaultQualityScore);
+
+        public FoodAndDrinkDetails CreateBatch(int producedServings, int qualityScore) =>
+            CreateBatch(producedServings, DefaultQuality, qualityScore);
+
+        public FoodAndDrinkDetails CreateBatch(int producedServings, ItemQuality quality) =>
+            CreateBatch(producedServings, quality, DefaultQualityScore);
+
+        public FoodAndDrinkDetails CreateBatch(int producedServings, ItemQuality quality, int qualityScore)
         {
             var foodAndDrink = new FoodAndDrinkDetails(this, producedServings);
-            foodAndDrink.Initialize(quality);
+            foodAndDrink.Initialize(quality, qualityScore);
             return foodAndDrink;
         }
 

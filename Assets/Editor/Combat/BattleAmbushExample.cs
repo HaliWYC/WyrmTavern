@@ -31,7 +31,7 @@ namespace WyrmTavern.Combat.Editor
             var chest = ScriptableObject.CreateInstance<ArmorDefinitionDataSO>();
             try
             {
-                HunterAttackExample.SetWeapon(bow, WeaponCategory.Ranged, WeaponGrip.TwoHanded, 8, 1);
+                HunterAttackExample.SetWeapon(bow, WeaponCategory.Ranged, WeaponGrip.OneHanded, 8, 1, bowKind: BowKind.Longbow);
                 HunterAttackExample.SetWeapon(sword, WeaponCategory.Melee, WeaponGrip.OneHanded, 6, 0);
                 HunterAttackExample.SetProtection(shield, 2);
                 HunterAttackExample.SetProtection(chest, 3);
@@ -63,9 +63,12 @@ namespace WyrmTavern.Combat.Editor
         {
             var hunter = new CharacterDetails("猎人", new CharacterAttributes(16, 10, 10, 20, 10, 10));
             var guard = new CharacterDetails("持盾守卫", new CharacterAttributes(10, 10, 10, 10, 14, 10));
+            if (!hunter.Equipment.TryEquip(CharacterEquipmentSlot.OffHand, (WeaponItemDetails)bow.CreateItem()))
+                throw new InvalidOperationException("猎人无法装备猎弓。");
+            HunterAttackExample.LoadQuiver(hunter, 2);
             var roster = new[]
             {
-                BattleParticipant.ForScriptedLoadout(hunter, "hunter", weapon: (WeaponItemDetails)bow.CreateItem()),
+                new BattleParticipant(hunter, "hunter"),
                 BattleParticipant.ForScriptedLoadout(guard, "guard", protection: new BattleProtection((ShieldItemDetails)shield.CreateItem(),
                     new[] { (ArmorItemDetails)chest.CreateItem() }))
             };
@@ -114,9 +117,12 @@ namespace WyrmTavern.Combat.Editor
         {
             var hunter = new CharacterDetails("猎人", new CharacterAttributes(16, 10, 10, 20, 10, 10));
             var guard = new CharacterDetails("持盾守卫", new CharacterAttributes(10, 10, 10, 10, 30, 10));
+            if (!hunter.Equipment.TryEquip(CharacterEquipmentSlot.OffHand, (WeaponItemDetails)bow.CreateItem()))
+                throw new InvalidOperationException("猎人无法装备猎弓。");
+            HunterAttackExample.LoadQuiver(hunter, 2);
             var roster = new List<BattleParticipant>
             {
-                BattleParticipant.ForScriptedLoadout(hunter, "hunter", weapon: (WeaponItemDetails)bow.CreateItem(), cell: Vector2Int.zero),
+                new BattleParticipant(hunter, "hunter", cell: Vector2Int.zero),
                 BattleParticipant.ForScriptedLoadout(guard, "guard", weapon: (WeaponItemDetails)sword.CreateItem(), cell: new Vector2Int(2, 0),
                     protection: new BattleProtection((ShieldItemDetails)shield.CreateItem(), new[] { (ArmorItemDetails)chest.CreateItem() }),
                     resistsSurprise: alert)

@@ -17,6 +17,6 @@ namespace WyrmTavern.Items
             this.definition = definition;
         }
 
-        // The item source will set this piece's purity. Pricing and refining will read it alongside Quality.
+        // The item source will set this piece's purity. Pricing and refining will read it alongside QualityScore.
     }
 }

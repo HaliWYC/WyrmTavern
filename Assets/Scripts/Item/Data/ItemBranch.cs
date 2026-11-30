@@ -16,6 +16,9 @@ namespace WyrmTavern.Items
         Armor = 1,
         Shield = 2,
         Accessory = 3,
+        Quiver = 4,
+        // Keep the value previously serialized for arrows.
+        Ammunition = 14,
         FoodAndDrink = 10,
         Potion = 11,
         CastScroll = 12,

@@ -24,6 +24,11 @@ namespace WyrmTavern.Items
         ThrownWeapon
     }
 
+    public enum BowKind
+    {
+        None, Longbow, Shortbow
+    }
+
     public enum ArmorSlot
     {
         Head,
@@ -47,6 +52,24 @@ namespace WyrmTavern.Items
 
         public int PhysicalResistance => Mathf.Max(0, physicalResistance);
         public int MagicResistance => Mathf.Max(0, magicResistance);
+
+        internal static int PercentAt(DurabilityDetails durability)
+        {
+            int remaining = durability.Current;
+            if (remaining == 0) return 0;
+            if (remaining * 2L > durability.Max) return 100;
+            return remaining * 4L > durability.Max ? 75 : 50;
+        }
+
+        internal ProtectionValues AtPercent(int percent)
+        {
+            int Scale(int intact) => percent == 0 || intact == 0 ? 0 : Math.Max(1, (int)((long)intact * percent / 100));
+            return new ProtectionValues
+            {
+                physicalResistance = Scale(PhysicalResistance),
+                magicResistance = Scale(MagicResistance)
+            };
+        }
     }
 
     public enum AccessoryKind

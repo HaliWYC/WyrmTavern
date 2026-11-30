@@ -36,6 +36,7 @@ namespace WyrmTavern.FerryLanding
     {
         private readonly TradeScreenPlan plan;
         private readonly TradeScreenPlan.Item[] items;
+        private readonly Dictionary<TradeScreenPlan.Item, (Vector2Int origin, int turns, bool flipped)> guestPacking = new();
 
         private readonly struct PurchasePlacement
         {
@@ -57,6 +58,23 @@ namespace WyrmTavern.FerryLanding
             this.plan = plan;
             items = plan.items ?? Array.Empty<TradeScreenPlan.Item>();
             GuestBudget = Math.Max(0, plan.customer?.budget ?? 0);
+            foreach (var item in items)
+                if (item != null && item.guestItem && plan.guestStock != null)
+                    guestPacking[item] = (new Vector2Int(item.guestCol, item.guestRow), item.quarterTurns, item.flipped);
+        }
+
+        // The demo visitor can return with the same purse and any goods they still own.
+        public void PackGuestWares()
+        {
+            foreach (var pair in guestPacking)
+            {
+                var item = pair.Key;
+                if (!item.guestItem || item.delivered) continue;
+                var packing = pair.Value;
+                item.SetPlacement(TradeZone.GuestStock, packing.origin.x, packing.origin.y);
+                item.quarterTurns = packing.turns;
+                item.flipped = packing.flipped;
+            }
         }
 
         public static string CategoryLabel(TradeCategory category) => category switch

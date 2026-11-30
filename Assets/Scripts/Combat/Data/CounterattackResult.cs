@@ -16,6 +16,7 @@ namespace WyrmTavern.Combat
         public bool Triggered => PhysicalTriggered || MagicTriggered;
         public BodyPart? BodyPart { get; internal set; }
         public string WeaponInstanceId { get; internal set; }
+        public BattleArrowSpent? ArrowSpent { get; internal set; }
         public IReadOnlyList<int> DamageRolls { get; internal set; } = Array.Empty<int>();
         public int PhysicalRawDamage { get; internal set; }
         public int MagicRawDamage { get; internal set; }

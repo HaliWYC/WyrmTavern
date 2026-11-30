@@ -28,7 +28,7 @@ namespace WyrmTavern.Items
                 freshness = new FreshnessDetails();
         }
 
-        // Portioning copies current quality and freshness and keeps the batch identity.
+        // Portions inherit the batch's quality tier, quality score and current freshness.
         // The inventory system will transfer servings between actual containers.
         // Spoilage comes from freshness. Defects only record independent issues such as contamination.
     }

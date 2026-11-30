@@ -19,8 +19,7 @@ namespace WyrmTavern.Combat
         private bool scriptedLoadout;
         public WeaponItemDetails Weapon { get; }
         public WeaponItemDetails OffHandWeapon { get; }
-        internal WeaponItemDetails NormalAttackWeapon => Weapon?.WeaponDefinition && Weapon.WeaponDefinition.HasNormalAttack
-            ? Weapon : OffHandWeapon;
+        internal WeaponItemDetails NormalAttackWeapon => WeaponItemDetails.SelectNormalAttack(Weapon, OffHandWeapon);
         public Vector2Int? Cell { get; }
         public int PhysicalCounterBonus { get; }
         public int MagicCounterBonus { get; }
@@ -76,6 +75,9 @@ namespace WyrmTavern.Combat
             var main = Weapon;
             var off = OffHandWeapon;
             var protection = Protection;
+            // Older encounters passed a lone bow as the primary weapon.
+            if (main?.WeaponDefinition?.IsBow == true && off == null)
+                (main, off) = (null, main);
             if (!scriptedLoadout || !equipment.IsEmpty)
             {
                 var armor = equipment.GetArmor();
@@ -89,6 +91,12 @@ namespace WyrmTavern.Combat
                 main = equipment.MainHandWeapon;
                 off = equipment.OffHandWeapon;
                 protection = new BattleProtection(equipment.Shield, armor);
+            }
+            else if (main?.WeaponDefinition?.IsBow == true ||
+                     (off?.WeaponDefinition?.IsBow == true && (main != null || protection.HasShield)))
+            {
+                reason = "持弓时左手装备弓，右手仅可装备箭袋。";
+                return false;
             }
             snapshot = new BattleParticipant(Character, TeamId, Actions, protection, ControllerId, main, Cell,
                 off, PhysicalCounterBonus, MagicCounterBonus, OpeningIntel, NormalAttackMagicBonus,

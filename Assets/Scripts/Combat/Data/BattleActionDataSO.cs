@@ -32,6 +32,8 @@ namespace WyrmTavern.Combat
     public sealed class BattleActionDataSO : ScriptableObject
     {
         [SerializeField] private string actionId;
+        [SerializeField, InspectorName("招式名称")] private string displayName;
+        [SerializeField, InspectorName("招式说明"), TextArea] private string description;
         [SerializeField] private BattleActionKind kind;
         [SerializeField] private BattleTargetRule targetRule;
         [Tooltip("伤害或治疗的基础值；增减益可使用带符号的修正值。")]
@@ -46,6 +48,8 @@ namespace WyrmTavern.Combat
         [SerializeField, Min(1)] private int buffTurns = 1;
 
         public string ActionId => actionId;
+        public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? name : displayName;
+        public string Description => description;
         public BattleActionKind Kind => kind;
         public BattleTargetRule TargetRule => targetRule;
         public int BaseAmount => baseAmount;

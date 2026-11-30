@@ -28,7 +28,7 @@ namespace WyrmTavern.Combat.Editor
             var chest = ScriptableObject.CreateInstance<ArmorDefinitionDataSO>();
             try
             {
-                SetWeapon(bow, WeaponCategory.Ranged, WeaponGrip.TwoHanded, 8, 1, SpecializationId.Bow);
+                SetWeapon(bow, WeaponCategory.Ranged, WeaponGrip.OneHanded, 8, 1, SpecializationId.Bow, BowKind.Longbow);
                 SetWeapon(sword, WeaponCategory.Melee, WeaponGrip.OneHanded, 6, 0, SpecializationId.Sword);
                 SetProtection(shield, 2);
                 SetProtection(chest, 3);
@@ -51,16 +51,42 @@ namespace WyrmTavern.Combat.Editor
         }
 
         internal static void SetWeapon(WeaponDefinitionDataSO weapon, WeaponCategory category, WeaponGrip grip, int sides,
-            int bonus, SpecializationId specialization = SpecializationId.None)
+            int bonus, SpecializationId specialization = SpecializationId.None, BowKind bowKind = BowKind.None)
         {
             using var settings = new SerializedObject(weapon);
             settings.FindProperty("weaponCategory").intValue = (int)category;
+            settings.FindProperty("bowKind").intValue = (int)bowKind;
             settings.FindProperty("normalAttackSpecialization").intValue = (int)specialization;
             settings.FindProperty("gripModes").intValue = (int)grip;
             settings.FindProperty("attackDiceCount").intValue = 1;
             settings.FindProperty("attackDieSides").intValue = sides;
             settings.FindProperty("attackDamageBonus").intValue = bonus;
             settings.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // Examples load real arrow instances through the same equipment and pack APIs as the player.
+        internal static QuiverItemDetails LoadQuiver(CharacterDetails hunter, int ordinary, int fire = 0)
+        {
+            if (hunter.Equipment.Quiver == null)
+            {
+                var definition = AssetDatabase.LoadAssetAtPath<QuiverDefinitionDataSO>("Assets/GameData/Item/Equipment/HunterQuiver.asset");
+                if (!hunter.Equipment.TryEquip(CharacterEquipmentSlot.MainHand, (QuiverItemDetails)definition.CreateItem()))
+                    throw new InvalidOperationException("猎人无法装备箭袋。");
+            }
+            Load("OrdinaryArrow", ordinary);
+            Load("FireArrow", fire);
+            return hunter.Equipment.Quiver;
+
+            void Load(string name, int count)
+            {
+                var definition = AssetDatabase.LoadAssetAtPath<ArrowDefinitionDataSO>($"Assets/GameData/Item/Equipment/Ammunition/{name}.asset");
+                for (int i = 0; i < count; i++)
+                {
+                    var arrow = definition.CreateItem();
+                    if (!hunter.Backpack.TryAdd(arrow) || !hunter.Equipment.TryLoadArrow(arrow))
+                        throw new InvalidOperationException($"无法装入{name}。");
+                }
+            }
         }
 
         internal static void SetProtection(EquipmentDefinitionDataSO gear, int physicalResistance, ArmorSlot slot = ArmorSlot.Torso)
@@ -80,11 +106,12 @@ namespace WyrmTavern.Combat.Editor
             var guard = new CharacterDetails("持盾守卫", new CharacterAttributes(10, 10, 10, 10, veteran ? 30 : 14, 10));
             var shieldItem = (ShieldItemDetails)shield.CreateItem();
             var chestItem = (ArmorItemDetails)chest.CreateItem();
-            if (!hunter.Equipment.TryEquip(CharacterEquipmentSlot.MainHand, (WeaponItemDetails)bow.CreateItem()) ||
+            if (!hunter.Equipment.TryEquip(CharacterEquipmentSlot.OffHand, (WeaponItemDetails)bow.CreateItem()) ||
                 !guard.Equipment.TryEquip(CharacterEquipmentSlot.OffHand, shieldItem) ||
                 !guard.Equipment.TryEquip(CharacterEquipmentSlot.Torso, chestItem) ||
                 (veteran && !guard.Equipment.TryEquip(CharacterEquipmentSlot.MainHand, (WeaponItemDetails)guardSword.CreateItem())))
                 throw new InvalidOperationException("猎人或守卫的装备位配置无效。");
+            LoadQuiver(hunter, 1);
             var roster = new[] {
                 new BattleParticipant(hunter, "hunter", cell: Vector2Int.zero,
                     openingIntel: hasIntel ? new BattleOpeningIntel(guard.InstanceId, BodyPart.Torso) : null),

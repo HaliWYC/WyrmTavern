@@ -26,6 +26,11 @@ namespace WyrmTavern.Combat.Editor
             var suite = new BattleRegressionSuite();
             CharacterDataChecks.Run(suite);
             CharacterLoadoutChecks.Run(suite);
+            BackpackMovementChecks.Run(suite);
+            BackpackEquipmentChecks.Run(suite);
+            QuiverInventoryChecks.Register(suite);
+            ItemQualityChecks.Register(suite);
+            EquipmentTooltipChecks.Register(suite);
             BattlePreparationChecks.Run(suite);
             BattleSpecializationChecks.Run(suite);
             BattleNormalAttackChecks.Run(suite);
@@ -33,6 +38,7 @@ namespace WyrmTavern.Combat.Editor
             BattleOpeningChecks.Run(suite);
             BattleCounterattackChecks.Run(suite);
             BattleAmbushChecks.Run(suite);
+            BattleAmmunitionChecks.Register(suite);
             Debug.Log($"战斗回归：{suite.passed} 个用例通过，{suite.assertions} 项检查通过，{suite.failures.Count} 个用例失败。");
             if (suite.failures.Count > 0)
                 throw new AggregateException("战斗回归测试失败。", suite.failures);
@@ -92,11 +98,11 @@ namespace WyrmTavern.Combat.Editor
 
         internal WeaponItemDetails Weapon(int sides = 8, int bonus = 0, int diceCount = 1, int accuracy = 0,
             WeaponGrip grip = WeaponGrip.OneHanded, WeaponCategory category = WeaponCategory.Melee,
-            SpecializationId specialization = SpecializationId.None) =>
+            SpecializationId specialization = SpecializationId.None, BowKind bowKind = BowKind.None) =>
             (WeaponItemDetails)Definition<WeaponDefinitionDataSO>(
                 ("attackDiceCount", diceCount), ("attackDieSides", sides), ("attackDamageBonus", bonus),
                 ("accuracyModifier", accuracy), ("gripModes", (int)grip), ("weaponCategory", (int)category),
-                ("normalAttackSpecialization", (int)specialization)).CreateItem();
+                ("normalAttackSpecialization", (int)specialization), ("bowKind", (int)bowKind)).CreateItem();
 
         internal ShieldItemDetails Shield(int physical = 0, int magic = 0, int durability = 100) =>
             (ShieldItemDetails)Definition<ShieldDefinitionDataSO>(("protection.physicalResistance", physical),

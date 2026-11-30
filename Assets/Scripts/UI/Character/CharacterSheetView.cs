@@ -32,6 +32,11 @@ namespace WyrmTavern.UI
         private CharacterSheetScroll status;
         private CharacterSheetScroll specializations;
         private CharacterSheetScroll traits;
+        private bool showingInjuries;
+        private RectTransform equipmentPage;
+        private RectTransform injuriesPage;
+        private Image equipmentTab;
+        private Image injuryTab;
 
         public static CharacterSheetView Create(RectTransform parent, CharacterDetails character, Font font, Sprite portrait = null)
         {
@@ -52,6 +57,7 @@ namespace WyrmTavern.UI
         {
             // Reopening the same person's sheet retains three independent scroll positions.
             bool same = next != null && character != null && next.InstanceId == character.InstanceId;
+            if (!same) showingInjuries = false;
             float statusPosition = same && status != null ? status.Scroll.verticalNormalizedPosition : 1f;
             float specPosition = same && specializations != null ? specializations.Scroll.verticalNormalizedPosition : 1f;
             float traitPosition = same && traits != null ? traits.Scroll.verticalNormalizedPosition : 1f;
@@ -109,6 +115,12 @@ namespace WyrmTavern.UI
             return image;
         }
 
+        internal static void DrawItemIcon(string name, RectTransform parent, Rect bounds, Sprite sprite, Color tint)
+        {
+            var image = AddImage(RectAt(name, parent, new Rect()), sprite, tint);
+            ItemIconLayout.Fit(image, bounds);
+        }
+
         private Image Art(RectTransform parent, Rect bounds, string key, bool sliced = false) =>
             AddImage(RectAt(key, parent, bounds), skin.GetSprite(key), Color.white, sliced);
 
@@ -150,14 +162,91 @@ namespace WyrmTavern.UI
 
         private void DrawPaperDoll(Sprite portrait)
         {
-            var panel = Panel("人物", new Rect(0, 0, 590, 915), false);
-            Label(panel, new Rect(28, 18, 381, 68), character.DisplayName, 46, HeadingInk, bold: true);
-            Label(panel, new Rect(402, 30, 155, 47), $"等级  {character.CharacterLevel}", 29,
-                Ink, TextAnchor.MiddleRight);
-            Art(panel, new Rect(28, 88, 534, 3), "divider", true);
+            var panel = Panel("人物", new Rect(48, 0, 542, 915), false);
+            DrawLevel(panel);
+            equipmentTab = BodyTab("角色", 184, false);
+            injuryTab = BodyTab("伤势", 305, true);
+            var bodyBounds = new Rect(0, 161, 542, 520);
+            equipmentPage = RectAt("装备与立绘", panel, bodyBounds);
+            injuriesPage = RectAt("部位伤势", panel, bodyBounds);
+            DrawEquipment(equipmentPage, character, portrait, skin, (parent, rect, value) =>
+                Label(parent, rect, value, 22, Ink, TextAnchor.MiddleCenter));
+            DrawInjuryParts(injuriesPage);
+            SelectBodyTab(showingInjuries);
+
+            Heading(panel, "身份", 24, 692, 494);
+            CharacterIdentity identity = character.Identity;
+            IdentityValue(panel, 25, 758, "种族", identity.RaceId);
+            IdentityValue(panel, 274, 758, "亚种", identity.SubraceId);
+            IdentityValue(panel, 25, 804, "国度", identity.NationId);
+            IdentityValue(panel, 274, 804, "出身", identity.BackgroundId);
+            IdentityValue(panel, 25, 850, "职业", identity.ProfessionId);
+        }
+
+        private void DrawLevel(RectTransform parent)
+        {
+            var header = RectAt("等级与成长", parent, new Rect(23, 11, 496, 140));
+            Label(header, new Rect(0, 0, 326, 57), character.DisplayName, 43, HeadingInk, bold: true);
+            Label(header, new Rect(320, 5, 176, 48), $"等级  {character.CharacterLevel}", 29, Ink, TextAnchor.MiddleRight);
+            var (earned, required) = character.Progression.GetLevelExperience();
+            Label(header, new Rect(0, 59, 58, 34), "经验", 23, Muted);
+            var track = Art(header, new Rect(66, 69, 247, 14), "meter-track", true).rectTransform;
+            float fill = required > 0d ? Mathf.Clamp01((float)(earned / required)) : 1f;
+            if (fill > 0f)
+                Art(track, new Rect(2, 2, 243f * fill, 10), "meter-fill", true).color = new Color32(170, 120, 51, 255);
+            Label(header, new Rect(319, 57, 177, 37), required > 0d ? $"{earned:0.##} / {required:0.##}" : "已满级",
+                23, Ink, TextAnchor.MiddleRight);
+            Label(header, new Rect(0, 98, 235, 33), $"累计经验  {character.Progression.TotalExperience:0.##}", 21, Muted);
+            Label(header, new Rect(238, 98, 258, 33), $"未分配专注点  {character.AvailableFocusPoints}", 21,
+                Muted, TextAnchor.MiddleRight);
+            Art(header, new Rect(0, 139, 496, 3), "divider", true);
+        }
+
+        private Image BodyTab(string title, float y, bool injuries)
+        {
+            var face = Art(stage, new Rect(0, y, 51, 112), "resource-plate", true);
+            face.gameObject.name = title + "竖签";
+            Label(face.rectTransform, new Rect(6, 11, 39, 89), string.Join("\n", title.ToCharArray()),
+                28, HeadingInk, TextAnchor.MiddleCenter);
+            BindButton(face, () => SelectBodyTab(injuries));
+            return face;
+        }
+
+        private static void BindButton(Graphic face, UnityEngine.Events.UnityAction click)
+        {
+            face.raycastTarget = true;
+            var button = face.gameObject.AddComponent<Button>();
+            button.targetGraphic = face;
+            button.navigation = new Navigation { mode = Navigation.Mode.None };
+            button.transition = Selectable.Transition.None;
+            button.onClick.AddListener(click);
+        }
+
+        private void SelectBodyTab(bool injuries)
+        {
+            showingInjuries = injuries;
+            equipmentPage.gameObject.SetActive(!injuries);
+            injuriesPage.gameObject.SetActive(injuries);
+            TintBodyTab(equipmentTab, !injuries);
+            TintBodyTab(injuryTab, injuries);
+        }
+
+        private void TintBodyTab(Image tab, bool active)
+        {
+            tab.sprite = skin.GetSprite(active ? "navigation-selected" : "resource-plate");
+            tab.color = active ? Color.white : new Color32(222, 213, 190, 215);
+            var caption = tab.GetComponentInChildren<Text>();
+            caption.color = active ? HeadingInk : Muted;
+            caption.fontStyle = active ? FontStyle.Bold : FontStyle.Normal;
+        }
+
+        internal static void DrawEquipment(RectTransform panel, CharacterDetails character, Sprite portrait,
+            MenuSkinDataSO skin, Action<RectTransform, Rect, string> drawSlotLabel,
+            Action<CharacterEquipmentSlot, Image, EquipmentItemDetails> bindSlot = null)
+        {
             if (portrait)
             {
-                var art = AddImage(RectAt("人物立绘", panel, new Rect(109, 107, 372, 559)), portrait, Color.white);
+                var art = AddImage(RectAt("人物立绘", panel, new Rect(94, 4, 354, 511)), portrait, Color.white);
                 art.preserveAspect = true;
             }
 
@@ -165,33 +254,78 @@ namespace WyrmTavern.UI
             {
                 var (slot, label, key) = Slots[i];
                 var item = character.Equipment.GetItem(slot);
+                if (slot == CharacterEquipmentSlot.MainHand && character.Equipment.OffHandWeapon?.WeaponDefinition?.IsBow == true)
+                {
+                    label = "箭袋";
+                    key = "quiver";
+                }
                 bool sharedSlot = item != null &&
                     ((slot == CharacterEquipmentSlot.OffHand && item == character.Equipment.GetItem(CharacterEquipmentSlot.MainHand)) ||
                      (slot == CharacterEquipmentSlot.Ring2 && item == character.Equipment.GetItem(CharacterEquipmentSlot.Ring1)));
-                int x = i < 6 ? 22 : 489;
-                int y = 105 + (i % 6) * 94;
-                var cell = Art(panel, new Rect(x, y, 79, 61), "slot-frame", true).rectTransform;
+                int x = i < 6 ? 18 : 452;
+                int y = 4 + (i % 6) * 86;
+                var cell = RectAt(label, panel, new Rect(x, y, 72, 55));
+                var frame = AddImage(cell, skin.GetSprite("slot-frame"), Color.white, true);
                 Sprite icon = sharedSlot ? skin.GetSprite("Icons/linked") : item?.Definition?.Sprite;
                 if (!icon && item is WeaponItemDetails weapon)
-                    icon = SpecializationIcon(weapon.WeaponDefinition.NormalAttackSpecialization);
+                    icon = skin.GetSprite("Icons/" + weapon.WeaponDefinition.NormalAttackSpecialization.ToString().ToLowerInvariant());
                 if (!icon && item is ShieldItemDetails) icon = skin.GetSprite("Icons/shield");
                 if (!icon) icon = skin.GetSprite("Icons/" + key);
                 if (icon)
                 {
-                    var img = AddImage(RectAt("物件", cell, new Rect(10, 4, 59, 52)), icon,
-                        item == null ? EmptySlot : Color.white);
-                    img.preserveAspect = true;
+                    DrawItemIcon("物件", cell, new Rect(8, 3.5f, 56, 48), icon, item == null ? EmptySlot : Color.white);
                 }
-                Label(panel, new Rect(x - 4, y + 61, 87, 30), label, 23, Ink, TextAnchor.MiddleCenter);
+                drawSlotLabel(panel, new Rect(x - 4, y + 55, 80, 28), label);
+                ItemTooltipTarget.Bind(frame, item);
+                bindSlot?.Invoke(slot, frame, item);
+            }
+        }
+
+        private void DrawInjuryParts(RectTransform panel)
+        {
+            Heading(panel, "部位伤势", 23, 0, 496);
+            var figure = new Rect(132, 46, 278, 278f * 320f / 192f);
+            Art(panel, figure, "injury-silhouette").preserveAspect = true;
+            var meridians = Art(panel, figure, "injury-meridians");
+            meridians.preserveAspect = true;
+            meridians.enabled = meridians.sprite != null;
+
+            var regions = new Dictionary<BodyPart, (CharacterInjuryRegionGraphic area, Image row)>();
+            BodyPart? selected = null;
+            void SelectPart(BodyPart part)
+            {
+                selected = selected == part ? null : (BodyPart?)part;
+                foreach (var entry in regions)
+                {
+                    bool active = entry.Key == selected;
+                    entry.Value.area.Select(active);
+                    entry.Value.row.color = active ? new Color32(139, 101, 62, 22) : Color.clear;
+                }
             }
 
-            Heading(panel, "身份", 28, 697, 534);
-            CharacterIdentity identity = character.Identity;
-            IdentityValue(panel, 30, 762, "种族", identity.RaceId);
-            IdentityValue(panel, 304, 762, "亚种", identity.SubraceId);
-            IdentityValue(panel, 30, 808, "国度", identity.NationId);
-            IdentityValue(panel, 304, 808, "出身", identity.BackgroundId);
-            IdentityValue(panel, 30, 854, "职业", identity.ProfessionId);
+            foreach (var injury in character.Injuries)
+            {
+                var part = injury.BodyPart;
+                string name = BodyPartName(part);
+                var area = RectAt(name + "定位", panel, figure).gameObject.AddComponent<CharacterInjuryRegionGraphic>();
+                area.Configure(injury);
+                BindButton(area, () => SelectPart(part));
+
+                var position = CharacterInjuryLayout.Readout(part);
+                var row = AddImage(RectAt(name + "伤势", panel, position), null, Color.clear);
+                BindButton(row, () => SelectPart(part));
+                regions.Add(part, (area, row));
+                bool left = position.x < figure.x;
+                float textX = left ? 0 : 39;
+                var ink = injury.InjuryProgress > 0 || injury.InjuryStackCount > 0 ? new Color32(145, 47, 34, 255) : Muted;
+                var icon = RectAt(name + "图标", row.rectTransform, new Rect(left ? 109 : 0, 10, 36, 36));
+                var sprite = skin.GetSprite("Icons/injury-" + part.ToString().ToLowerInvariant());
+                if (sprite) AddImage(icon, sprite, ink).preserveAspect = true;
+                else icon.gameObject.AddComponent<CharacterInjuryRegionGraphic>().Configure(injury, asIcon: true);
+                Label(row.rectTransform, new Rect(textX, 0, 58, 30), name, 23, HeadingInk, bold: true);
+                Label(row.rectTransform, new Rect(textX + 57, 0, 48, 30), $"{injury.InjuryStackCount} 层", 19, ink, TextAnchor.MiddleRight);
+                Label(row.rectTransform, new Rect(textX, 30, 105, 29), $"进度  {injury.InjuryProgress}", 20, ink);
+            }
         }
 
         private void IdentityValue(RectTransform panel, int x, int y, string name, string value)
@@ -230,7 +364,20 @@ namespace WyrmTavern.UI
             Meter("健康", character.Health, character.MaxHealth, new Color32(123, 179, 151, 255));
             Group(status, "战斗属性");
             Readout("行动状态", character.IsDead ? "死亡" : character.IsDown ? "倒地" : "可行动");
+            Readout("每回合移动", $"{character.MovementCellsPerTurn} 格");
             Readout("物理攻击", Signed(character.PhysicalAttack));
+            var gear = character.Equipment;
+            var weapon = WeaponItemDetails.SelectNormalAttack(gear.MainHandWeapon, gear.OffHandWeapon)?.WeaponDefinition;
+            string damage = "—";
+            if (weapon)
+            {
+                long bonus = (long)character.PhysicalAttack + weapon.AttackDamageBonus +
+                    character.Specializations.GetWeaponDamageBonus(weapon.NormalAttackSpecialization);
+                damage = $"{weapon.AttackDiceCount}d{weapon.AttackDieSides}";
+                if (bonus != 0) damage += bonus.ToString("+0;-0");
+            }
+            Readout("普攻基础伤害", damage);
+            Readout("武器命中加值", weapon ? Signed(weapon.AccuracyModifier) : "—");
             Readout("法术强度", Signed(character.SpellPower));
             Readout("自身物防", Signed(character.PhysicalDefense));
             Readout("自身魔抗", Signed(character.MagicResistance));
@@ -239,16 +386,20 @@ namespace WyrmTavern.UI
             Readout("暴击率", $"{character.CriticalChancePercent:0.##}%");
             Readout("抗暴率", $"{character.CriticalResistancePercent:0.##}%");
             Readout("先攻加成", Signed(character.InitiativeBonus));
-            Readout("移动格数修正", Signed(character.MovementModifier));
             Readout("韧性", $"{character.TenacityPercent}%");
             Readout("每回合恢复耐力", character.StaminaRecoveryPerTurn.ToString());
-            Group(status, "部位伤势");
-            foreach (var injury in character.Injuries)
-                Readout(BodyPartName(injury.BodyPart), $"{injury.InjuryStackCount} 层    进度 {injury.InjuryProgress}");
-            Group(status, "成长");
-            Readout("累计经验", character.Progression.TotalExperience.ToString("0.##"));
-            Readout("未分配专精点", character.AvailableFocusPoints.ToString());
+            Group(status, "装备防护");
+            ProtectionRow("盾牌", gear.Shield?.CurrentProtection);
+            foreach (var (slot, label, _) in Slots)
+                if (slot is CharacterEquipmentSlot.Head or CharacterEquipmentSlot.Torso or CharacterEquipmentSlot.Hands or CharacterEquipmentSlot.Feet)
+                    ProtectionRow(label, (gear.GetItem(slot) as ArmorItemDetails)?.CurrentProtection);
             status.Finish();
+        }
+
+        private void ProtectionRow(string name, ProtectionValues? protection)
+        {
+            Readout(name, protection is ProtectionValues value
+                ? $"物防 {value.PhysicalResistance}　魔抗 {value.MagicResistance}" : "—");
         }
 
         private static string Signed(int value) => value > 0 ? "+" + value : value.ToString();
@@ -318,13 +469,13 @@ namespace WyrmTavern.UI
         private Sprite SpecializationIcon(SpecializationId id) =>
             id == SpecializationId.None ? null : skin.GetSprite("Icons/" + id.ToString().ToLowerInvariant());
 
-        private static string GroupName(SpecializationGroup group) => group switch
+        internal static string GroupName(SpecializationGroup group) => group switch
         {
             SpecializationGroup.Physical => "武器", SpecializationGroup.Magic => "魔法", SpecializationGroup.Gathering => "采集",
             SpecializationGroup.Crafting => "制造", SpecializationGroup.Daily => "日常", _ => group.ToString()
         };
 
-        private static string SpecializationName(SpecializationId id) => id switch
+        internal static string SpecializationName(SpecializationId id) => id switch
         {
             SpecializationId.Sword => "剑术", SpecializationId.Spear => "矛术", SpecializationId.Shield => "盾牌",
             SpecializationId.Dagger => "匕首", SpecializationId.Hammer => "锤术", SpecializationId.Bow => "弓术",
@@ -342,21 +493,65 @@ namespace WyrmTavern.UI
             var panel = Panel("特性", new Rect(1215, 490, 633, 425));
             traits = new CharacterSheetScroll("特性列表", panel, new Rect(23, 69, 587, 334), skin);
             var seen = new HashSet<string>(StringComparer.Ordinal);
+            const float gap = 9f;
+            float x = 0f;
+            float rowHeight = 0f;
             foreach (var entry in character.Traits.Entries)
             {
                 if (entry == null || string.IsNullOrEmpty(entry.TraitId) || !seen.Add(entry.TraitId)) continue;
-                float y = traits.Reserve(59);
-                var row = Art(traits.Content, new Rect(0, y, traits.Width, 51), "trait-chip", true).rectTransform;
-                string name = entry.Definition && !string.IsNullOrWhiteSpace(entry.Definition.DisplayName)
-                    ? entry.Definition.DisplayName : entry.TraitId;
-                Label(row, new Rect(19, 0, traits.Width - 36, 51), name, 25, Ink);
+                var chip = CreateTraitChip(entry);
+                if (x > 0f && x + chip.rect.width > traits.Width)
+                {
+                    traits.Reserve(rowHeight + gap);
+                    x = 0f;
+                    rowHeight = 0f;
+                }
+                chip.anchoredPosition = new Vector2(x, -traits.Height);
+                x += chip.rect.width + gap;
+                rowHeight = Mathf.Max(rowHeight, chip.rect.height);
             }
+            traits.Reserve(rowHeight);
             if (seen.Count == 0)
             {
                 float y = traits.Reserve(49);
                 Label(traits.Content, new Rect(5, y, traits.Width - 10, 48), "暂无特性", 24, Muted);
             }
             traits.Finish();
+        }
+
+        private RectTransform CreateTraitChip(CharacterTraits.Entry entry)
+        {
+            var definition = entry.Definition;
+            string name = definition && !string.IsNullOrWhiteSpace(definition.DisplayName)
+                ? definition.DisplayName : entry.TraitId;
+            int tier = definition ? definition.QualityTier : -1;
+            Color pigment = skin.GetTraitInk(tier);
+            var frame = Art(traits.Content, new Rect(0, 0, 125, 54), "trait-chip", true);
+            frame.color = Color.Lerp(Color.white, pigment, .58f);
+
+            string mark = tier switch
+            {
+                < 0 => "?", 0 => "I", 1 => "II", 2 => "III", 3 => "IV", 4 => "V",
+                _ => ((long)tier + 1).ToString()
+            };
+            var stamp = AddImage(RectAt("品质印", frame.rectTransform, new Rect(8, 10, 34, 34)),
+                null, pigment).rectTransform;
+            var rank = Label(stamp, new Rect(1, 0, 32, 34), mark, 21, new Color32(255, 241, 208, 255), TextAnchor.MiddleCenter);
+            // The seal can grow for future, higher-numbered quality tiers.
+            float stampWidth = Mathf.Max(34, Mathf.Ceil(rank.preferredWidth) + 10);
+            stamp.sizeDelta = new Vector2(stampWidth, 34);
+            rank.rectTransform.sizeDelta = stamp.sizeDelta;
+
+            float nameX = stampWidth + 16;
+            var label = Label(frame.rectTransform, new Rect(nameX, 0, 100, 54), name, 25, Ink);
+            label.resizeTextForBestFit = false;
+            float width = Mathf.Min(traits.Width, Mathf.Max(120, nameX + Mathf.Ceil(label.preferredWidth) + 13));
+            label.rectTransform.sizeDelta = new Vector2(width - nameX - 10, 54);
+            float height = Mathf.Max(54, Mathf.Ceil(label.preferredHeight) + 12);
+            label.rectTransform.sizeDelta = new Vector2(label.rectTransform.rect.width, height);
+            stamp.anchoredPosition = new Vector2(8, -(height - 34) * .5f);
+            frame.rectTransform.sizeDelta = new Vector2(width, height);
+            return frame.rectTransform;
         }
     }
 }

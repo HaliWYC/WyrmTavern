@@ -40,7 +40,7 @@ namespace WyrmTavern.Characters
         public const int StandardMasteryLevel = 300;
         public const int MaxInvestedFocusPerBranch = 5;
         public const int FinalTier = 5;
-        private const int LevelsPerTier = 50;
+        public const int LevelsPerTier = 50;
         private static readonly int[] totalPoints = { 0, 6, 14, 24, 36, 52, 60 };
         private static readonly int[] tierCosts = { 0, 3, 5, 8, 12, 16 };
 
