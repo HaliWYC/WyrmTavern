@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>恶龙酒馆 · 工匠进出柜台</title>
+<style>
+:root{color-scheme:dark;background:#15130f;color:#ebdfc6;font:15px/1.4 system-ui,-apple-system,"PingFang SC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1;display:grid;place-items:center;background:#100e0c}
+#stage{position:relative;width:min(100%,calc((100dvh - 65px)*16/9));aspect-ratio:16/9}#scene{display:block;width:100%;height:auto}
+footer{min-height:65px;display:flex;align-items:center;justify-content:center;gap:10px 20px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid #534432}
+.actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}button{font:inherit;cursor:pointer;padding:7px 14px;min-height:38px;border:1px solid #766149;background:#372e22;color:#f2e3c6;border-radius:4px}
+button:hover{background:#4b3e2d}button:focus-visible{outline:2px solid #efca82;outline-offset:2px}
+#enter{background:#48442c;border-color:#917f50}#reset{background:transparent;color:#c2b396}
+#status{color:#cdbda2;margin:0;font-size:14px}
+.grid-line{fill:none;stroke-width:1.15;shape-rendering:crispEdges}
+@media(max-width:750px){body{min-height:auto}main{flex:none}#stage{width:100%}footer{justify-content:flex-start;gap:8px}#status{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<div id="stage">
+<svg xmlns="http://www.w3.org/2000/svg" id="scene" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">门边柜台，工匠来访</title>
+<desc id="desc">柜台对面是一面墙，右侧是街门，左侧门框外通往大厅。18 列 6 行的验货台面上方是工匠停留的位置。下柜存有老板的木箱。</desc>
+<defs>
+  <clipPath id="visible-lane"><rect x="52" y="0" width="1814" height="444"/></clipPath>
+  <clipPath id="street-passage" clipPathUnits="userSpaceOnUse">
+    <!-- Native 768 × 432 doorway, scaled to this 1920 × 1080 viewBox. -->
+    <path transform="scale(2.5)" d="M671 163V66C676 53 688 43.5 701 43C719.5 42 734.5 57 734.5 77V171.5Z"/>
+    <rect id="inside-threshold" transform="scale(2.5)" x="0" y="0" width="768" height="178"/>
+  </clipPath>
+</defs>
+<g id="architecture"></g>
+<g clip-path="url(#visible-lane)"><g clip-path="url(#street-passage)"><image id="guest" href="../../../FerryLanding/humanoid-base/Source/Chibi/Actors/Craftsman/Front.png" x="616" y="-36" width="480" height="617.143" style="image-rendering:pixelated" visibility="hidden"/></g></g>
+</svg>
+</div>
+</main>
+<footer>
+<div class="actions">
+<button id="enter" type="button" disabled>工匠进店</button>
+<button id="hall" type="button" hidden>交易后去左侧大厅</button>
+<button id="street" type="button" hidden>交易后从右门离店</button>
+<button id="compare" type="button" hidden>从柜前再试另一条路</button>
+<button id="reset" type="button" hidden>从头再看</button>
+</div>
+<p id="status" role="status" aria-live="polite">正在准备柜台。</p>
+</footer>
+<script src="entry-trade-counter.js"></script>
+<script src="entry-trade-motion.js"></script>
+</body>
+</html>

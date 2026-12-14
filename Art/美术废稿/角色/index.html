@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>渡口酒馆 · 角色废稿</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#231b1c;color:#f5e8ce;font:15px/1.5 system-ui,"PingFang SC",sans-serif}
+main{max-width:1136px;margin:auto;padding:30px 24px}
+header,nav,nav div,footer,.links,h2{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,nav,footer{justify-content:space-between}
+header{border-bottom:1px solid #795543;padding-bottom:14px}
+h1,h2{margin:0;font-family:"Songti SC",STSong,serif}
+h1{font-size:30px;letter-spacing:.1em}
+small{color:#d9ac76;font-size:13px;letter-spacing:.2em}
+p,footer{font-size:14px;color:#cdbba5;margin:0}
+nav{margin:18px 0}
+nav div{gap:4px}
+button{font:inherit;cursor:pointer;background:#342728;color:inherit;padding:5px 12px;border:1px solid #71513e;border-radius:3px}
+button:hover{border-color:#d9ac76}
+button[aria-pressed=true]{background:#e7bd81;color:#301c1a;border-color:#f3d096}
+button:focus-visible,a:focus-visible{outline:3px solid #4bbaaa;outline-offset:2px}
+#gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+article{background:#efdfbe;border:1px solid #bd925f;border-radius:4px;overflow:hidden;color:#472324}
+h2{padding:10px 12px 0;font-size:18px;letter-spacing:.05em}
+h2 span{font:13px system-ui;letter-spacing:.05em;color:#92572d}
+article.current{border-color:#83ba9e}
+article.current h2 span{color:white;background:#305648;padding:1px 6px;border-radius:2px}
+.pose{position:relative;width:172px;max-width:100%;height:274px;margin:0 auto;overflow:hidden}
+.pose img{position:absolute;left:50%;image-rendering:pixelated}
+.links{justify-content:center;gap:16px;background:#e4cca6;padding:8px 0;font-size:14px}
+a{color:inherit;text-underline-offset:4px}
+footer{margin-top:18px}
+footer a{color:#efc38c}
+@media(max-width:875px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:20px 12px}}
+@media(max-width:520px){#gallery{gap:8px}h2{font-size:16px;gap:5px;padding:8px 6px 0}nav div:last-child{display:grid;grid-template-columns:repeat(4,1fr);width:100%}.links{gap:8px}}
+@media(max-width:340px){#gallery{grid-template-columns:1fr}}
+</style>
+<main>
+  <header>
+    <div><small>恶龙酒馆　／　渡口</small><h1>角色废稿</h1></div>
+    <p>每种造型只留一版终稿。末格直接读取等距大厅的现用模型预览。</p>
+  </header>
+  <nav aria-label="同角度对照">
+    <div id="actors" role="group" aria-label="角色"></div>
+    <div id="views" role="group" aria-label="朝向"></div>
+  </nav>
+  <section id="gallery" aria-label="造型对照"></section>
+  <footer>
+    <span>前两组保留手绘分层。三渲二稿保留八向站姿和可编辑模型。猎人与守卫从第 04 组开始。</span>
+    <a href="../../FerryLanding/management-tilemap/isometric/run.html">进入等距酒馆 ↗</a>
+  </footer>
+</main>
+<script>
+const hall='../../FerryLanding/management-tilemap/isometric/';
+const stages=[
+  '01-宽肩窄眼','02-直立素体','03-初代三渲二','04-平眉方眼',
+  '05-圆眼红晕','06-立体颊颏','07-脸颊外扩','现用-球形头部'
+];
+const people=['Arthur','Hunter','Guard'];
+const directions=['正面','右下','向右','右上','背面','左上','向左','左下'];
+// 站姿图顺时针排列。手绘图集按房间格轴排行，第一列为站定。
+const handRows=[4,3,7,2,6,1,5,0];
+let actor=0,view=7;
+function display(){
+  const gallery=document.getElementById('gallery');
+  gallery.replaceChildren();
+  stages.forEach((name,i)=>{
+    if(actor!==0 && i<3)return;
+    const [id,title]=name.split('-'), current=id==='现用';
+    const dir=current?hall:name+'/', person=people[actor];
+    const card=document.createElement('article');
+    if(current)card.className='current';
+    card.innerHTML='<h2><span>'+id+'</span>'+title+'</h2><div class="pose"></div><div class="links"></div>';
+    const pose=card.querySelector('.pose');
+    function link(label,url){
+      const a=document.createElement('a');
+      a.textContent=label;
+      a.href=url;
+      a.setAttribute('aria-label',title+' · '+label);
+      card.querySelector('.links').append(a);
+    }
+    function layer(url,width,x,y,alt){
+      const img=new Image();
+      img.alt=alt;
+      img.width=width;
+      img.style.marginLeft=-x+'px';
+      img.style.top=-(y+12)+'px';
+      img.src=url;
+      pose.append(img);
+    }
+    if(i<2){
+      const parts=[['素体','body'],['衣装','outfit']];
+      if(i===1)parts.push(['头发','hair']);
+      for(const [label,key] of parts){
+        const url=dir+'arthur-'+key+'.png';
+        layer(url,224*(key==='body'?11:9),112,handRows[view]*288,label);
+        link(label,url);
+      }
+    }else{
+      const url=dir+person+'-3D-Turn.png';
+      layer(url,688,86+172*(view%4),288*Math.floor(view/4),title+' · '+directions[view]);
+      link('八向图',url);
+      link('模型',dir+(current?'Blender/':'')+person+'.blend');
+    }
+    gallery.append(card);
+  });
+}
+function controls(id,items,selected,change){
+  const bar=document.getElementById(id);
+  items.forEach((name,i)=>{
+    const button=document.createElement('button');
+    button.textContent=name;
+    button.setAttribute('aria-pressed',i===selected);
+    button.onclick=()=>{
+      for(const b of bar.children)b.setAttribute('aria-pressed',b===button);
+      change(i);
+      display();
+    };
+    bar.append(button);
+  });
+}
+controls('actors',['亚瑟','猎人','守卫'],actor,i=>actor=i);
+controls('views',directions,view,i=>view=i);
+display();
+</script>
+</html>

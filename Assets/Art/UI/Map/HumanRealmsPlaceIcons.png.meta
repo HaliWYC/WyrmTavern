@@ -1,0 +1,903 @@
+fileFormatVersion: 2
+guid: adf1ac356bfc52c380537c079634461b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1010749630278149741
+    second: nvp-central-c1
+  - first:
+      213: 675785191873427916
+    second: nvp-central-c2
+  - first:
+      213: 280879115267971892
+    second: nvp-central-c3
+  - first:
+      213: 1144561835621207040
+    second: nvp-central-c4
+  - first:
+      213: 783461590179053131
+    second: nvp-crown-c1
+  - first:
+      213: 267477712113763578
+    second: nvp-crown-c2
+  - first:
+      213: 1066990672319416223
+    second: nvp-crown-c3
+  - first:
+      213: 748636881670774278
+    second: nvp-crown-sanctuary
+  - first:
+      213: 469264830634394269
+    second: nvp-crags-c1
+  - first:
+      213: 810485657978138608
+    second: nvp-crags-c2
+  - first:
+      213: 1037738375320267445
+    second: nvp-crags-c3
+  - first:
+      213: 497887038281214612
+    second: nvp-crags-sanctuary
+  - first:
+      213: 1108254681030127726
+    second: nvp-gorge-c1
+  - first:
+      213: 518789494718360859
+    second: nvp-gorge-c2
+  - first:
+      213: 616474133615388044
+    second: nvp-gorge-c3
+  - first:
+      213: 973865677152694003
+    second: nvp-gorge-sanctuary
+  - first:
+      213: 283555952889223519
+    second: nvp-tide-c1
+  - first:
+      213: 418198368188971843
+    second: nvp-tide-c2
+  - first:
+      213: 351282318165798224
+    second: nvp-tide-c3
+  - first:
+      213: 82867852269085134
+    second: nvp-tide-c4
+  - first:
+      213: 253791465741900630
+    second: nvp-tide-sanctuary
+  - first:
+      213: 1119008104842888675
+    second: nvp-isles-c1
+  - first:
+      213: 819819632203598850
+    second: nvp-isles-c2
+  - first:
+      213: 1078129572724840305
+    second: nvp-isles-c3
+  - first:
+      213: 645668843438166355
+    second: nvp-isles-c4
+  - first:
+      213: 1016987200834871288
+    second: nvp-isles-sanctuary
+  - first:
+      213: 1020794557766528133
+    second: nvp-mesa-c1
+  - first:
+      213: 1003696051051567093
+    second: nvp-mesa-c2
+  - first:
+      213: 751694127177097407
+    second: nvp-mesa-c3
+  - first:
+      213: 649169794997317025
+    second: nvp-mesa-sanctuary
+  - first:
+      213: 927549752366515565
+    second: nvp-lakes-c1
+  - first:
+      213: 896892444245118152
+    second: nvp-lakes-c2
+  - first:
+      213: 551061177772427524
+    second: nvp-lakes-c3
+  - first:
+      213: 261756206238613141
+    second: nvp-lakes-c4
+  - first:
+      213: 802861577921254300
+    second: nvp-lakes-sanctuary
+  - first:
+      213: 246913912069252482
+    second: nvp-green-c1
+  - first:
+      213: 651861077904264230
+    second: nvp-green-c2
+  - first:
+      213: 407903589302770895
+    second: nvp-green-c3
+  - first:
+      213: 267090873708045797
+    second: nvp-green-sanctuary
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+    overridden: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nvp-central-c1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 4725176e15015d768510b1af43a07c9c
+      internalID: 1010749630278149741
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-central-c2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 22735b1de7cf5dbebaaefe97e686cb14
+      internalID: 675785191873427916
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-central-c3
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: ce57d3f2034957cb96f575f52aab450f
+      internalID: 280879115267971892
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-central-c4
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 85996c10849c576f88d6c1a815307dfb
+      internalID: 1144561835621207040
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-crown-c1
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 94ae9f00a2ba54258ff4382d90325043
+      internalID: 783461590179053131
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-crown-c2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: a98b34bc476f5df8be1fc6286418b453
+      internalID: 267477712113763578
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-crown-c3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 7d4082eaa8f5560fbbb59f82a72cc4f4
+      internalID: 1066990672319416223
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-crown-sanctuary
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 53a3e58c0d7c5f4ca1de6b19e049c67f
+      internalID: 748636881670774278
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-crags-c1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 244ec43e7bd8513dba7806fe41382776
+      internalID: 469264830634394269
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-crags-c2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: b20a8fae2b71585585d5d43c0902b066
+      internalID: 810485657978138608
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-crags-c3
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 81b0fd49b00852fab399fd02efce7501
+      internalID: 1037738375320267445
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-crags-sanctuary
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 827e7a303f4a541f8465a558610f0854
+      internalID: 497887038281214612
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-gorge-c1
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 3d3f2b3860615514aa832b3200e0f76f
+      internalID: 1108254681030127726
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-gorge-c2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 8d264d20e672577ba96d27b64e3bc13f
+      internalID: 518789494718360859
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-gorge-c3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 7e2ea502d05b5b1b8096412237eb164a
+      internalID: 616474133615388044
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-gorge-sanctuary
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 58921c5756fa5eeeba691c1e7e1237c3
+      internalID: 973865677152694003
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-tide-c1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 46aad44784d75a9fb4430aa39e13802e
+      internalID: 283555952889223519
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-tide-c2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 13fd1cb056d851a8b2c79f86fab976d3
+      internalID: 418198368188971843
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-tide-c3
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: cdae4a43e8e95c74a122629c067f4a3e
+      internalID: 351282318165798224
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-tide-c4
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: aedf58136c0f5191b7f6370c7333ac30
+      internalID: 82867852269085134
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-tide-sanctuary
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: d3f430e640805e9097dc23c4f2dbd820
+      internalID: 253791465741900630
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-isles-c1
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 35b290a6a8fa5f10b990cb5fd7bf6e49
+      internalID: 1119008104842888675
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-isles-c2
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: f6a9c996a4d85bbbbeafce026d54ad72
+      internalID: 819819632203598850
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-isles-c3
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: fda25af94a2a57678e9936e67435bbed
+      internalID: 1078129572724840305
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-isles-c4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 9ed1ccbc68925594b46d32367e558363
+      internalID: 645668843438166355
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-isles-sanctuary
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: c5c32ada04f25cff8db999060329e183
+      internalID: 1016987200834871288
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-mesa-c1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 2e5475482f425917bbc5afdc3be6e62a
+      internalID: 1020794557766528133
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-mesa-c2
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 3406117a932e5ad3879798195d31dd39
+      internalID: 1003696051051567093
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-mesa-c3
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 0c961bfb85c05c8d8269044796e18ffd
+      internalID: 751694127177097407
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-mesa-sanctuary
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 15c18d6002725692a7b39ef39e5c6107
+      internalID: 649169794997317025
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-lakes-c1
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 9468c807342b542cb47a1c7a8a3a3a11
+      internalID: 927549752366515565
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-lakes-c2
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 6b037b3b07fb54f3a36740dfe70fd5e5
+      internalID: 896892444245118152
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-lakes-c3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: a9440124561958a183ee03bed0c20d9e
+      internalID: 551061177772427524
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-lakes-c4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: ca5a8f2fff5f5cbbb4fe2660feb60532
+      internalID: 261756206238613141
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-lakes-sanctuary
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: f89952b1684d56c8a11e2096c6e57bb0
+      internalID: 802861577921254300
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-green-c1
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 6e4dbea9e9905afa9a2731311d267b05
+      internalID: 246913912069252482
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-green-c2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 59610c3cd24c5755822a84b163f6f165
+      internalID: 651861077904264230
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-green-c3
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: db3df2eae76d532aac20a04c486c0a0b
+      internalID: 407903589302770895
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    - serializedVersion: 2
+      name: nvp-green-sanctuary
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: e45ae03466055d6d8d708622e09ecb74
+      internalID: 267090873708045797
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices: 
+    outline: []
+    physicsShape: []
+    nameFileIdTable:
+      nvp-central-c1: 1010749630278149741
+      nvp-central-c2: 675785191873427916
+      nvp-central-c3: 280879115267971892
+      nvp-central-c4: 1144561835621207040
+      nvp-crown-c1: 783461590179053131
+      nvp-crown-c2: 267477712113763578
+      nvp-crown-c3: 1066990672319416223
+      nvp-crown-sanctuary: 748636881670774278
+      nvp-crags-c1: 469264830634394269
+      nvp-crags-c2: 810485657978138608
+      nvp-crags-c3: 1037738375320267445
+      nvp-crags-sanctuary: 497887038281214612
+      nvp-gorge-c1: 1108254681030127726
+      nvp-gorge-c2: 518789494718360859
+      nvp-gorge-c3: 616474133615388044
+      nvp-gorge-sanctuary: 973865677152694003
+      nvp-tide-c1: 283555952889223519
+      nvp-tide-c2: 418198368188971843
+      nvp-tide-c3: 351282318165798224
+      nvp-tide-c4: 82867852269085134
+      nvp-tide-sanctuary: 253791465741900630
+      nvp-isles-c1: 1119008104842888675
+      nvp-isles-c2: 819819632203598850
+      nvp-isles-c3: 1078129572724840305
+      nvp-isles-c4: 645668843438166355
+      nvp-isles-sanctuary: 1016987200834871288
+      nvp-mesa-c1: 1020794557766528133
+      nvp-mesa-c2: 1003696051051567093
+      nvp-mesa-c3: 751694127177097407
+      nvp-mesa-sanctuary: 649169794997317025
+      nvp-lakes-c1: 927549752366515565
+      nvp-lakes-c2: 896892444245118152
+      nvp-lakes-c3: 551061177772427524
+      nvp-lakes-c4: 261756206238613141
+      nvp-lakes-sanctuary: 802861577921254300
+      nvp-green-c1: 246913912069252482
+      nvp-green-c2: 651861077904264230
+      nvp-green-c3: 407903589302770895
+      nvp-green-sanctuary: 267090873708045797
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using WyrmTavern.Character.Appearance;
 using WyrmTavern.Characters;
 using static WyrmTavern.UI.CharacterSheetView;
 
@@ -64,8 +65,6 @@ namespace WyrmTavern.UI
             }
             character = next;
             portrait = nextPortrait;
-            if (!portrait && next != null && GameManager.IsInitialized && GameManager.Instance.PlayerCharacter == next)
-                portrait = skin.GetSprite("portrait-arthur");
             Rebuild();
         }
 
@@ -121,16 +120,13 @@ namespace WyrmTavern.UI
         private void DrawIndex()
         {
             var panel = Face(stage, new Rect(0, 0, 458, Height), "panel-frame", "Discipline index").rectTransform;
-            if (portrait)
+            bool hasPortrait = portrait || character.Appearance.GetPart(CharacterLookPart.Body);
+            if (hasPortrait)
             {
                 var frame = Face(panel, new Rect(26, 25, 89, 94), "slot-frame").rectTransform;
-                var crop = RectAt("Portrait crop", frame, new Rect(5, 5, 79, 84));
-                crop.gameObject.AddComponent<RectMask2D>();
-                float width = 154;
-                float height = width * portrait.rect.height / portrait.rect.width;
-                AddImage(RectAt("Portrait", crop, new Rect((79 - width) / 2f, -2, width, height)), portrait, Color.white);
+                ModularCharacterPortrait.Create(frame, new Rect(5, 5, 79, 84), character, portrait, headOnly: true);
             }
-            float textStart = portrait ? 135 : 30;
+            float textStart = hasPortrait ? 135 : 30;
             Label(panel, textStart, 26, 428 - textStart, 49, character.DisplayName, 37, Ink, bold: true);
             Label(panel, textStart, 79, 428 - textStart, 31, $"角色等级   {character.CharacterLevel}", 22, Muted);
             Line(panel, 25, 138, 408);

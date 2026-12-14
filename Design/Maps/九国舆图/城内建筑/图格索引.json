@@ -1,0 +1,602 @@
+{
+  "size": 96,
+  "cols": 8,
+  "rows": 15,
+  "cells": [
+    {
+      "id": 1,
+      "name": "central-home",
+      "rgb": 11168590
+    },
+    {
+      "id": 2,
+      "name": "central-loft",
+      "rgb": 9398612
+    },
+    {
+      "id": 3,
+      "name": "central-annex",
+      "rgb": 10508108
+    },
+    {
+      "id": 4,
+      "name": "central-barn",
+      "rgb": 6975357
+    },
+    {
+      "id": 5,
+      "name": "central-court",
+      "rgb": 10646359
+    },
+    {
+      "id": 6,
+      "name": "central-palace",
+      "rgb": 9862249
+    },
+    {
+      "id": 7,
+      "name": "central-market",
+      "rgb": 11760470
+    },
+    {
+      "id": 8,
+      "name": "central-gate",
+      "rgb": 8812399
+    },
+    {
+      "id": 9,
+      "name": "crown-home",
+      "rgb": 9868183
+    },
+    {
+      "id": 10,
+      "name": "crown-loft",
+      "rgb": 11709095
+    },
+    {
+      "id": 11,
+      "name": "crown-annex",
+      "rgb": 10523275
+    },
+    {
+      "id": 12,
+      "name": "crown-barn",
+      "rgb": 11117474
+    },
+    {
+      "id": 13,
+      "name": "crown-court",
+      "rgb": 10391946
+    },
+    {
+      "id": 14,
+      "name": "crown-palace",
+      "rgb": 10390394
+    },
+    {
+      "id": 15,
+      "name": "crown-market",
+      "rgb": 10394007
+    },
+    {
+      "id": 16,
+      "name": "crown-gate",
+      "rgb": 9404276
+    },
+    {
+      "id": 17,
+      "name": "crags-home",
+      "rgb": 11832172
+    },
+    {
+      "id": 18,
+      "name": "crags-loft",
+      "rgb": 9070164
+    },
+    {
+      "id": 19,
+      "name": "crags-annex",
+      "rgb": 10119507
+    },
+    {
+      "id": 20,
+      "name": "crags-barn",
+      "rgb": 7496290
+    },
+    {
+      "id": 21,
+      "name": "crags-court",
+      "rgb": 8744546
+    },
+    {
+      "id": 22,
+      "name": "crags-palace",
+      "rgb": 9401955
+    },
+    {
+      "id": 23,
+      "name": "crags-market",
+      "rgb": 8940645
+    },
+    {
+      "id": 24,
+      "name": "crags-gate",
+      "rgb": 8941665
+    },
+    {
+      "id": 25,
+      "name": "gorge-home",
+      "rgb": 11438701
+    },
+    {
+      "id": 26,
+      "name": "gorge-loft",
+      "rgb": 11504237
+    },
+    {
+      "id": 27,
+      "name": "gorge-annex",
+      "rgb": 9791826
+    },
+    {
+      "id": 28,
+      "name": "gorge-barn",
+      "rgb": 10309708
+    },
+    {
+      "id": 29,
+      "name": "gorge-court",
+      "rgb": 11041115
+    },
+    {
+      "id": 30,
+      "name": "gorge-palace",
+      "rgb": 10252638
+    },
+    {
+      "id": 31,
+      "name": "gorge-market",
+      "rgb": 11694934
+    },
+    {
+      "id": 32,
+      "name": "gorge-gate",
+      "rgb": 10250327
+    },
+    {
+      "id": 33,
+      "name": "tide-home",
+      "rgb": 5798774
+    },
+    {
+      "id": 34,
+      "name": "tide-loft",
+      "rgb": 11365966
+    },
+    {
+      "id": 35,
+      "name": "tide-annex",
+      "rgb": 6648699
+    },
+    {
+      "id": 36,
+      "name": "tide-barn",
+      "rgb": 5995638
+    },
+    {
+      "id": 37,
+      "name": "tide-court",
+      "rgb": 8289387
+    },
+    {
+      "id": 38,
+      "name": "tide-palace",
+      "rgb": 8684141
+    },
+    {
+      "id": 39,
+      "name": "tide-market",
+      "rgb": 6981500
+    },
+    {
+      "id": 40,
+      "name": "tide-gate",
+      "rgb": 8289643
+    },
+    {
+      "id": 41,
+      "name": "isles-home",
+      "rgb": 11105623
+    },
+    {
+      "id": 42,
+      "name": "isles-loft",
+      "rgb": 7830123
+    },
+    {
+      "id": 43,
+      "name": "isles-annex",
+      "rgb": 11239523
+    },
+    {
+      "id": 44,
+      "name": "isles-barn",
+      "rgb": 6844286
+    },
+    {
+      "id": 45,
+      "name": "isles-court",
+      "rgb": 10057565
+    },
+    {
+      "id": 46,
+      "name": "isles-palace",
+      "rgb": 9206637
+    },
+    {
+      "id": 47,
+      "name": "isles-market",
+      "rgb": 11236184
+    },
+    {
+      "id": 48,
+      "name": "isles-gate",
+      "rgb": 10253149
+    },
+    {
+      "id": 49,
+      "name": "mesa-home",
+      "rgb": 11570796
+    },
+    {
+      "id": 50,
+      "name": "mesa-loft",
+      "rgb": 11176302
+    },
+    {
+      "id": 51,
+      "name": "mesa-annex",
+      "rgb": 11831382
+    },
+    {
+      "id": 52,
+      "name": "mesa-barn",
+      "rgb": 5864565
+    },
+    {
+      "id": 53,
+      "name": "mesa-court",
+      "rgb": 10715494
+    },
+    {
+      "id": 54,
+      "name": "mesa-palace",
+      "rgb": 9602155
+    },
+    {
+      "id": 55,
+      "name": "mesa-market",
+      "rgb": 11112563
+    },
+    {
+      "id": 56,
+      "name": "mesa-gate",
+      "rgb": 10192237
+    },
+    {
+      "id": 57,
+      "name": "lakes-home",
+      "rgb": 9924953
+    },
+    {
+      "id": 58,
+      "name": "lakes-loft",
+      "rgb": 11307863
+    },
+    {
+      "id": 59,
+      "name": "lakes-annex",
+      "rgb": 8287821
+    },
+    {
+      "id": 60,
+      "name": "lakes-barn",
+      "rgb": 5995893
+    },
+    {
+      "id": 61,
+      "name": "lakes-court",
+      "rgb": 10188633
+    },
+    {
+      "id": 62,
+      "name": "lakes-palace",
+      "rgb": 9142122
+    },
+    {
+      "id": 63,
+      "name": "lakes-market",
+      "rgb": 10252378
+    },
+    {
+      "id": 64,
+      "name": "lakes-gate",
+      "rgb": 10191198
+    },
+    {
+      "id": 65,
+      "name": "green-home",
+      "rgb": 8026955
+    },
+    {
+      "id": 66,
+      "name": "green-loft",
+      "rgb": 9464405
+    },
+    {
+      "id": 67,
+      "name": "green-annex",
+      "rgb": 7563611
+    },
+    {
+      "id": 68,
+      "name": "green-barn",
+      "rgb": 8026954
+    },
+    {
+      "id": 69,
+      "name": "green-court",
+      "rgb": 9075542
+    },
+    {
+      "id": 70,
+      "name": "green-palace",
+      "rgb": 9667160
+    },
+    {
+      "id": 71,
+      "name": "green-market",
+      "rgb": 9338707
+    },
+    {
+      "id": 72,
+      "name": "green-gate",
+      "rgb": 9272662
+    },
+    {
+      "id": 73,
+      "name": "ell",
+      "rgb": 9802132
+    },
+    {
+      "id": 74,
+      "name": "ell-shop",
+      "rgb": 10522503
+    },
+    {
+      "id": 75,
+      "name": "return",
+      "rgb": 9670803
+    },
+    {
+      "id": 76,
+      "name": "return-shop",
+      "rgb": 10456453
+    },
+    {
+      "id": 77,
+      "name": "audience",
+      "rgb": 9073505
+    },
+    {
+      "id": 78,
+      "name": "basilica",
+      "rgb": 9072475
+    },
+    {
+      "id": 79,
+      "name": "stalls",
+      "rgb": 9597283
+    },
+    {
+      "id": 80,
+      "name": "tenements",
+      "rgb": 9005661
+    },
+    {
+      "id": 81,
+      "name": "frost",
+      "rgb": 9406083
+    },
+    {
+      "id": 82,
+      "name": "metal",
+      "rgb": 7758683
+    },
+    {
+      "id": 83,
+      "name": "shadow",
+      "rgb": 8413037
+    },
+    {
+      "id": 84,
+      "name": "light",
+      "rgb": 10779725
+    },
+    {
+      "id": 85,
+      "name": "death",
+      "rgb": 9273471
+    },
+    {
+      "id": 86,
+      "name": "fire",
+      "rgb": 10512972
+    },
+    {
+      "id": 87,
+      "name": "corrosion",
+      "rgb": 6322286
+    },
+    {
+      "id": 88,
+      "name": "life",
+      "rgb": 8221770
+    },
+    {
+      "id": 89,
+      "name": "pier",
+      "rgb": 8612954
+    },
+    {
+      "id": 90,
+      "name": "slip",
+      "rgb": 9008996
+    },
+    {
+      "id": 91,
+      "name": "bridge",
+      "rgb": 10851450
+    },
+    {
+      "id": 92,
+      "name": "sluice",
+      "rgb": 8553587
+    },
+    {
+      "id": 93,
+      "name": "well",
+      "rgb": 9078643
+    },
+    {
+      "id": 94,
+      "name": "pool",
+      "rgb": 8295043
+    },
+    {
+      "id": 95,
+      "name": "salt",
+      "rgb": 11907751
+    },
+    {
+      "id": 96,
+      "name": "garden",
+      "rgb": 9008210
+    },
+    {
+      "id": 97,
+      "name": "yard",
+      "rgb": 11173469
+    },
+    {
+      "id": 98,
+      "name": "beacon",
+      "rgb": 9144433
+    },
+    {
+      "id": 99,
+      "name": "gauge",
+      "rgb": 8488568
+    },
+    {
+      "id": 100,
+      "name": "arena",
+      "rgb": 12294005
+    },
+    {
+      "id": 101,
+      "name": "bath",
+      "rgb": 11507833
+    },
+    {
+      "id": 102,
+      "name": "cupola",
+      "rgb": 8618599
+    },
+    {
+      "id": 103,
+      "name": "forge",
+      "rgb": 9529685
+    },
+    {
+      "id": 104,
+      "name": "gallery",
+      "rgb": 7106940
+    },
+    {
+      "id": 105,
+      "name": "lime",
+      "rgb": 7633993
+    },
+    {
+      "id": 106,
+      "name": "stone-quay",
+      "rgb": 9205354
+    },
+    {
+      "id": 107,
+      "name": "upright-bridge",
+      "rgb": 10851450
+    },
+    {
+      "id": 108,
+      "name": "hall-gallery",
+      "rgb": 9474700
+    },
+    {
+      "id": 109,
+      "name": "home-gallery",
+      "rgb": 9671561
+    },
+    {
+      "id": 110,
+      "name": "woodshed-yard",
+      "rgb": 12360573
+    },
+    {
+      "id": 111,
+      "name": "snow-yard",
+      "rgb": 12361090
+    },
+    {
+      "id": 112,
+      "name": "jetty",
+      "rgb": 8872528
+    },
+    {
+      "id": 114,
+      "name": "lime-group",
+      "rgb": 7502408
+    },
+    {
+      "id": 115,
+      "name": "snow-fir",
+      "rgb": 9802643
+    },
+    {
+      "id": 116,
+      "name": "snow-group",
+      "rgb": 9802899
+    },
+    {
+      "id": 117,
+      "name": "orchard",
+      "rgb": 7895627
+    },
+    {
+      "id": 118,
+      "name": "juniper",
+      "rgb": 8353360
+    },
+    {
+      "id": 119,
+      "name": "cargo",
+      "rgb": 9727574
+    },
+    {
+      "id": 120,
+      "name": "bales",
+      "rgb": 9990489
+    }
+  ]
+}

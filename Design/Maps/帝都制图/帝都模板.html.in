@@ -1,0 +1,201 @@
+<section id="logres-capital-plan" lang="zh-CN">
+ <header><h2>赫罗恩 · 帝都与皇宫</h2><span class="text-small">城区布局草图</span></header>
+ <div class="viz-controls" role="group" aria-label="地图范围">
+  <button type="button" class="btn" data-scene="kingdom">王国四城</button>
+  <button type="button" class="btn" data-scene="city">帝都全城</button>
+  <button type="button" class="btn" data-scene="shore">圣湖两岸</button>
+  <button type="button" class="btn" data-scene="palace-complex">宫城与皇城</button>
+  <label class="lr-field form-label">城区 <select class="form-select" data-lr-borough aria-label="放大城区"><option value="">五城总览</option></select></label>
+  <label class="lr-field form-label">街区近景 <select class="form-select" data-lr-scene-select aria-label="放大街区"><option value="">选择街区</option></select></label>
+ </div>
+ <div class="lr-sheet" aria-label="可缩放的洛格瑞恩城市草图">
+  <svg class="lr-drawing" role="img" aria-label="帝都、圣湖与皇宫平面草图" preserveAspectRatio="none">__GRAPHICS__</svg>
+  <svg class="lr-leads" aria-hidden="true"></svg><div class="lr-words"></div>
+  <div class="lr-north text-small" aria-hidden="true">↑ 北</div>
+ </div>
+ <div class="lr-foot"><div class="viz-row"><button type="button" class="btn" data-factor="0.71" aria-label="缩小地图">−</button><button type="button" class="btn" data-factor="1.41" aria-label="放大地图">＋</button><span class="lr-scale text-small"><i></i><output></output></span></div><label class="lr-pick">地点 <select class="form-select" aria-label="选择图内地点"></select></label></div>
+ <div class="viz-row" data-lr-layers><label class="form-check"><input type="checkbox" class="form-check-input" data-lr-borders checked><span class="form-check-label">城区边界</span></label><label class="form-check"><input type="checkbox" class="form-check-input" data-lr-routes><span class="form-check-label">跨区主路</span></label>
+ <label class="form-check" data-lr-compare-field><input class="form-check-input" type="checkbox" data-lr-compare><span class="form-check-label">对照上版 98.5 平方公里城郭</span></label></div>
+ <p data-lr-note aria-live="polite"></p>
+</section>
+<style>
+#logres-capital-plan{display:grid;gap:calc(var(--font-size-base)*.55);min-width:0}
+#logres-capital-plan header,#logres-capital-plan .lr-pick,#logres-capital-plan .lr-foot{display:flex;align-items:center;gap:calc(var(--font-size-base)*.7);flex-wrap:wrap}
+.lr-standalone{font:14px system-ui;color:#33352d;background:#fbfaf4}.lr-standalone .viz-controls,.lr-standalone .viz-row{display:flex;align-items:center;flex-wrap:wrap;gap:.5em}.lr-standalone .text-small{font-size:12px}.lr-standalone button,.lr-standalone select{font:inherit}.lr-standalone [aria-pressed=true]{font-weight:700}.lr-standalone h2,.lr-standalone p{margin:0}
+#logres-capital-plan .lr-field{display:flex;gap:.4em;align-items:center}#logres-capital-plan [hidden]{display:none!important}
+#logres-capital-plan header{align-items:baseline}
+#logres-capital-plan .lr-foot{justify-content:space-between}
+#logres-capital-plan .lr-pick{flex-wrap:nowrap}
+#logres-capital-plan .lr-sheet{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1.24;touch-action:none;cursor:grab;background:var(--lc-land)}
+#logres-capital-plan .lr-sheet:active{cursor:grabbing}
+#logres-capital-plan .lr-drawing,#logres-capital-plan .lr-leads,#logres-capital-plan .lr-words{position:absolute;inset:0;height:100%;width:100%}
+#logres-capital-plan .lr-leads,#logres-capital-plan .lr-words{pointer-events:none}
+#logres-capital-plan .lr-leads line{stroke:var(--lc-ink);stroke-width:.65;opacity:.64}
+#logres-capital-plan .lr-label,#logres-capital-plan .lr-north{position:absolute;white-space:nowrap;font-weight:500;user-select:none;color:var(--lc-ink);text-shadow:0 1px 2px var(--lc-paper),0 -1px 2px var(--lc-paper),1px 0 2px var(--lc-paper),-1px 0 2px var(--lc-paper)}
+#logres-capital-plan .lr-label{pointer-events:auto;transform:translate(-50%,-50%)}
+#logres-capital-plan .lr-chosen{text-decoration:underline;text-underline-offset:.22em}
+#logres-capital-plan .lr-water-label{color:var(--lc-water-ink)}
+#logres-capital-plan .lr-north{right:.7em;top:.6em;pointer-events:none}
+#logres-capital-plan .lr-scale{display:flex;align-items:center;gap:.45em;font-variant-numeric:tabular-nums}
+#logres-capital-plan .lr-scale i{display:inline-block;height:.42em;border:solid var(--lc-ink);border-width:0 1px 1px}
+#logres-capital-plan .lr-pick select{max-width:12em}
+@media(max-width:480px){#logres-capital-plan .lr-sheet{aspect-ratio:1.02}}
+#logres-capital-plan,#wyrm-human-realms{
+ --lc-paper:color-mix(in srgb,var(--background,#faf9f1) 84%,var(--yellow,#c8aa69));
+ --lc-ink:color-mix(in srgb,var(--foreground,#332f2b) 90%,var(--orange,#b68c61));
+ --lc-land:color-mix(in srgb,var(--lc-paper) 78%,var(--green,#789766));
+ --lc-field:color-mix(in srgb,var(--lc-land) 78%,var(--yellow,#c9bc72));
+ --lc-stone:color-mix(in srgb,var(--lc-paper) 70%,var(--orange,#ad8a6b));
+ --lc-line:color-mix(in srgb,var(--lc-ink) 45%,var(--lc-stone));
+ --lc-roof:color-mix(in srgb,var(--orange,#b58059) 57%,var(--lc-paper));
+ --lc-roof-shadow:color-mix(in srgb,var(--lc-roof) 67%,var(--lc-ink));
+ --lc-palace:color-mix(in srgb,var(--purple,#86748c) 44%,var(--lc-stone));
+ --lc-palace-yard:color-mix(in srgb,var(--lc-stone) 76%,var(--purple,#86748c));
+ --lc-palace-ink:color-mix(in srgb,var(--purple,#86748c) 56%,var(--lc-ink));
+ --lc-water:color-mix(in srgb,var(--blue,#6d99ae) 44%,var(--lc-paper));
+ --lc-water-ink:color-mix(in srgb,var(--blue,#477b91) 55%,var(--lc-ink));
+ --lc-green:color-mix(in srgb,var(--green,#749565) 40%,var(--lc-paper));
+}
+#logres-capital-plan,#wyrm-human-realms{
+ --lc-land:color-mix(in srgb,var(--lc-paper) 74%,var(--green,#73936d));
+ --lc-stone:color-mix(in srgb,var(--lc-paper) 75%,var(--orange,#bf9474));
+ --lc-ink:color-mix(in srgb,var(--foreground,#302e29) 89%,var(--orange,#ba8e6d));
+ --lc-masonry:color-mix(in srgb,var(--lc-ink) 66%,var(--orange,#bf8c58));
+ --lc-facade:color-mix(in srgb,var(--lc-paper) 74%,var(--orange,#b9895c));
+ --lc-roof:color-mix(in srgb,var(--orange,#bd8457) 81%,var(--lc-paper));
+ --lc-slate:color-mix(in srgb,var(--blue,#537a8c) 47%,var(--lc-ink));
+ --lc-brick:color-mix(in srgb,var(--orange,#ad6b49) 76%,var(--red,#a4463b));
+ --lc-gold:color-mix(in srgb,var(--yellow,#c7a345) 68%,var(--orange,#ae723f));
+ --lc-violet:color-mix(in srgb,var(--purple,#846381) 74%,var(--lc-ink));
+ --lc-metal:color-mix(in srgb,var(--green,#728476) 50%,var(--lc-slate));
+ --lc-palace-top:color-mix(in srgb,var(--purple,#694965) 38%,var(--lc-slate));
+ --lc-awning:color-mix(in srgb,var(--lc-paper) 58%,var(--red,#ae5641));
+ --lc-hull:color-mix(in srgb,var(--orange,#a66d37) 69%,var(--foreground,#332d24));
+ --lc-shadow:color-mix(in srgb,var(--foreground,#2e382a) 64%,var(--green,#82966c));
+ --lc-leaf:color-mix(in srgb,var(--green,#729873) 77%,var(--yellow,#bcb471));
+ --lc-leaf-dark:color-mix(in srgb,var(--green,#627f61) 65%,var(--lc-ink));
+ --lc-leaf-sun:color-mix(in srgb,var(--yellow,#c6bc7e) 48%,var(--lc-leaf));
+ --lc-home-ground:color-mix(in srgb,var(--lc-paper) 76%,var(--orange,#c59c76));
+ --lc-market-ground:color-mix(in srgb,var(--yellow,#c7a767) 28%,var(--lc-paper));
+ --lc-garden-ground:color-mix(in srgb,var(--green,#86a37a) 34%,var(--lc-paper));
+ --lc-quay-floor:color-mix(in srgb,var(--orange,#ad8864) 38%,var(--lc-paper));
+ --lc-civic-ground:color-mix(in srgb,var(--purple,#8a8792) 22%,var(--lc-paper));
+ --lc-water:color-mix(in srgb,var(--blue,#598da2) 57%,var(--lc-paper));
+ --lc-water-light:color-mix(in srgb,var(--blue,#599fa8) 27%,var(--lc-paper));
+ --lc-old-boundary:color-mix(in srgb,var(--red,#a33f30) 70%,var(--lc-ink));
+}
+#logres-capital-plan,#wyrm-human-realms{
+ --lc-yard-floor:color-mix(in srgb,var(--lc-paper) 63%,var(--green,#849778));
+ --lc-avenue:color-mix(in srgb,var(--lc-paper) 91%,var(--yellow,#d0bb94));
+ --lc-arena-floor:color-mix(in srgb,var(--yellow,#d5ad76) 48%,var(--lc-paper));
+ --lc-arena-mark:color-mix(in srgb,var(--lc-paper) 72%,var(--orange,#b98b60));
+}
+#logres-capital-plan,#wyrm-human-realms{
+ --lc-crop:color-mix(in srgb,var(--yellow,#baa15e) 23%,var(--lc-land));
+ --lc-field-edge:color-mix(in srgb,var(--green,#869c69) 61%,var(--lc-line));
+}
+
+/* borough palette */
+#logres-capital-plan,#wyrm-human-realms{
+ --lc-imperial-ground:color-mix(in srgb,var(--lc-paper) 77%,var(--orange,#b37d63));
+ --lc-office-ground:color-mix(in srgb,var(--lc-paper) 83%,var(--yellow,#c8b18a));
+ --lc-wall-red:color-mix(in srgb,var(--lc-ink) 40%,var(--red,#ae6250));
+ --lc-palace-tile:color-mix(in srgb,var(--yellow,#c09a47) 75%,var(--orange,#ac7852));
+ --lc-axis-paving:color-mix(in srgb,var(--lc-paper) 75%,var(--orange,#d7ac84));
+}
+
+[data-lr-borough="grid-capital"]{--lc-borough-land:color-mix(in srgb,var(--lc-stone) 83%,var(--yellow,#c4a35e));--lc-borough-ink:color-mix(in srgb,var(--lc-ink) 52%,var(--orange,#937240));}
+[data-lr-borough="forum-city"]{--lc-borough-land:color-mix(in srgb,var(--lc-paper) 53%,var(--orange,#c18468));--lc-borough-ink:color-mix(in srgb,var(--lc-ink) 41%,var(--orange,#ad6343));--lc-home-ground:var(--lc-borough-land);--lc-roof:color-mix(in srgb,var(--orange,#b57759) 71%,var(--lc-paper));}
+[data-lr-borough="harbour-city"]{--lc-borough-land:color-mix(in srgb,var(--lc-paper) 63%,var(--blue,#768eaa));--lc-borough-ink:color-mix(in srgb,var(--lc-ink) 40%,var(--blue,#627a99));--lc-home-ground:var(--lc-borough-land);--lc-roof:color-mix(in srgb,var(--blue,#648a99) 43%,var(--lc-paper));}
+[data-lr-borough="terrace-city"]{--lc-borough-land:color-mix(in srgb,var(--lc-paper) 58%,var(--green,#81a485));--lc-borough-ink:color-mix(in srgb,var(--lc-ink) 46%,var(--green,#698967));--lc-home-ground:var(--lc-borough-land);--lc-roof:color-mix(in srgb,var(--green,#799b85) 56%,var(--lc-paper));}
+[data-lr-borough="canal-city"]{--lc-borough-land:color-mix(in srgb,var(--lc-paper) 67%,var(--yellow,#caac6f));--lc-borough-ink:color-mix(in srgb,var(--lc-ink) 40%,var(--yellow,#948057));--lc-home-ground:var(--lc-borough-land);--lc-roof:color-mix(in srgb,var(--yellow,#b79b65) 49%,var(--lc-paper));}
+[data-borough-routes]{display:none}
+.lr-show-routes [data-borough-routes]{display:inline}
+/* end borough palette */
+#logres-capital-plan .lr-label.lr-borough-name{font-family:'Songti SC','Noto Serif CJK SC',serif;font-weight:500;color:var(--lc-ink);white-space:nowrap;letter-spacing:.055em;background:color-mix(in srgb,var(--lc-paper) 93%,transparent);padding:0 .2em;border-bottom:2px solid var(--lc-borough-ink)}
+#logres-capital-plan [data-lr-layers]{gap:.8em;align-items:center;flex-wrap:wrap}
+#logres-capital-plan.lr-hide-borders [data-borough-borders]{display:none}
+
+
+</style>
+<script>
+(()=>{
+ __ART_FUNCTION__
+ const root=document.getElementById('logres-capital-plan'),el=s=>root.querySelector(s);
+ if(!getComputedStyle(root).getPropertyValue('--font-size-base').trim()){root.classList.add('lr-standalone');root.style.setProperty('--font-size-base','14px');}
+ const sheet=el('.lr-sheet'),svg=el('.lr-drawing'),words=el('.lr-words'),leads=el('.lr-leads'),pick=el('.lr-pick select'),note=el('[data-lr-note]'),near=el('[data-lr-scene-select]'),compare=el('[data-lr-compare]'),oldLine=el('[data-old-logres-border]');
+ const data=__LOGRES_DATA__;
+ const borough=el('[data-lr-borough]'),borders=el('[data-lr-borders]'),routes=el('[data-lr-routes]');
+ const spanKm=data.spanKm; const spanValues=Array.isArray(spanKm)?spanKm:Object.values(spanKm);
+ root.dataset.lrPrintExtent='外郭 '+Number(data.area).toFixed(1)+' 平方公里 · 东西 '+Number(spanValues[0]).toFixed(1)+' 公里，南北 '+Number(spanValues[1]).toFixed(1)+' 公里';
+ const planArt=illustrateLogres(svg);
+ const localGraphics=el('[data-lr-local]');localGraphics.append(el('[data-icon-layer]'));
+ for(const [key,name] of Object.entries(data.viewNames)){if(key!=='palace-complex')(data.boroughs.includes(key)?borough:near).append(new Option(name,key));}
+ near.add(new Option('临湖内廷','palace'),1);
+ const labels=data.labels,ns='http://www.w3.org/2000/svg',buttons=[...root.querySelectorAll('[data-scene]')];
+ const points=new Map(labels.map(l=>[l.id,l]));
+ const themes={westMarket:'西市沿粮道开设斗斛院、长货棚和车行。',eastMarket:'东市紧靠驿街，细货铺廊与行会院沿市街展开。',churches:'八派驻堂落在不同街坊。点选一座可以进到它的堂院。',kingdom:'四城沿河阶、干脊与长堤各自成市。',city:'西湾的货船沿河进城，北台大道和东渠桥市把城郭两端接到宫城。点城区名可看区内街廓。',shore:'西北岸临湖的是皇宫，城里人可以沿公共湖岸往返街市。',palace:'朝见走前庭，供给从侧院出入。临湖窗前留出向东南看见湖面的视线。'};
+ let mode='city',selected='',cx=0,cy=0,span=1,reference=1,height=1,width=1,activeView='';
+ const clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
+ function setScene(key,recall=''){
+  mode=key;const b=data.views[key];sheet.style.aspectRatio=String(clamp(b[2]/b[3],width<440?.84:.87,width<440?1.34:1.75));const frame=sheet.getBoundingClientRect();width=frame.width;height=frame.height;el('h2').textContent={kingdom:'洛格瑞恩 · 王国四城',city:data.titleNames[0]+' · 帝都全城',shore:data.titleNames[1]+' · 宫城与湖岸',palace:data.titleNames[2]+' · 临湖内廷'}[key] || (data.titleNames[0]+' · '+data.viewNames[key]);
+  reference=Math.max(b[2],b[3]*width/height);span=reference;cx=b[0]+b[2]/2;cy=b[1]+b[3]/2;
+  if(!activeView||activeView!==key){buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===key)));activeView=key;}
+  el('[data-lr-local]').style.display=mode==='kingdom'?'none':'';el('[data-lr-country]').style.display=mode==='kingdom'?'':'none';
+  for(const g of root.querySelectorAll('[data-lr-visible]'))g.style.display=g.dataset.lrVisible.split(' ').includes(mode)?'':'none';
+  borough.value=data.boroughs.includes(key)?key:'';near.value=key==='palace'?'palace':data.viewNames[key]&&!data.boroughs.includes(key)&&key!=='palace-complex'?key:'';el('[data-lr-layers]').hidden=key==='kingdom';el('[data-lr-compare-field]').hidden=(key!=='city');if(oldLine)oldLine.style.display=key==='city'&&compare.checked?'inline':'none';
+  const items=labels.filter(l=>l.levels.includes(mode));
+  pick.replaceChildren(new Option('查看地点',''),...items.map(l=>new Option(l.name,l.id)));
+  selected=items.some(l=>l.id===recall)?recall:'';pick.value=selected;
+  updateNote();draw();
+ }
+ function updateNote(){const l=points.get(selected);if(!l&&data.boroughs.includes(mode)){note.textContent=data.designReferences[mode]+'原型 · '+data.boroughAreas[mode]+' 平方公里 · '+(points.get(mode)?.description||data.viewNames[mode]);return;}const anchor=data.labels.find(v=>data.targets[v.id]===mode&&v.description);note.textContent=l?l.name+' · '+l.description:(themes[mode]||anchor?.description||data.viewNames[mode]);}
+ function choose(id,locate=true){const key=data.targets[id];if(locate&&key&&key!==mode&&(mode==='city'||mode==='churches'||mode==='palace-complex'||data.boroughs.includes(mode))){setScene(key,id);save();return;}selected=id||'';pick.value=selected;updateNote();draw();save();}
+ function save(){const payload={modelContent:{atlas:'logres-capital',scene:mode,place:selected},privateContent:{cx,cy,factor:span/reference,edition:3,compare:compare.checked,borders:borders.checked,routes:routes.checked}};window.openai?.setWidgetState?.(payload)?.catch(()=>{});}
+ function restore(state){const m=state?.modelContent,p=state?.privateContent;
+   if(!m||m.atlas!=='logres-capital'||!(m.scene in data.views)){setScene('city');return;}
+   compare.checked=p?.compare===true;borders.checked=p?.borders!==false;routes.checked=p?.routes===true;paintLayers();setScene(m.scene,m.place);if(p&&(p.edition===3||m.scene!=='city')&&[p.cx,p.cy,p.factor].every(Number.isFinite)){cx=p.cx;cy=p.cy;span=reference*clamp(p.factor,.25,2);draw();}
+ }
+ function draw(){if(width<1||height<1)return;
+   const h=span*height/width,left=cx-span/2,top=cy-h/2,x=p=>(p[0]-left)*width/span,y=p=>(p[1]-top)*width/span;
+   svg.setAttribute('viewBox',[left,top,span,h].join(' '));leads.setAttribute('viewBox','0 0 '+width+' '+height);
+   if(mode!=='kingdom')planArt(width/span,width);svg.querySelector('[data-icon-layer]').style.display=mode==='kingdom'?'none':'';words.replaceChildren();leads.replaceChildren();const used=[{l:width-46,r:width,t:0,b:35}];
+   const ctx=textCanvas.getContext('2d');const fs=Math.max(11,parseFloat(getComputedStyle(root).getPropertyValue('--font-size-base'))*.86||12);ctx.font='500 '+fs+'px system-ui';
+   let level=mode;
+   if(mode==='city'&&span<reference*.54){const pt=new DOMPoint(cx,cy);const tile=Array.from(svg.querySelectorAll('[data-lr-kind=borough]')).find(g=>g.querySelector('path')?.isPointInFill(pt));if(tile)level=tile.dataset.lrShape;}
+   const imperialAxis=['axial-hall-1','northern-palace-enclosure','southern-office-enclosure','ceremonial-landgate','official-frontgate','palatial-frontgate','great-front-avenue','front-court-avenue','palace-centerway','axial-hall-2','axial-hall-3','palace','sacred-lake'];
+   const palacePrivate=['window','lake-room','archive','outer-court','housing-wing','inner-court','night-kitchen','archive-grounds'];
+   function labelScore(l){const order=level==='palace-complex'?imperialAxis.indexOf(l.id):-1; return (l.id===selected?1000:0)+(order<0?l.rank:300-order);}
+   const cs=labels.filter(l=>l.levels.includes(level)&&(level!=='palace-complex'||l.id===selected||!palacePrivate.includes(l.id))).sort((a,b)=>labelScore(b)-labelScore(a));
+   for(const l of cs){
+    if(level==='city'&&l.id!==selected&&(l.rank<(width<440?108:93)||used.length>(width<440?8:16)))continue;
+    if(data.boroughs.includes(level)&&l.id!==selected&&used.length>(width<440?12:21))continue;
+    const xx=x(l.p),yy=y(l.p);if(xx<0||yy<0||xx>width||yy>height)continue;
+    const regional=l.kind==='borough',labelSize=regional?fs*1.18:fs;ctx.font='500 '+labelSize+'px '+(regional?'serif':'system-ui');const nameWidth=ctx.measureText(l.name).width,subSize=Math.max(11,fs*.82);ctx.font='400 '+subSize+'px system-ui';const sub=regional?data.designReferences[l.id]+'原型':'';const half=Math.max(nameWidth,ctx.measureText(sub).width)/2+(regional?6:3),sh=regional?(labelSize+subSize)*.63:labelSize*.77;
+    const slots=l.slot==='point'?[[0,sh+12],[0,-sh-13],[half+6,0],[-half-6,0],[0,-sh-22],[0,sh+22]]:[[0,0],[0,-sh-4],[0,sh+4],[half+4,0],[-half-4,0],[0,-sh-17],[0,sh+17]];
+    let pos;for(const [dx,dy] of slots){const X=clamp(xx+dx,half+2,width-half-2),Y=clamp(yy+dy,sh+2,height-sh-2);const rect={l:X-half,r:X+half,t:Y-sh,b:Y+sh};if(used.some(a=>a.l<rect.r&&a.r>rect.l&&a.t<rect.b&&a.b>rect.t))continue;used.push(rect);pos=[X,Y,rect];break;}
+    if(!pos)continue;const [X,Y,r]=pos;
+    if(Math.abs(X-xx)>half||Math.abs(Y-yy)>sh){const line=document.createElementNS(ns,'line');for(const [k,v] of Object.entries({x1:xx,y1:yy,x2:clamp(xx,r.l,r.r),y2:clamp(yy,r.t,r.b)}))line.setAttribute(k,v);leads.append(line);}
+    const text=document.createElement('span');text.className='lr-label cursor-interaction text-small'+(l.id===selected?' lr-chosen':'')+(l.water?' lr-water-label':'');text.textContent=l.name;if(regional){text.classList.add('lr-borough-name');text.dataset.lrBorough=l.id;text.style.fontSize=labelSize+'px';const ref=document.createElement('small');ref.textContent=sub;ref.style.cssText='display:block;text-align:center;letter-spacing:0;font:400 '+subSize+'px system-ui';text.append(ref);}text.dataset.id=l.id;text.style.left=X+'px';text.style.top=Y+'px';words.append(text);
+   }
+   const metres=span/width*(mode==='kingdom'?2700:data.metres);const mark=[10,20,50,100,200,500,1000,2000,5000,10000,25000,50000,100000,200000].reduce((a,b)=>Math.abs(a/metres-52)<Math.abs(b/metres-52)?a:b);
+   el('.lr-scale i').style.width=(mark/metres)+'px';el('.lr-scale output').textContent=mark>=1000?mark/1000+' 公里':mark+' 米';
+ }
+ function scale(k,x=width/2,y=height/2){const next=clamp(span/k,reference*.25,reference*2),d=span-next;cx+=(x/width-.5)*d;cy+=(y-height/2)/width*d;span=next;draw();}
+ const textCanvas=document.createElement('canvas');
+ function resize(){const r=sheet.getBoundingClientRect();const factor=span/reference;width=r.width;height=r.height;if(!width||!height)return;const b=data.views[mode];reference=Math.max(b[2],b[3]*width/height);span=reference*factor;draw();}
+ const init=sheet.getBoundingClientRect();width=init.width;height=init.height;restore(window.openai?.widgetState);new ResizeObserver(resize).observe(sheet);
+ window.addEventListener('openai:set_globals',e=>{if('widgetState' in (e.detail?.globals||{}))restore(e.detail.globals.widgetState)});
+ function paintLayers(){root.classList.toggle('lr-hide-borders',!borders.checked);root.classList.toggle('lr-show-routes',routes.checked);}
+ borders.onchange=routes.onchange=()=>{paintLayers();save();};borough.onchange=()=>{setScene(borough.value||'city');save();};
+ compare.onchange=()=>{if(oldLine)oldLine.style.display=compare.checked&&mode==='city'?'inline':'none';save()};near.onchange=()=>{if(near.value){setScene(near.value);save();}};buttons.forEach(b=>b.onclick=()=>{setScene(b.dataset.scene);save();});pick.onchange=()=>choose(pick.value);
+ root.querySelectorAll('[data-factor]').forEach(b=>b.onclick=()=>{scale(+b.dataset.factor);save()});
+ let touches=new Map(),dragged=false,startAt=null,zoomTimer=0;
+ const touchPair=()=>[...touches.values()].slice(0,2),distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ sheet.addEventListener('pointerdown',e=>{if(e.button!==0)return;touches.set(e.pointerId,{x:e.clientX,y:e.clientY});if(touches.size===1){dragged=false;startAt=[e.clientX,e.clientY];}else dragged=true;sheet.setPointerCapture(e.pointerId)});
+ sheet.addEventListener('pointermove',e=>{const prev=touches.get(e.pointerId);if(!prev)return;const old=touchPair();touches.set(e.pointerId,{x:e.clientX,y:e.clientY});if(touches.size>1){const newer=touchPair(),r=sheet.getBoundingClientRect(),n=(newer[0].x+newer[1].x)/2,m=(newer[0].y+newer[1].y)/2;cx+=((old[0].x+old[1].x)/2-n)*span/width;cy+=((old[0].y+old[1].y)/2-m)*span/width;scale(distance(...newer)/Math.max(1,distance(...old)),n-r.left,m-r.top);return;}if(Math.hypot(e.clientX-startAt[0],e.clientY-startAt[1])>3)dragged=true;if(dragged){cx-=(e.clientX-prev.x)*span/width;cy-=(e.clientY-prev.y)*span/width;draw();}});
+ function end(e){if(!touches.has(e.pointerId))return;touches.delete(e.pointerId);if(touches.size)return;if(!dragged&&e.type==='pointerup'){const hit=document.elementFromPoint(e.clientX,e.clientY);const l=hit?.closest('[data-id]'),g=hit?.closest('[data-lr-shape]');if(l)choose(l.dataset.id);else if(g&&mode==='city'){const region=g.dataset.lrBorough||g.closest('[data-lr-borough]')?.dataset.lrBorough;const id=data.targets[g.dataset.lrShape]?g.dataset.lrShape:region;if(id)choose(id);}}else save();}
+ sheet.addEventListener('pointerup',end);sheet.addEventListener('pointercancel',end);
+ sheet.addEventListener('wheel',e=>{e.preventDefault();const r=sheet.getBoundingClientRect();scale(Math.exp(-clamp(e.deltaY,-400,400)*.002),e.clientX-r.left,e.clientY-r.top);clearTimeout(zoomTimer);zoomTimer=setTimeout(save,200)},{passive:false});
+})();
+</script>

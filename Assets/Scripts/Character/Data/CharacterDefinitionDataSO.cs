@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using WyrmTavern.Combat;
+using WyrmTavern.Character.Appearance;
 
 namespace WyrmTavern.Characters
 {
@@ -36,6 +37,7 @@ namespace WyrmTavern.Characters
 
         [SerializeField] private string definitionId;
         [SerializeField] private CharacterIdentity identity;
+        [SerializeField] private CharacterAppearanceDataSO startingAppearance;
         [SerializeField] private CharacterAttributes attributes = CharacterAttributes.Baseline;
         [SerializeField] private bool hasTail;
         [SerializeField, Min(1)] private int maxHealth = 100;
@@ -55,7 +57,7 @@ namespace WyrmTavern.Characters
         public CharacterDetails CreateCharacter()
         {
             var character = new CharacterDetails(identity, attributes, hasTail, maxHealth, maxHunger, definitionId,
-                growthRules, Math.Max(1, startingCharacterLevel));
+                growthRules, Math.Max(1, startingCharacterLevel), startingAppearance);
             foreach (var start in startingTraits ?? Array.Empty<StartingTrait>())
                 if (!character.Traits.TryGrant(start.definition, start.sourceKind, start.sourceId))
                     throw new InvalidOperationException($"{name} 的起始词条或来源无效。");

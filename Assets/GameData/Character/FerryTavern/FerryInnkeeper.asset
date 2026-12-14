@@ -20,6 +20,7 @@ MonoBehaviour:
     nationId:
     backgroundId:
     professionId: 酒馆老板
+  startingAppearance: {fileID: 11400000, guid: 16446889797a40c3beeada4d4d7f1c63, type: 2}
   attributes:
     strength: 10
     dexterity: 10

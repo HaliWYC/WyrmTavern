@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>亚瑟 · 等距站姿与步态对照</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ecc181;--cream:#f1e0c3;--dim:#bda990}
+body{margin:0;background:#1e181b;color:var(--cream);font:15px/1.5 system-ui,"PingFang SC",sans-serif}
+main{max-width:1152px;margin:auto;padding:24px 32px}
+header,footer,.row,.controls,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:20px}
+.controls kbd{font:12px system-ui;color:var(--dim);margin-left:6px}
+a,button{color:inherit;text-decoration:none;font:inherit;border:1px solid #644c3b;background:#302422;border-radius:4px;padding:7px 14px;cursor:pointer}
+button:hover,a:hover,button[aria-pressed=true]{background:#513828;color:#fce0a6;border-color:#bc935c}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold)}
+button:disabled{cursor:wait;opacity:.6}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Songti SC",STSong,serif}
+h1{font-size:30px;letter-spacing:.12em}
+h2{font-size:21px;letter-spacing:.08em;color:var(--gold)}
+.brand svg{width:42px;height:48px;stroke:var(--gold);fill:none;stroke-width:1.65}
+small,footer,p{color:var(--dim);font-size:14px}
+.brand small{letter-spacing:.2em;color:var(--gold);font-size:12px}
+#study{background:#2c2020;border:1px solid #604936;border-radius:6px;overflow:hidden}
+.poses{display:grid;grid-template-columns:repeat(3,1fr);color:#38201e;background:linear-gradient(#e0c5a0,#f5e1bc 65%,#dfbf92);border-top:4px double #745137;border-bottom:4px double #745137}
+figure{display:flex;align-items:center;flex-direction:column;margin:0;min-width:0;padding:6px 0 16px;border-left:1px solid #65432734}
+figure:first-child{border:none}
+canvas{display:block;image-rendering:pixelated;max-width:100%;height:auto}
+figcaption{text-align:center;font-size:14px;color:#705039}
+h3{font-size:22px;color:#391e1e;letter-spacing:.1em}
+.walk{padding:20px 24px 18px}
+.row{gap:5px}
+#strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:8px}
+#strip button{background:transparent;border-color:transparent;text-align:center;padding:0 0 6px;color:#cebaa1;font-size:14px}
+#strip button:nth-of-type(5){border-left:1px solid #61483b;border-radius:0}
+#strip button[aria-pressed=true],#strip button:hover{background:#45312b;border:1px solid #866446;border-radius:4px;color:#f9d392}
+#strip canvas{margin:auto}
+footer{margin-top:16px}
+footer a{background:none;padding:0;border:none;color:var(--gold)}
+#message{color:#ffa481}
+@media(max-width:1040px){
+  .controls{gap:6px}button,a{padding:6px 9px}
+  h1{font-size:24px}
+}
+@media(max-width:780px){
+  main{padding:14px}
+  h1{font-size:22px}
+  header{margin-bottom:12px}
+  .controls kbd{display:none}
+  button,a{font-size:14px}
+  .walk{padding:15px}
+  #strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #strip button:nth-of-type(5){border-left:none}
+  h3{font-size:18px}
+  figcaption,p,footer{font-size:13px}
+}
+@media(max-width:580px){
+  .controls{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  .controls button{padding-inline:0}
+  .controls a{grid-column:1/-1;text-align:center}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 37 7v14q0 13-17 22Q3 34 3 21V7Z M20 7 32 11v11q0 8-12 16Q8 30 8 22V11Z"/><path d="m12 16 8 5 8-5-4 8-4 5-4-5Z M20 11l2 3-2 3-2-3Z"/></svg>
+<div><small>恶龙酒馆　/　渡口</small><h1>亚瑟 · 等距站姿</h1></div></div>
+<div class="controls">
+<button id="play" disabled>播放步行</button>
+<button id="next" disabled>下一帧</button>
+<button id="idle" disabled>站定</button>
+<button id="vest" aria-pressed="true" aria-keyshortcuts="V" title="切换试装衣物" disabled>衣装<kbd>V</kbd></button>
+<button id="hair" aria-pressed="true" aria-keyshortcuts="H" title="切换试装发型" disabled>头发<kbd>H</kbd></button>
+<button id="axis" aria-pressed="false" title="以脚底锚点为准，显示垂直参考线" disabled>中轴线</button>
+<a href="index.html">进酒馆试走 ↗</a>
+</div>
+</header>
+<div id="message" role="status"></div>
+<section id="study">
+<div class="poses">
+<figure><canvas width="252" height="396"></canvas><figcaption><h3>原版底模</h3>2D 正面原稿</figcaption></figure>
+<figure><canvas width="252" height="396"></canvas><figcaption><h3>等距素体</h3>手绘八向</figcaption></figure>
+<figure><canvas width="252" height="396"></canvas><figcaption><h3>亚瑟试装</h3><span id="fit">衣装与头发</span></figcaption></figure>
+</div>
+<div class="walk">
+<div class="row"><h2>等距 · 八向动作</h2><p id="label">选择下方朝向查看细节</p></div>
+<div id="strip"></div>
+</div>
+</section>
+<footer><span>原稿固定为正面，素体和试装同步转向和迈步。打开中轴线可对照头、肩和脚底的位置。</span><a href="../square-grid/index.html">原俯视试走 ↗</a></footer>
+</main>
+<script src="layout.js"></script>
+<script src="idle.js"></script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const figures=[...document.querySelectorAll('figure canvas')];
+const art='../../../../Assets/Art/FerryTavern/Isometric/';
+const labels=['左下','左上','右上','右下','下','左','上','右'];
+const poses=labels.map((name,i)=>{
+ const button=document.createElement('button'),c=document.createElement('canvas');
+ c.width=110;c.height=132;
+ button.append(c,name);button.disabled=true;button.onclick=()=>{row=i;if(!frame)eyes.stand(i);redraw()};
+ byId('strip').append(button);return c;
+});
+function stage(canvas,scale){
+ const g=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+ g.imageSmoothingEnabled=false;g.clearRect(0,0,w,h);
+ g.save();g.translate(w/2,h-12*scale);g.scale(scale,scale);
+ for(const [a,b,c] of [[29,7,'#30171b28'],[21,5,'#341a2336']]){
+   g.fillStyle=c;g.beginPath();g.ellipse(0,0,a,b,0,0,Math.PI*2);g.fill();
+ }
+ g.restore();return g;
+}
+let row=0,frame=0,timer,original,body,shirt,hair;
+let dressed=true,showHair=true,showAxis=false;
+const eyes=idleEyes(redraw);
+function render(c,i,f,tryOn,scale){
+ const g=stage(c,scale);
+ const args=[i*144,112,144,c.width/2-56*scale,c.height-144*scale,112*scale,144*scale];
+ const column=f||eyes.columnFor(i),layer=wardrobeColumn(column);
+ g.drawImage(body,column*112,...args);
+ if(tryOn&&dressed)g.drawImage(shirt,layer*112,...args);
+ if(tryOn&&showHair)g.drawImage(hair,layer*112,...args);
+}
+function axisLine(canvas,scale){
+ const g=canvas.getContext('2d'),x=canvas.width/2,y=canvas.height-12*scale;
+ g.save();
+ g.fillStyle='#2e5e60a8';
+ for(let i=8;i<y;i+=10)g.fillRect(x-1,i,2,6);
+ g.fillRect(x-8,y-1,16,2);g.fillRect(x-1,y-5,2,10);
+ g.restore();
+}
+function redraw(){
+ const front=figures[0];
+ stage(front,3).drawImage(original,(front.width-original.width)/2,front.height-original.height);
+ render(figures[1],row,frame,false,3);
+ render(figures[2],row,frame,true,3);
+ if(showAxis)figures.forEach(c=>axisLine(c,3));
+ poses.forEach((c,i)=>{
+   c.parentElement.setAttribute('aria-pressed',i===row);
+   render(c,i,frame,true,1);
+ });
+ byId('label').textContent=labels[row]+'　·　'+(frame?'步行 '+frame+' / 8':'待机')+'　·　点选下方方向放大';
+}
+function pause(){
+ clearInterval(timer);timer=null;byId('play').textContent='播放步行';
+}
+function advance(){if(!frame)eyes.stop();frame=frame%8+1;redraw()}
+async function start(){
+ const image=async file=>{const img=new Image();img.src=file;await img.decode();return img};
+ [original,body,shirt,hair]=await Promise.all([
+   image('../../humanoid-base/Source/Chibi/Layers/Body/Front.png'),
+   image(art+'arthur-body.png'),image(art+'arthur-outfit.png'),image(art+'arthur-hair.png')
+ ]);
+ eyes.stand(row);
+ function updateStudy(){
+  byId('vest').setAttribute('aria-pressed',dressed);
+  byId('hair').setAttribute('aria-pressed',showHair);
+  byId('axis').setAttribute('aria-pressed',showAxis);
+  byId('fit').textContent=[dressed&&'衣装',showHair&&'头发'].filter(Boolean).join('与')||'素体';
+  redraw();
+ }
+ byId('vest').onclick=()=>{dressed=!dressed;updateStudy()};
+ byId('hair').onclick=()=>{showHair=!showHair;updateStudy()};
+ byId('axis').onclick=()=>{showAxis=!showAxis;updateStudy()};
+ document.addEventListener('keydown',event=>{
+  if(event.repeat||event.ctrlKey||event.altKey||event.metaKey)return;
+  if(event.code==='KeyV')byId('vest').click();
+  if(event.code==='KeyH')byId('hair').click();
+ });
+ byId('next').onclick=()=>{pause();advance()};
+ byId('idle').onclick=()=>{pause();frame=0;eyes.stand(row);redraw()};
+ byId('play').onclick=()=>{
+  if(timer){pause();return}
+  byId('play').textContent='暂停步行';advance();timer=setInterval(advance,85);
+ };
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+ updateStudy();
+ for(const button of document.querySelectorAll('button'))button.disabled=false;
+}
+start().catch(()=>byId('message').textContent='未能读取亚瑟的原稿或试装图集，请核对素材目录。');
+</script>
+</body>
+</html>

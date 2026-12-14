@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using WyrmTavern.Combat;
+using WyrmTavern.Character.Appearance;
 
 namespace WyrmTavern.Characters
 {
@@ -11,6 +12,7 @@ namespace WyrmTavern.Characters
         [SerializeField] private string instanceId;
         [SerializeField] private string definitionId;
         [SerializeField] private CharacterIdentity identity;
+        [SerializeField] private CharacterAppearance appearance;
         [SerializeField] private CharacterAttributes attributes;
         [SerializeField, Min(0)] private int currentHitPoints;
         [SerializeField, Min(0)] private int currentMana;
@@ -84,6 +86,7 @@ namespace WyrmTavern.Characters
         public string InstanceId => instanceId;
         public string DefinitionId => definitionId;
         public CharacterIdentity Identity => identity;
+        public CharacterAppearance Appearance => appearance ??= new CharacterAppearance();
         public string DisplayName => identity.DisplayName;
         public CharacterAttributes BaseAttributes => attributes;
         public CharacterAttributes Attributes => new CharacterAttributes(
@@ -159,13 +162,15 @@ namespace WyrmTavern.Characters
 
         public CharacterDetails(CharacterIdentity identity, CharacterAttributes attributes, bool hasTail = false,
             int maxHealth = 100, int maxHunger = 100, string definitionId = "",
-            CharacterGrowthDataSO growthRules = null, int startingLevel = 1)
+            CharacterGrowthDataSO growthRules = null, int startingLevel = 1,
+            CharacterAppearanceDataSO startingAppearance = null)
         {
             if (string.IsNullOrWhiteSpace(identity.DisplayName))
                 throw new ArgumentException("A character needs a display name.", nameof(identity));
             instanceId = Guid.NewGuid().ToString("N");
             this.definitionId = definitionId;
             this.identity = identity;
+            appearance = startingAppearance ? startingAppearance.CreateAppearance() : new CharacterAppearance();
             progression = new CharacterProgression(growthRules, startingLevel);
             this.attributes = attributes;
             this.maxHealth = Mathf.Max(1, maxHealth);

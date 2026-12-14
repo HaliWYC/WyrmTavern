@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using WyrmTavern.Characters;
+using WyrmTavern.UI.Map;
 
 namespace WyrmTavern.UI
 {
@@ -13,6 +14,7 @@ namespace WyrmTavern.UI
         private static readonly string[] Pages = { "角色", "专精", "背包", "招式与魔法", "任务", "地图", "设置" };
         private static readonly Color Ink = new Color32(58, 41, 29, 255);
         private const float DegreesPerTab = 21f;
+        private const int MapPageIndex = 5;
 
         private RectTransform pageBody;
         private MenuSkinDataSO skin;
@@ -20,6 +22,7 @@ namespace WyrmTavern.UI
         private CharacterSheetView sheet;
         private SpecializationPageView specializationPage;
         private BackpackPageView backpackPage;
+        private WorldMapPageView worldMap;
         private Sprite portrait;
         private int memberIndex;
         private Text gold;
@@ -112,16 +115,20 @@ namespace WyrmTavern.UI
             Stretch(pageBody, 36, 130, 36, 34);
         }
 
-        internal void ShowCharacter(CharacterDetails currentCharacter, int balance)
+        internal bool IsMapSelected => selected == MapPageIndex;
+
+        internal void SelectMap() => SelectPage(ringTarget + Mathf.RoundToInt(RingDistance(MapPageIndex, ringTarget)));
+
+        internal void ShowCharacter(CharacterDetails currentCharacter, int balance, Sprite memberPortrait = null, bool openMap = false)
         {
             character = currentCharacter;
             memberIndex = 0;
-            portrait = skin ? skin.GetSprite("portrait-arthur") : null;
+            portrait = memberPortrait;
             gameObject.SetActive(true);
             SetGold(balance);
-            ringPosition = 0;
+            ringPosition = openMap ? MapPageIndex : 0;
             ringVelocity = 0;
-            SelectPage(0, true);
+            SelectPage((int)ringPosition, true);
             DrawRing();
             if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
         }
@@ -142,7 +149,7 @@ namespace WyrmTavern.UI
             memberIndex = (memberIndex + direction + members.Count) % members.Count;
             var member = members[memberIndex];
             character = member.Character;
-            portrait = memberIndex == 0 && !member.Portrait ? skin.GetSprite("portrait-arthur") : member.Portrait;
+            portrait = member.Portrait;
             SelectPage(ringTarget, true);
         }
 
@@ -155,6 +162,9 @@ namespace WyrmTavern.UI
             if (sheet) sheet.gameObject.SetActive(selected == 0);
             if (specializationPage) specializationPage.gameObject.SetActive(selected == 1);
             if (backpackPage) backpackPage.gameObject.SetActive(selected == 2);
+            if (worldMap) worldMap.gameObject.SetActive(IsMapSelected);
+            if (IsMapSelected) Stretch(pageBody, 0, 104, 0, 0);
+            else Stretch(pageBody, 36, 130, 36, 34);
             if (selected == 0)
             {
                 if (!sheet) sheet = CharacterSheetView.Create(pageBody, character, font, portrait);
@@ -170,7 +180,11 @@ namespace WyrmTavern.UI
                 if (!backpackPage) backpackPage = BackpackPageView.Create(pageBody, character, font, portrait, CycleBackpackMember);
                 else backpackPage.Refresh(character, portrait);
             }
-            watermark.enabled = watermark.sprite && selected != 1;
+            else if (IsMapSelected && !worldMap)
+            {
+                worldMap = WorldMapPageView.Create(pageBody, font);
+            }
+            watermark.enabled = watermark.sprite && selected != 1 && !IsMapSelected;
             watermark.color = new Color(1f, 1f, 1f, selected <= 2 ? .15f : .31f);
         }
 

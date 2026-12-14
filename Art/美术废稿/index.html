@@ -1,0 +1,1887 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>恶龙酒馆 · 美术废稿</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#352820;--paper:#fff9ed;--wine:#793425;--rule:#cdb593;--gold:#dfbf82}
+body{margin:0;background:#f3e8d4;color:var(--ink);font:15px/1.65 system-ui,"PingFang SC",sans-serif}
+header{background:#30241f;color:var(--paper);border-bottom:4px double #aa7941}
+.wrap{max-width:1360px;margin:auto;padding:25px clamp(16px,4vw,52px)}
+header .wrap,section,.strip,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,h3{font-family:Songti SC,STSong,serif;line-height:1.3;margin:0}
+h1{font-size:clamp(27px,3vw,38px);letter-spacing:.12em}h2{font-size:24px}h3{font-size:19px}
+small{color:var(--gold);font-size:13px;letter-spacing:.19em}p{margin:4px 0 0}
+header p{color:#eedbbb;font-size:14px}.mark{width:64px;height:68px;object-fit:contain;margin-right:16px;image-rendering:pixelated}
+.brand{display:flex;align-items:center}
+a,button{font:inherit;color:var(--wine);text-decoration:none;cursor:pointer}
+button{padding:0;background:none;border:0;text-align:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #a15c25;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--rule);padding-bottom:16px}
+nav a{padding:5px 10px;border-radius:3px;color:var(--ink);font-size:14px}
+nav a[aria-current]{background:var(--wine);color:var(--paper)}
+nav a:not([aria-current]):hover{background:#e6d4b9}
+section{margin:24px 0 17px}section p,footer{color:#725e4d;font-size:14px}
+#links{display:flex;gap:14px;flex-wrap:wrap}#links a,.strip a,.strip button,footer a{text-decoration:underline;text-underline-offset:4px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+article{background:var(--paper);border:1px solid var(--rule);box-shadow:0 2px 3px #6734170a;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+article:hover{border-color:#996135}
+.cover{width:100%;align-items:center;justify-content:center;display:flex;height:auto;aspect-ratio:1.85;overflow:hidden;background:#e9dbc2;position:relative}
+.cover img{width:100%;height:100%;position:absolute;object-fit:contain}
+.home img{object-fit:cover}.icons img{image-rendering:pixelated;padding:10px;object-fit:contain}
+.cover iframe{border:0;width:1100px;height:850px;position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.strip{flex:1;gap:6px 12px;padding:12px 15px;border-top:1px solid #e3d3ba}
+.strip b{display:inline-block;font:15px Georgia,serif;color:#94693a;padding-right:9px}
+.strip span,.strip a,.strip button{font-size:14px}
+.strip span{color:#735942}.actions{display:flex;flex-wrap:wrap;gap:12px}
+footer{margin-top:28px;border-top:1px solid var(--rule);padding:14px 0}
+dialog{background:var(--paper);color:var(--ink);padding:0;width:min(1100px,95vw);border:1px solid #b0956c;max-height:94dvh}
+dialog::backdrop{background:#211713db}
+dialog .strip{padding:12px 18px}dialog .strip button{font-size:16px;text-decoration:none}
+#large{width:100%;max-height:62vh;display:block;object-fit:contain;background:#ebdfc9;image-rendering:pixelated}
+#choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:5px;padding:9px;overflow-y:auto;max-height:18dvh;border-top:1px solid var(--rule)}
+#choices button{display:grid;justify-items:center;font-size:13px;padding:3px;border:1px solid transparent}
+#choices img{width:54px;height:54px;object-fit:contain;image-rendering:pixelated}
+#choices button[aria-pressed=true]{border-color:#8c502a;background:#efdfc4}#choices button:hover{background:#f4e8d4}
+[hidden]{display:none!important}
+@media(max-width:620px){.wrap{padding:17px 14px}.mark{width:48px;height:52px}nav{gap:2px}nav a{padding:5px 7px}.strip{padding:10px 12px}#grid{gap:14px}h3{font-size:17px}section{margin:16px 0}#choices{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><img class="mark" src="旗帜与国徽/03-写实盾徽/empire.png" alt=""><div><small>恶龙酒馆　/　造型沿革</small><h1>美术废稿</h1></div></div>
+<div><strong>10 类作品　·　78 个阶段</strong><p>每种造型仅保留最后一版。旧图中的地名与设定供回顾。</p></div>
+</div></header>
+<main class="wrap">
+<nav aria-label="类别"></nav>
+<section><div><h2 id="title"></h2><p id="summary"></p></div><div id="links"></div></section>
+<div id="grid"></div>
+<footer><span>旧版互动稿保留所需的脚本与素材。原始图层、模型和数据随阶段存放。</span><a href="#总览">回到总览 ↑</a></footer>
+</main>
+<dialog aria-label="查看阶段终稿">
+<div class="strip"><h3 id="work"></h3><div class="actions"><a id="full" target="_blank" rel="noopener">原图 ↗</a><button id="close">关闭 ×</button></div></div>
+<img id="large" alt="">
+<div class="strip"><button id="prev">← 上一张</button><span id="caption"></span><button id="next">下一张 →</button></div>
+<div id="choices"></div>
+</dialog>
+<script>
+const collection={
+ "大陆与九国": {
+  "cover": "06",
+  "desc": "从山系、水脉到九国全图。旧图保留当时的地名与疆界。",
+  "stages": [
+   {
+    "num": "01",
+    "name": "主大陆山河",
+    "base": "大陆与九国/01-主大陆山河/",
+    "pages": [
+     [
+      "index.html",
+      "打开地图"
+     ]
+    ]
+   },
+   {
+    "num": "02",
+    "name": "双湾与东南诸国",
+    "base": "大陆与九国/02-双湾与东南诸国/",
+    "pages": [
+     [
+      "index.html",
+      "打开地图"
+     ]
+    ]
+   },
+   {
+    "num": "03",
+    "name": "九国东南分区",
+    "base": "大陆与九国/03-九国东南分区/",
+    "pages": [
+     [
+      "index.html",
+      "打开地图"
+     ]
+    ]
+   },
+   {
+    "num": "04",
+    "name": "九国地貌剖面",
+    "base": "大陆与九国/04-九国地貌剖面/",
+    "pages": [
+     [
+      "index.html",
+      "打开地图"
+     ]
+    ]
+   },
+   {
+    "num": "05",
+    "name": "人类诸国全域",
+    "base": "大陆与九国/05-人类诸国全域/",
+    "pages": [
+     [
+      "index.html",
+      "打开地图"
+     ]
+    ]
+   },
+   {
+    "num": "06",
+    "name": "山河卷轴",
+    "base": "大陆与九国/06-山河卷轴/",
+    "images": [
+     [
+      "山河舆图.svg",
+      "山河卷轴"
+     ]
+    ]
+   },
+   {
+    "num": "07",
+    "name": "侧栏地图",
+    "base": "大陆与九国/07-侧栏地图/",
+    "images": [
+     [
+      "地图与筛选.png",
+      "侧栏地图"
+     ]
+    ]
+   },
+   {
+    "num": "08",
+    "name": "菜单内嵌地图",
+    "base": "大陆与九国/08-菜单内嵌地图/",
+    "images": [
+     [
+      "地貌底图.png",
+      "菜单内嵌地图"
+     ]
+    ]
+   }
+  ]
+ },
+ "地形与街区": {
+  "cover": "05",
+  "desc": "同一座城的远近景，以及河岸、树林和屋面的画法。",
+  "stages": [
+   {
+    "num": "00",
+    "name": "地标俯视",
+    "base": "地形与街区/00-地标俯视/",
+    "images": [
+     [
+      "索缇拉宫俯视实拍.png",
+      "地标俯视"
+     ]
+    ]
+   },
+   {
+    "num": "01",
+    "name": "独立城图",
+    "base": "地形与街区/01-独立城图/",
+    "images": [
+     [
+      "蓝湖城聚焦.png",
+      "独立城图"
+     ]
+    ]
+   },
+   {
+    "num": "02",
+    "name": "连续湖岸",
+    "base": "地形与街区/02-连续湖岸/",
+    "images": [
+     [
+      "蓝湖城湖岸.png",
+      "连续湖岸"
+     ]
+    ]
+   },
+   {
+    "num": "03",
+    "name": "地形图记",
+    "base": "地形与街区/03-地形图记/",
+    "images": [
+     [
+      "雪岭与林地.png",
+      "地形图记"
+     ]
+    ]
+   },
+   {
+    "num": "04",
+    "name": "整片林带",
+    "base": "地形与街区/04-整片林带/",
+    "images": [
+     [
+      "河谷林带.png",
+      "整片林带"
+     ]
+    ]
+   },
+   {
+    "num": "05",
+    "name": "密林树冠",
+    "base": "地形与街区/05-密林树冠/",
+    "images": [
+     [
+      "密林与城镇.png",
+      "密林树冠"
+     ]
+    ]
+   },
+   {
+    "num": "06",
+    "name": "建筑轮廓",
+    "base": "地形与街区/06-建筑轮廓/",
+    "images": [
+     [
+      "洛希码头.png",
+      "建筑轮廓"
+     ]
+    ]
+   },
+   {
+    "num": "07",
+    "name": "首批像素屋面",
+    "base": "地形与街区/07-首批像素屋面/",
+    "images": [
+     [
+      "赫罗恩宫院.png",
+      "首批像素屋面"
+     ]
+    ]
+   }
+  ]
+ },
+ "城市与圣堂": {
+  "cover": "09",
+  "desc": "城郭、宫殿与 39 处地标。台地版和写实版的赫罗恩沿用第 09 组。",
+  "stages": [
+   {
+    "num": "01",
+    "name": "城郭与圣堂",
+    "base": "城市与圣堂/01-城郭与圣堂/",
+    "images": [
+     [
+      "nvp-central-c1.png",
+      "赫罗恩"
+     ],
+     [
+      "nvp-central-c2.png",
+      "布兰诺"
+     ],
+     [
+      "nvp-central-c3.png",
+      "纳伯斯"
+     ],
+     [
+      "nvp-central-c4.png",
+      "塞芙伦"
+     ],
+     [
+      "nvp-crags-c1.png",
+      "苏吉拉"
+     ],
+     [
+      "nvp-crags-c2.png",
+      "祖比尔"
+     ],
+     [
+      "nvp-crags-c3.png",
+      "埃齐娜"
+     ],
+     [
+      "nvp-crags-sanctuary.png",
+      "断脉岩庭"
+     ],
+     [
+      "nvp-crown-c1.png",
+      "萨里奥拉"
+     ],
+     [
+      "nvp-crown-c2.png",
+      "洛希"
+     ],
+     [
+      "nvp-crown-c3.png",
+      "尼里克"
+     ],
+     [
+      "nvp-crown-sanctuary.png",
+      "冰霜圣堂"
+     ],
+     [
+      "nvp-gorge-c1.png",
+      "尼西尔"
+     ],
+     [
+      "nvp-gorge-c2.png",
+      "西杜拉"
+     ],
+     [
+      "nvp-gorge-c3.png",
+      "阿布尔"
+     ],
+     [
+      "nvp-gorge-sanctuary.png",
+      "阴廊石龛"
+     ],
+     [
+      "nvp-green-c1.png",
+      "迈纳洛"
+     ],
+     [
+      "nvp-green-c2.png",
+      "卢西亚"
+     ],
+     [
+      "nvp-green-c3.png",
+      "芙洛拉"
+     ],
+     [
+      "nvp-green-sanctuary.png",
+      "百枝圣园"
+     ],
+     [
+      "nvp-isles-c1.png",
+      "克诺萨"
+     ],
+     [
+      "nvp-isles-c2.png",
+      "阿尔戈"
+     ],
+     [
+      "nvp-isles-c3.png",
+      "帕林诺"
+     ],
+     [
+      "nvp-isles-c4.png",
+      "扎克罗"
+     ],
+     [
+      "nvp-isles-sanctuary.png",
+      "归名石廊"
+     ],
+     [
+      "nvp-lakes-c1.png",
+      "波莫伦"
+     ],
+     [
+      "nvp-lakes-c2.png",
+      "巴林特"
+     ],
+     [
+      "nvp-lakes-c3.png",
+      "埃尔芬"
+     ],
+     [
+      "nvp-lakes-c4.png",
+      "格拉斯"
+     ],
+     [
+      "nvp-lakes-sanctuary.png",
+      "旧闸石院"
+     ],
+     [
+      "nvp-mesa-c1.png",
+      "纳希塔"
+     ],
+     [
+      "nvp-mesa-c2.png",
+      "阿扎兰"
+     ],
+     [
+      "nvp-mesa-c3.png",
+      "提什拉"
+     ],
+     [
+      "nvp-mesa-sanctuary.png",
+      "赭口热谷"
+     ],
+     [
+      "nvp-tide-c1.png",
+      "瑙西托"
+     ],
+     [
+      "nvp-tide-c2.png",
+      "提罗纳"
+     ],
+     [
+      "nvp-tide-c3.png",
+      "法罗斯"
+     ],
+     [
+      "nvp-tide-c4.png",
+      "萨利纳"
+     ],
+     [
+      "nvp-tide-sanctuary.png",
+      "白崖灯堂"
+     ]
+    ]
+   },
+   {
+    "num": "01B",
+    "name": "赫罗恩宫苑",
+    "base": "城市与圣堂/01B-赫罗恩宫苑/",
+    "images": [
+     [
+      "赫罗恩宫苑.png",
+      "赫罗恩宫苑"
+     ]
+    ]
+   },
+   {
+    "num": "02",
+    "name": "赫罗恩十字坊市",
+    "base": "城市与圣堂/02-赫罗恩十字坊市/",
+    "images": [
+     [
+      "赫罗恩坊市高清原图.png",
+      "赫罗恩十字坊市"
+     ]
+    ]
+   },
+   {
+    "num": "03",
+    "name": "赫罗恩五城区",
+    "base": "城市与圣堂/03-赫罗恩五城区/",
+    "images": [
+     [
+      "赫罗恩五城区高清原图.png",
+      "赫罗恩五城区"
+     ]
+    ]
+   },
+   {
+    "num": "04",
+    "name": "赫罗恩宫湖地标",
+    "base": "城市与圣堂/04-赫罗恩宫湖地标/",
+    "images": [
+     [
+      "赫罗恩宫湖地标高清原图.png",
+      "赫罗恩宫湖地标"
+     ]
+    ]
+   },
+   {
+    "num": "05",
+    "name": "赫罗恩宫湖城郭",
+    "base": "城市与圣堂/05-赫罗恩宫湖城郭/",
+    "images": [
+     [
+      "赫罗恩宫湖城郭高清原图.png",
+      "赫罗恩宫湖城郭"
+     ]
+    ]
+   },
+   {
+    "num": "06",
+    "name": "赫罗恩南皇城",
+    "base": "城市与圣堂/06-赫罗恩南皇城/",
+    "images": [
+     [
+      "赫罗恩南皇城高清原图.png",
+      "赫罗恩南皇城"
+     ]
+    ]
+   },
+   {
+    "num": "07",
+    "name": "索缇拉宫龙庭巨拱",
+    "base": "城市与圣堂/07-索缇拉宫龙庭巨拱/",
+    "images": [
+     [
+      "索缇拉宫龙庭遗址高清原图.png",
+      "索缇拉宫龙庭巨拱"
+     ]
+    ]
+   },
+   {
+    "num": "08",
+    "name": "索缇拉宫金顶宫群",
+    "base": "城市与圣堂/08-索缇拉宫金顶宫群/",
+    "images": [
+     [
+      "索缇拉宫奥索尼亚皇宫群高清原图.png",
+      "索缇拉宫金顶宫群"
+     ]
+    ]
+   },
+   {
+    "num": "09",
+    "name": "索缇拉宫西式层台",
+    "base": "城市与圣堂/09-索缇拉宫西式层台/",
+    "images": [
+     [
+      "索缇拉宫.png",
+      "索缇拉宫西式层台"
+     ]
+    ]
+   },
+   {
+    "num": "10",
+    "name": "台地建筑图记",
+    "base": "城市与圣堂/10-台地建筑图记/",
+    "images": [
+     [
+      "nvp-crown-c1.png",
+      "萨里奥拉"
+     ],
+     [
+      "nvp-central-c2.png",
+      "布兰诺"
+     ],
+     [
+      "nvp-central-c3.png",
+      "纳伯斯"
+     ],
+     [
+      "nvp-central-c4.png",
+      "塞芙伦"
+     ],
+     [
+      "nvp-crags-c1.png",
+      "苏吉拉"
+     ],
+     [
+      "nvp-crags-c2.png",
+      "祖比尔"
+     ],
+     [
+      "nvp-crags-c3.png",
+      "埃齐娜"
+     ],
+     [
+      "nvp-crags-sanctuary.png",
+      "断脉岩庭"
+     ],
+     [
+      "nvp-crown-c2.png",
+      "洛希"
+     ],
+     [
+      "nvp-crown-c3.png",
+      "尼里克"
+     ],
+     [
+      "nvp-crown-sanctuary.png",
+      "冰霜圣堂"
+     ],
+     [
+      "nvp-gorge-c1.png",
+      "尼西尔"
+     ],
+     [
+      "nvp-gorge-c2.png",
+      "西杜拉"
+     ],
+     [
+      "nvp-gorge-c3.png",
+      "阿布尔"
+     ],
+     [
+      "nvp-gorge-sanctuary.png",
+      "阴廊石龛"
+     ],
+     [
+      "nvp-green-c1.png",
+      "迈纳洛"
+     ],
+     [
+      "nvp-green-c2.png",
+      "卢西亚"
+     ],
+     [
+      "nvp-green-c3.png",
+      "芙洛拉"
+     ],
+     [
+      "nvp-green-sanctuary.png",
+      "百枝圣园"
+     ],
+     [
+      "nvp-isles-c1.png",
+      "克诺萨"
+     ],
+     [
+      "nvp-isles-c2.png",
+      "阿尔戈"
+     ],
+     [
+      "nvp-isles-c3.png",
+      "帕林诺"
+     ],
+     [
+      "nvp-isles-c4.png",
+      "扎克罗"
+     ],
+     [
+      "nvp-isles-sanctuary.png",
+      "归名石廊"
+     ],
+     [
+      "nvp-lakes-c1.png",
+      "波莫伦"
+     ],
+     [
+      "nvp-lakes-c2.png",
+      "巴林特"
+     ],
+     [
+      "nvp-lakes-c3.png",
+      "埃尔芬"
+     ],
+     [
+      "nvp-lakes-c4.png",
+      "格拉斯"
+     ],
+     [
+      "nvp-lakes-sanctuary.png",
+      "旧闸石院"
+     ],
+     [
+      "nvp-mesa-c1.png",
+      "纳希塔"
+     ],
+     [
+      "nvp-mesa-c2.png",
+      "阿扎兰"
+     ],
+     [
+      "nvp-mesa-c3.png",
+      "提什拉"
+     ],
+     [
+      "nvp-mesa-sanctuary.png",
+      "赭口热谷"
+     ],
+     [
+      "nvp-tide-c1.png",
+      "瑙西托"
+     ],
+     [
+      "nvp-tide-c2.png",
+      "提罗纳"
+     ],
+     [
+      "nvp-tide-c3.png",
+      "法罗斯"
+     ],
+     [
+      "nvp-tide-c4.png",
+      "萨利纳"
+     ],
+     [
+      "nvp-tide-sanctuary.png",
+      "白崖灯堂"
+     ]
+    ]
+   },
+   {
+    "num": "11",
+    "name": "写实地标图记",
+    "base": "城市与圣堂/11-写实地标图记/",
+    "images": [
+     [
+      "nvp-crown-c1.png",
+      "萨里奥拉"
+     ],
+     [
+      "nvp-central-c2.png",
+      "布兰诺"
+     ],
+     [
+      "nvp-central-c3.png",
+      "纳伯斯"
+     ],
+     [
+      "nvp-central-c4.png",
+      "塞芙伦"
+     ],
+     [
+      "nvp-crags-c1.png",
+      "苏吉拉"
+     ],
+     [
+      "nvp-crags-c2.png",
+      "祖比尔"
+     ],
+     [
+      "nvp-crags-c3.png",
+      "埃齐娜"
+     ],
+     [
+      "nvp-crags-sanctuary.png",
+      "断脉岩庭"
+     ],
+     [
+      "nvp-crown-c2.png",
+      "洛希"
+     ],
+     [
+      "nvp-crown-c3.png",
+      "尼里克"
+     ],
+     [
+      "nvp-crown-sanctuary.png",
+      "冰霜圣堂"
+     ],
+     [
+      "nvp-gorge-c1.png",
+      "尼西尔"
+     ],
+     [
+      "nvp-gorge-c2.png",
+      "西杜拉"
+     ],
+     [
+      "nvp-gorge-c3.png",
+      "阿布尔"
+     ],
+     [
+      "nvp-gorge-sanctuary.png",
+      "阴廊石龛"
+     ],
+     [
+      "nvp-green-c1.png",
+      "迈纳洛"
+     ],
+     [
+      "nvp-green-c2.png",
+      "卢西亚"
+     ],
+     [
+      "nvp-green-c3.png",
+      "芙洛拉"
+     ],
+     [
+      "nvp-green-sanctuary.png",
+      "百枝圣园"
+     ],
+     [
+      "nvp-isles-c1.png",
+      "克诺萨"
+     ],
+     [
+      "nvp-isles-c2.png",
+      "阿尔戈"
+     ],
+     [
+      "nvp-isles-c3.png",
+      "帕林诺"
+     ],
+     [
+      "nvp-isles-c4.png",
+      "扎克罗"
+     ],
+     [
+      "nvp-isles-sanctuary.png",
+      "归名石廊"
+     ],
+     [
+      "nvp-lakes-c1.png",
+      "波莫伦"
+     ],
+     [
+      "nvp-lakes-c2.png",
+      "巴林特"
+     ],
+     [
+      "nvp-lakes-c3.png",
+      "埃尔芬"
+     ],
+     [
+      "nvp-lakes-c4.png",
+      "格拉斯"
+     ],
+     [
+      "nvp-lakes-sanctuary.png",
+      "旧闸石院"
+     ],
+     [
+      "nvp-mesa-c1.png",
+      "纳希塔"
+     ],
+     [
+      "nvp-mesa-c2.png",
+      "阿扎兰"
+     ],
+     [
+      "nvp-mesa-c3.png",
+      "提什拉"
+     ],
+     [
+      "nvp-mesa-sanctuary.png",
+      "赭口热谷"
+     ],
+     [
+      "nvp-tide-c1.png",
+      "瑙西托"
+     ],
+     [
+      "nvp-tide-c2.png",
+      "提罗纳"
+     ],
+     [
+      "nvp-tide-c3.png",
+      "法罗斯"
+     ],
+     [
+      "nvp-tide-c4.png",
+      "萨利纳"
+     ],
+     [
+      "nvp-tide-sanctuary.png",
+      "白崖灯堂"
+     ]
+    ]
+   },
+   {
+    "num": "12",
+    "name": "卡通像素细描",
+    "base": "城市与圣堂/12-卡通像素细描/",
+    "images": [
+     [
+      "nvp-crown-c1.png",
+      "萨里奥拉"
+     ],
+     [
+      "nvp-central-c1.png",
+      "赫罗恩"
+     ],
+     [
+      "nvp-central-c2.png",
+      "布兰诺"
+     ],
+     [
+      "nvp-central-c3.png",
+      "纳伯斯"
+     ],
+     [
+      "nvp-central-c4.png",
+      "塞芙伦"
+     ],
+     [
+      "nvp-crags-c1.png",
+      "苏吉拉"
+     ],
+     [
+      "nvp-crags-c2.png",
+      "祖比尔"
+     ],
+     [
+      "nvp-crags-c3.png",
+      "埃齐娜"
+     ],
+     [
+      "nvp-crags-sanctuary.png",
+      "断脉岩庭"
+     ],
+     [
+      "nvp-crown-c2.png",
+      "洛希"
+     ],
+     [
+      "nvp-crown-c3.png",
+      "尼里克"
+     ],
+     [
+      "nvp-crown-sanctuary.png",
+      "冰霜圣堂"
+     ],
+     [
+      "nvp-gorge-c1.png",
+      "尼西尔"
+     ],
+     [
+      "nvp-gorge-c2.png",
+      "西杜拉"
+     ],
+     [
+      "nvp-gorge-c3.png",
+      "阿布尔"
+     ],
+     [
+      "nvp-gorge-sanctuary.png",
+      "阴廊石龛"
+     ],
+     [
+      "nvp-green-c1.png",
+      "迈纳洛"
+     ],
+     [
+      "nvp-green-c2.png",
+      "卢西亚"
+     ],
+     [
+      "nvp-green-c3.png",
+      "芙洛拉"
+     ],
+     [
+      "nvp-green-sanctuary.png",
+      "百枝圣园"
+     ],
+     [
+      "nvp-isles-c1.png",
+      "克诺萨"
+     ],
+     [
+      "nvp-isles-c2.png",
+      "阿尔戈"
+     ],
+     [
+      "nvp-isles-c3.png",
+      "帕林诺"
+     ],
+     [
+      "nvp-isles-c4.png",
+      "扎克罗"
+     ],
+     [
+      "nvp-isles-sanctuary.png",
+      "归名石廊"
+     ],
+     [
+      "nvp-lakes-c1.png",
+      "波莫伦"
+     ],
+     [
+      "nvp-lakes-c2.png",
+      "巴林特"
+     ],
+     [
+      "nvp-lakes-c3.png",
+      "埃尔芬"
+     ],
+     [
+      "nvp-lakes-c4.png",
+      "格拉斯"
+     ],
+     [
+      "nvp-lakes-sanctuary.png",
+      "旧闸石院"
+     ],
+     [
+      "nvp-mesa-c1.png",
+      "纳希塔"
+     ],
+     [
+      "nvp-mesa-c2.png",
+      "阿扎兰"
+     ],
+     [
+      "nvp-mesa-c3.png",
+      "提什拉"
+     ],
+     [
+      "nvp-mesa-sanctuary.png",
+      "赭口热谷"
+     ],
+     [
+      "nvp-tide-c1.png",
+      "瑙西托"
+     ],
+     [
+      "nvp-tide-c2.png",
+      "提罗纳"
+     ],
+     [
+      "nvp-tide-c3.png",
+      "法罗斯"
+     ],
+     [
+      "nvp-tide-c4.png",
+      "萨利纳"
+     ],
+     [
+      "nvp-tide-sanctuary.png",
+      "白崖灯堂"
+     ]
+    ]
+   }
+  ]
+ },
+ "旗帜与国徽": {
+  "cover": "02",
+  "desc": "平涂通用旗、织旗与盾徽。整套作品按奥索尼亚与九国排列。",
+  "stages": [
+   {
+    "num": "01",
+    "name": "平涂旗面",
+    "base": "旗帜与国徽/01-平涂旗面/",
+    "images": [
+     [
+      "帝国与九国通用旗.png",
+      "平涂旗面"
+     ]
+    ]
+   },
+   {
+    "num": "02",
+    "name": "写实织旗",
+    "base": "旗帜与国徽/02-写实织旗/",
+    "images": [
+     [
+      "empire.png",
+      "奥索尼亚"
+     ],
+     [
+      "nvp-central.png",
+      "洛格瑞恩"
+     ],
+     [
+      "nvp-crown.png",
+      "波赫洛亚"
+     ],
+     [
+      "nvp-crags.png",
+      "阿拉塔"
+     ],
+     [
+      "nvp-gorge.png",
+      "玛舒拉"
+     ],
+     [
+      "nvp-tide.png",
+      "斯刻里亚"
+     ],
+     [
+      "nvp-isles.png",
+      "克瑞提亚"
+     ],
+     [
+      "nvp-mesa.png",
+      "霍沙兰"
+     ],
+     [
+      "nvp-lakes.png",
+      "阿瓦利恩"
+     ],
+     [
+      "nvp-green.png",
+      "阿卡缇亚"
+     ]
+    ]
+   },
+   {
+    "num": "03",
+    "name": "写实盾徽",
+    "base": "旗帜与国徽/03-写实盾徽/",
+    "images": [
+     [
+      "empire.png",
+      "奥索尼亚"
+     ],
+     [
+      "nvp-central.png",
+      "洛格瑞恩"
+     ],
+     [
+      "nvp-crown.png",
+      "波赫洛亚"
+     ],
+     [
+      "nvp-crags.png",
+      "阿拉塔"
+     ],
+     [
+      "nvp-gorge.png",
+      "玛舒拉"
+     ],
+     [
+      "nvp-tide.png",
+      "斯刻里亚"
+     ],
+     [
+      "nvp-isles.png",
+      "克瑞提亚"
+     ],
+     [
+      "nvp-mesa.png",
+      "霍沙兰"
+     ],
+     [
+      "nvp-lakes.png",
+      "阿瓦利恩"
+     ],
+     [
+      "nvp-green.png",
+      "阿卡缇亚"
+     ]
+    ]
+   }
+  ]
+ },
+ "酒馆建筑": {
+  "cover": "06",
+  "desc": "一楼平面、进深与楼梯剖面。每个布局方案保留一套。",
+  "stages": [
+   {
+    "num": "01",
+    "name": "上下两层",
+    "base": "酒馆建筑/01-上下两层/",
+    "images": [
+     [
+      "storey-plans.png",
+      "两层平面"
+     ],
+     [
+      "stair-section.png",
+      "楼梯剖面"
+     ]
+    ]
+   },
+   {
+    "num": "02",
+    "name": "分场门洞",
+    "base": "酒馆建筑/02-分场门洞/",
+    "images": [
+     [
+      "portal-plan.png",
+      "分场门洞"
+     ]
+    ]
+   },
+   {
+    "num": "03",
+    "name": "侧向扩厅",
+    "base": "酒馆建筑/03-侧向扩厅/",
+    "images": [
+     [
+      "open-hall.png",
+      "侧向扩厅"
+     ]
+    ]
+   },
+   {
+    "num": "04",
+    "name": "长厅直梯",
+    "base": "酒馆建筑/04-长厅直梯/",
+    "images": [
+     [
+      "long-hall-entry.png",
+      "长厅直梯"
+     ]
+    ]
+   },
+   {
+    "num": "05",
+    "name": "加深客厅",
+    "base": "酒馆建筑/05-加深客厅/",
+    "images": [
+     [
+      "expanded-hall-entry.png",
+      "加深客厅"
+     ]
+    ]
+   },
+   {
+    "num": "06",
+    "name": "左转楼梯",
+    "base": "酒馆建筑/06-左转楼梯/",
+    "images": [
+     [
+      "hall-turn-stair-plan.png",
+      "大厅平面"
+     ],
+     [
+      "stair-human-scale.png",
+      "楼梯尺度"
+     ]
+    ]
+   }
+  ]
+ },
+ "酒馆与柜台": {
+  "cover": "09",
+  "desc": "从整馆动线到门边交易，保留各阶段可独立查看的场景和试走页。",
+  "stages": [
+   {
+    "num": "00",
+    "name": "初代酒馆",
+    "base": "酒馆与柜台/00-初代酒馆/",
+    "images": [
+     [
+      "tavern-interior.png",
+      "酒馆内景"
+     ],
+     [
+      "hunter-three-wares-study.png",
+      "猎人与货物"
+     ]
+    ]
+   },
+   {
+    "num": "01",
+    "name": "整馆动线",
+    "base": "酒馆与柜台/01-整馆动线/",
+    "images": [
+     [
+      "starter-grid.png",
+      "整馆动线"
+     ]
+    ]
+   },
+   {
+    "num": "02",
+    "name": "渡口分场",
+    "base": "酒馆与柜台/02-渡口分场/",
+    "images": [
+     [
+      "exterior.png",
+      "室外"
+     ],
+     [
+      "hall.png",
+      "大厅"
+     ],
+     [
+      "kitchen.png",
+      "厨房"
+     ],
+     [
+      "landing.png",
+      "楼梯间"
+     ]
+    ],
+    "pages": [
+     [
+      "walkthrough.html",
+      "互动预览"
+     ]
+    ]
+   },
+   {
+    "num": "03",
+    "name": "满座大厅",
+    "base": "酒馆与柜台/03-满座大厅/",
+    "images": [
+     [
+      "hall-four-tables-occupied.png",
+      "满座大厅"
+     ]
+    ]
+   },
+   {
+    "num": "04",
+    "name": "俯视经营",
+    "base": "酒馆与柜台/04-俯视经营/",
+    "images": [
+     [
+      "hall-management-overhead.png",
+      "大厅俯视"
+     ],
+     [
+      "bar-management-reverse.png",
+      "柜后视角"
+     ],
+     [
+      "storeroom.png",
+      "仓库"
+     ]
+    ],
+    "pages": [
+     [
+      "management-study.html",
+      "互动预览"
+     ]
+    ]
+   },
+   {
+    "num": "05",
+    "name": "三维机位",
+    "base": "酒馆与柜台/05-三维机位/",
+    "images": [
+     [
+      "hall-view.png",
+      "大厅视角"
+     ],
+     [
+      "trade-grid.png",
+      "柜台格位"
+     ],
+     [
+      "trade-view.png",
+      "交易视角"
+     ]
+    ],
+    "pages": [
+     [
+      "camera-viewer.html",
+      "三维取景"
+     ]
+    ]
+   },
+   {
+    "num": "06",
+    "name": "柜台与下柜",
+    "base": "酒馆与柜台/06-柜台与下柜/",
+    "images": [
+     [
+      "trade-counter-shared-preview.png",
+      "柜台与下柜"
+     ]
+    ]
+   },
+   {
+    "num": "07",
+    "name": "门边交易",
+    "base": "酒馆与柜台/07-门边交易/",
+    "images": [
+     [
+      "entrance-counter.png",
+      "柜后视角"
+     ],
+     [
+      "entrance-door-open.png",
+      "开门图层"
+     ]
+    ],
+    "pages": [
+     [
+      "entry-trade-motion.html",
+      "进店演示"
+     ]
+    ]
+   },
+   {
+    "num": "08",
+    "name": "右侧入口",
+    "base": "酒馆与柜台/08-右侧入口/",
+    "images": [
+     [
+      "management.png",
+      "俯视大厅"
+     ],
+     [
+      "trade-counter-1536x864.png",
+      "交易柜台"
+     ]
+    ],
+    "pages": [
+     [
+      "index.html",
+      "互动预览"
+     ]
+    ]
+   },
+   {
+    "num": "09",
+    "name": "等距像素大厅",
+    "base": "酒馆与柜台/09-等距像素大厅/",
+    "images": [
+     [
+      "hall-entry-spritecook.png",
+      "等距像素大厅"
+     ]
+    ]
+   },
+   {
+    "num": "10",
+    "name": "四桌试走",
+    "base": "酒馆与柜台/10-四桌试走/",
+    "images": [
+     [
+      "occupied-hall.png",
+      "四桌试走"
+     ]
+    ],
+    "pages": [
+     [
+      "service.html",
+      "满座试走"
+     ],
+     [
+      "walk.html",
+      "空厅试走"
+     ]
+    ]
+   },
+   {
+    "num": "11",
+    "name": "正门与客席",
+    "base": "酒馆与柜台/11-正门与客席/",
+    "images": [
+     [
+      "entrance-furnished.png",
+      "正门与客席"
+     ]
+    ]
+   }
+  ]
+ },
+ "角色": {
+  "cover": "05",
+  "desc": "手绘分层与三渲二造型。八向对照页可切换人物和朝向，查看 Blender 母稿。",
+  "stages": [
+   {
+    "num": "01",
+    "name": "宽肩窄眼",
+    "base": "角色/01-宽肩窄眼/",
+    "images": [
+     [
+      "arthur-body.png",
+      "素体"
+     ],
+     [
+      "arthur-outfit.png",
+      "衣装"
+     ]
+    ]
+   },
+   {
+    "num": "02",
+    "name": "直立素体",
+    "base": "角色/02-直立素体/",
+    "images": [
+     [
+      "arthur-body.png",
+      "素体"
+     ],
+     [
+      "arthur-hair.png",
+      "头发"
+     ],
+     [
+      "arthur-outfit.png",
+      "衣装"
+     ]
+    ]
+   },
+   {
+    "num": "03",
+    "name": "初代三渲二",
+    "base": "角色/03-初代三渲二/",
+    "images": [
+     [
+      "Arthur-3D-Turn.png",
+      "亚瑟"
+     ]
+    ]
+   },
+   {
+    "num": "04",
+    "name": "平眉方眼",
+    "base": "角色/04-平眉方眼/",
+    "images": [
+     [
+      "Arthur-3D-Turn.png",
+      "亚瑟"
+     ],
+     [
+      "Guard-3D-Turn.png",
+      "守卫"
+     ],
+     [
+      "Hunter-3D-Turn.png",
+      "猎人"
+     ]
+    ]
+   },
+   {
+    "num": "05",
+    "name": "圆眼红晕",
+    "base": "角色/05-圆眼红晕/",
+    "images": [
+     [
+      "Arthur-3D-Turn.png",
+      "亚瑟"
+     ],
+     [
+      "Guard-3D-Turn.png",
+      "守卫"
+     ],
+     [
+      "Hunter-3D-Turn.png",
+      "猎人"
+     ]
+    ]
+   },
+   {
+    "num": "06",
+    "name": "立体颊颏",
+    "base": "角色/06-立体颊颏/",
+    "images": [
+     [
+      "Arthur-3D-Turn.png",
+      "亚瑟"
+     ],
+     [
+      "Guard-3D-Turn.png",
+      "守卫"
+     ],
+     [
+      "Hunter-3D-Turn.png",
+      "猎人"
+     ]
+    ]
+   },
+   {
+    "num": "07",
+    "name": "脸颊外扩",
+    "base": "角色/07-脸颊外扩/",
+    "images": [
+     [
+      "Arthur-3D-Turn.png",
+      "亚瑟"
+     ],
+     [
+      "Guard-3D-Turn.png",
+      "守卫"
+     ],
+     [
+      "Hunter-3D-Turn.png",
+      "猎人"
+     ]
+    ]
+   }
+  ]
+ },
+ "人物与材料": {
+  "cover": "01",
+  "desc": "药师的立绘与头像，以及不同光线下的鉴定材料。",
+  "stages": [
+   {
+    "num": "01",
+    "name": "渡口药师",
+    "base": "人物与材料/01-渡口药师/",
+    "images": [
+     [
+      "apothecary-standing.png",
+      "药师立绘"
+     ],
+     [
+      "apothecary-portrait.png",
+      "药师头像"
+     ]
+    ]
+   },
+   {
+    "num": "02",
+    "name": "毒囊透光",
+    "base": "人物与材料/02-毒囊透光/",
+    "images": [
+     [
+      "venom-sac-light-study.png",
+      "毒囊透光"
+     ]
+    ]
+   },
+   {
+    "num": "03",
+    "name": "毒腺透光",
+    "base": "人物与材料/03-毒腺透光/",
+    "images": [
+     [
+      "venom-gland-counter.png",
+      "柜面透光"
+     ],
+     [
+      "venom-gland-window.png",
+      "窗前透光"
+     ]
+    ]
+   }
+  ]
+ },
+ "物品与交易": {
+  "cover": "04",
+  "desc": "从皮革的磨损、鹿角的断面到柜台上的交易与结算。",
+  "stages": [
+   {
+    "num": "01",
+    "name": "材料造型",
+    "base": "物品与交易/01-材料造型/",
+    "images": [
+     [
+      "three-organ-study.png",
+      "材料造型"
+     ]
+    ]
+   },
+   {
+    "num": "02",
+    "name": "鉴定变化",
+    "base": "物品与交易/02-鉴定变化/",
+    "images": [
+     [
+      "contact-sheet.png",
+      "鉴定变化"
+     ]
+    ]
+   },
+   {
+    "num": "03",
+    "name": "猎装磨损",
+    "base": "物品与交易/03-猎装磨损/",
+    "images": [
+     [
+      "inspection.png",
+      "猎装磨损"
+     ]
+    ]
+   },
+   {
+    "num": "04",
+    "name": "物品画风",
+    "base": "物品与交易/04-物品画风/",
+    "images": [
+     [
+      "four-items-comparison.png",
+      "物品画风"
+     ]
+    ]
+   },
+   {
+    "num": "05",
+    "name": "柜面比例",
+    "base": "物品与交易/05-柜面比例/",
+    "images": [
+     [
+      "trial-four-scene.png",
+      "柜面比例"
+     ]
+    ]
+   },
+   {
+    "num": "06",
+    "name": "交易界面",
+    "base": "物品与交易/06-交易界面/",
+    "images": [
+     [
+      "guest-stock.png",
+      "交易界面"
+     ]
+    ]
+   },
+   {
+    "num": "07",
+    "name": "账单结算",
+    "base": "物品与交易/07-账单结算/",
+    "images": [
+     [
+      "ledger-settled.png",
+      "账单结算"
+     ]
+    ]
+   },
+   {
+    "num": "08",
+    "name": "写实皮甲扣带",
+    "base": "物品与交易/08-写实皮甲扣带/",
+    "images": [
+     [
+      "inspection-study.png",
+      "写实皮甲扣带"
+     ]
+    ]
+   },
+   {
+    "num": "09",
+    "name": "卡通皮甲开裂",
+    "base": "物品与交易/09-卡通皮甲开裂/",
+    "images": [
+     [
+      "whole-study.png",
+      "卡通皮甲开裂"
+     ]
+    ]
+   },
+   {
+    "num": "10",
+    "name": "鹿角根部鉴定",
+    "base": "物品与交易/10-鹿角根部鉴定/",
+    "images": [
+     [
+      "antler-tools-120x80.png",
+      "鹿角根部鉴定"
+     ]
+    ]
+   },
+   {
+    "num": "11",
+    "name": "柜前比例",
+    "base": "物品与交易/11-柜前比例/",
+    "images": [
+     [
+      "portrait-and-goods.png",
+      "柜前比例"
+     ]
+    ]
+   },
+   {
+    "num": "12",
+    "name": "远景比例",
+    "base": "物品与交易/12-远景比例/",
+    "images": [
+     [
+      "world-scale-16.png",
+      "远景比例"
+     ]
+    ]
+   }
+  ]
+ },
+ "菜单与物品栏": {
+  "cover": "02",
+  "desc": "人物页、专精、随身装备、箭袋及物品信息卡。",
+  "stages": [
+   {
+    "num": "01",
+    "name": "深色人物页",
+    "base": "菜单与物品栏/01-深色人物页/",
+    "images": [
+     [
+      "character-panel-16x9-v1.png",
+      "深色人物页"
+     ]
+    ]
+   },
+   {
+    "num": "02",
+    "name": "羊皮纸人物页",
+    "base": "菜单与物品栏/02-羊皮纸人物页/",
+    "images": [
+     [
+      "character-panel-16x9-v3.png",
+      "角色页"
+     ],
+     [
+      "character-injuries-16x9-v3.png",
+      "伤势页"
+     ]
+    ]
+   },
+   {
+    "num": "03",
+    "name": "专精研习",
+    "base": "菜单与物品栏/03-专精研习/",
+    "images": [
+     [
+      "specialization-page-16x9.png",
+      "专精研习"
+     ]
+    ]
+   },
+   {
+    "num": "04",
+    "name": "背包与穿戴",
+    "base": "菜单与物品栏/04-背包与穿戴/",
+    "images": [
+     [
+      "guard-sword-shield-swap-complete.png",
+      "背包与穿戴"
+     ]
+    ]
+   },
+   {
+    "num": "05",
+    "name": "箭袋与弹药",
+    "base": "菜单与物品栏/05-箭袋与弹药/",
+    "images": [
+     [
+      "item-tooltip-quiver-expanded.png",
+      "箭袋与弹药"
+     ]
+    ]
+   },
+   {
+    "num": "06",
+    "name": "货单与鉴定册",
+    "base": "菜单与物品栏/06-货单与鉴定册/",
+    "images": [
+     [
+      "item-tooltip-style-comparison-expanded.png",
+      "货单与鉴定册"
+     ]
+    ]
+   }
+  ]
+ }
+};
+const $=s=>document.querySelector(s);
+function put(parent,tag,txt='',style=''){
+ const el=document.createElement(tag);
+ if(txt)el.textContent=txt;
+ if(style)el.className=style;
+ parent.append(el);return el;
+}
+function link(parent,txt,url){const a=put(parent,'a',txt);a.href=url;return a}
+const dlg=$('dialog'),choices=$('#choices');
+let selected,pos;
+function select(i){
+ const list=selected.images;
+ pos=(i+list.length)%list.length;
+ const [file,label]=list[pos];
+ $('#large').src=$('#full').href=selected.base+file;
+ $('#large').alt=label;
+ $('#caption').textContent=list.length>1?label+'　'+(pos+1)+' / '+list.length:label;
+ const active=choices.children[pos];
+ for(const child of choices.children)child.setAttribute('aria-pressed',child===active);
+ if(active)active.scrollIntoView({block:'nearest'});
+}
+function view(stage){
+ selected=stage;
+ $('#work').textContent=stage.name;
+ const solo=stage.images.length===1;
+ $('#prev').hidden=$('#next').hidden=choices.hidden=solo;
+ choices.replaceChildren();
+ if(!solo)stage.images.forEach(([file,label],i)=>{
+  const b=put(choices,'button'),pic=put(b,'img');
+  pic.alt='';pic.src=stage.base+file;
+  put(b,'span',label);b.onclick=()=>select(i);
+ });
+ dlg.showModal();select(0);
+}
+$('#close').onclick=()=>dlg.close();
+$('#prev').onclick=()=>select(pos-1);
+$('#next').onclick=()=>select(pos+1);
+dlg.onkeydown=e=>{if(e.key==='ArrowLeft')select(pos-1);if(e.key==='ArrowRight')select(pos+1)};
+dlg.onclick=e=>{if(e.target===dlg&& !dlg.contains(document.elementFromPoint(e.clientX,e.clientY)?.parentElement))dlg.close()};
+const scale=new ResizeObserver(entries=>{for(const {target,contentRect} of entries)target.firstChild.style.transform='scale('+contentRect.width/1100+')'});
+function card(cat,stage,home){
+ const article=put($('#grid'),'article'),title=home?cat:stage.name;
+ const pages=stage.pages||[],images=stage.images||[];
+ const cover=home?link(article,'','#'+cat):pages.length?link(article,'',stage.base+pages[0][0]):put(article,'button');
+ cover.setAttribute('aria-label',title);
+ cover.className='cover'+(home?' home':'')+(['城市与圣堂','旗帜与国徽','角色'].includes(cat)?' icons':'');
+ if(images.length){
+  const pic=put(cover,'img');pic.src=stage.base+images[0][0];pic.alt=title;
+  if(!home&&!pages.length)cover.onclick=()=>view(stage);
+ }else{
+  const frame=put(cover,'iframe');frame.tabIndex=-1;frame.title=title;frame.inert=true;
+  frame.src=stage.base+pages[0][0];scale.observe(cover);
+ }
+ const row=put(article,'div','','strip'),head=put(row,'h3');
+ if(!home)put(head,'b',stage.num);
+ head.append(title);
+ const acts=put(row,'div','','actions');
+ if(home){link(acts,collection[cat].stages.length+' 个阶段 →','#'+cat);return}
+ for(const [file,label] of pages)link(acts,label+' ↗',stage.base+file);
+ if(images.length)put(acts,'button',images.length===1?'查看原图':'查看 '+images.length+' 张').onclick=()=>view(stage);
+}
+const categories=['总览',...Object.keys(collection)];
+for(const name of categories)link($('nav'),name,'#'+name);
+function render(){
+ if(dlg.open)dlg.close();scale.disconnect();
+ let name=decodeURIComponent(location.hash.slice(1));
+ if(!categories.includes(name))name='总览';
+ for(const a of $('nav').children)a.toggleAttribute('aria-current',a.textContent===name);
+ const cat=collection[name];
+ $('#grid').replaceChildren();$('#links').replaceChildren();
+ $('#title').textContent=cat?name+' · '+cat.stages.length+' 个阶段':'分类总览';
+ $('#summary').textContent=cat?cat.desc:'选择类别查看各阶段终稿。成套作品可用左右方向键逐张翻阅。';
+ if(name==='角色')link($('#links'),'八向对照与模型 ↗','角色/index.html');
+ if(name==='城市与圣堂')link($('#links'),'按地点查图 ↗','城市与圣堂/README.md');
+ if(cat){for(const stage of cat.stages)card(name,stage,false)}
+ else for(const [key,c] of Object.entries(collection))card(key,c.stages.find(t=>t.num===c.cover),true);
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body></html>

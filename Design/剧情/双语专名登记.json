@@ -1,0 +1,2108 @@
+{
+  "work": {
+    "kind": "作品",
+    "name": "恶龙酒馆",
+    "nameEn": "WyrmTavern",
+    "status": "已确认",
+    "statusEn": "已确认",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "项目与正式结局收尾使用这一中英标题。",
+    "sourceLine": 2474,
+    "detailLines": [
+      1,
+      1547,
+      2373
+    ]
+  },
+  "empire": {
+    "kind": "帝国",
+    "name": "奥索尼亚",
+    "nameEn": "Ausonia",
+    "status": "已确认",
+    "statusEn": "已确认",
+    "fullName": "奥索尼亚帝国",
+    "fullNameEn": "Empire of Ausonia",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "梅洛恩继位、平定争议后建立的共同帝国。赫罗恩在世时使用诸国盟约的语境。",
+    "sourceLine": 817,
+    "detailLines": [
+      793,
+      886,
+      1022
+    ]
+  },
+  "nvp-central": {
+    "kind": "王国",
+    "name": "洛格瑞恩",
+    "nameEn": "Logrien",
+    "status": "已确认",
+    "statusEn": "工作拼写",
+    "fullName": "洛格瑞恩王国",
+    "fullNameEn": "Kingdom of Logrien",
+    "shortName": "洛格",
+    "aliases": [],
+    "oldLabels": [
+      {
+        "label": "中原",
+        "reason": "旧图区域标签"
+      }
+    ],
+    "origin": "Logres",
+    "originSource": "亚瑟王传统",
+    "basis": "亚瑟王传统。骑士、圣湖与中央王权。",
+    "sourceLine": 820,
+    "detailLines": [
+      946,
+      951,
+      1332,
+      2477,
+      2478
+    ]
+  },
+  "nvp-crown": {
+    "kind": "王国",
+    "name": "波赫洛亚",
+    "nameEn": "Pohloya",
+    "status": "已确认",
+    "statusEn": "工作拼写",
+    "fullName": "波赫洛亚王国",
+    "fullNameEn": "Kingdom of Pohloya",
+    "shortName": "波赫",
+    "aliases": [],
+    "oldLabels": [
+      {
+        "label": "白冠",
+        "reason": "旧图区域标签"
+      },
+      {
+        "label": "冰冠",
+        "reason": "旧图区域标签"
+      },
+      {
+        "label": "萨苏恩",
+        "reason": "雪山旧案"
+      }
+    ],
+    "origin": "Pohjola",
+    "originSource": "《卡勒瓦拉》",
+    "basis": "北方史诗的地域意象。严寒、孤悬与守望。",
+    "sourceLine": 821,
+    "detailLines": [
+      953,
+      958,
+      1333,
+      2477,
+      2478
+    ]
+  },
+  "nvp-crags": {
+    "kind": "王国",
+    "name": "阿拉塔",
+    "nameEn": "Aratta",
+    "status": "已确认",
+    "statusEn": "工作拼写",
+    "fullName": "阿拉塔王国",
+    "fullNameEn": "Kingdom of Aratta",
+    "shortName": "阿拉塔",
+    "aliases": [],
+    "oldLabels": [
+      {
+        "label": "峭岭",
+        "reason": "旧图区域标签"
+      }
+    ],
+    "origin": "Aratta",
+    "originSource": "《恩美尔卡与阿拉塔之主》",
+    "basis": "两河史诗中的山地国度意象。古老王权与工艺。",
+    "sourceLine": 822,
+    "detailLines": [
+      960,
+      965,
+      1334,
+      2477,
+      2478
+    ]
+  },
+  "nvp-gorge": {
+    "kind": "王国",
+    "name": "玛舒拉",
+    "nameEn": "Mashura",
+    "status": "已确认",
+    "statusEn": "工作拼写",
+    "fullName": "玛舒拉王国",
+    "fullNameEn": "Kingdom of Mashura",
+    "shortName": "玛舒",
+    "aliases": [],
+    "oldLabels": [
+      {
+        "label": "峡川",
+        "reason": "旧图区域标签"
+      }
+    ],
+    "origin": "Mashu",
+    "originSource": "《吉尔伽美什史诗》",
+    "basis": "山地边界、险阻与古老旅途意象。",
+    "sourceLine": 823,
+    "detailLines": [
+      967,
+      972,
+      1335,
+      2477,
+      2478
+    ]
+  },
+  "nvp-tide": {
+    "kind": "王国",
+    "name": "斯刻里亚",
+    "nameEn": "Scheria",
+    "status": "已确认",
+    "statusEn": "工作拼写",
+    "fullName": "斯刻里亚王国",
+    "fullNameEn": "Kingdom of Scheria",
+    "shortName": "斯刻里",
+    "aliases": [],
+    "oldLabels": [
+      {
+        "label": "潮岸",
+        "reason": "旧图区域标签"
+      },
+      {
+        "label": "科尔奇亚",
+        "reason": "海岸旧案"
+      },
+      {
+        "label": "斯科里亚",
+        "reason": "录入变体"
+      }
+    ],
+    "origin": "Scheria",
+    "originSource": "《奥德赛》",
+    "basis": "海上文明、接待旅行者与航海社会。",
+    "sourceLine": 824,
+    "detailLines": [
+      974,
+      979,
+      1336,
+      2477,
+      2478
+    ]
+  },
+  "nvp-isles": {
+    "kind": "王国",
+    "name": "克瑞提亚",
+    "nameEn": "Cretia",
+    "status": "已确认",
+    "statusEn": "工作拼写",
+    "fullName": "克瑞提亚王国",
+    "fullNameEn": "Kingdom of Cretia",
+    "shortName": "克瑞提",
+    "aliases": [],
+    "oldLabels": [
+      {
+        "label": "列岛",
+        "reason": "旧图区域标签"
+      },
+      {
+        "label": "伊瑟迦",
+        "reason": "群岛旧案"
+      }
+    ],
+    "origin": "Crete",
+    "originSource": "克里特与相关史诗",
+    "basis": "克里特与米诺斯岛上王朝的文化意象。",
+    "sourceLine": 825,
+    "detailLines": [
+      981,
+      986,
+      1337,
+      2477,
+      2478
+    ]
+  },
+  "nvp-mesa": {
+    "kind": "王国",
+    "name": "霍沙兰",
+    "nameEn": "Husharan",
+    "status": "已确认",
+    "statusEn": "工作拼写",
+    "fullName": "霍沙兰王国",
+    "fullNameEn": "Kingdom of Husharan",
+    "shortName": "霍沙",
+    "aliases": [],
+    "oldLabels": [
+      {
+        "label": "赤台",
+        "reason": "旧图区域标签"
+      },
+      {
+        "label": "霍兰沙",
+        "reason": "录入变体"
+      }
+    ],
+    "origin": "Hushang",
+    "originSource": "伊朗传统与《列王纪》",
+    "basis": "伊朗早期王者、开垦与技艺的文化意象。",
+    "sourceLine": 826,
+    "detailLines": [
+      988,
+      993,
+      1338,
+      2477,
+      2478
+    ]
+  },
+  "nvp-lakes": {
+    "kind": "王国",
+    "name": "阿瓦利恩",
+    "nameEn": "Avalien",
+    "status": "已确认",
+    "statusEn": "工作拼写",
+    "fullName": "阿瓦利恩王国",
+    "fullNameEn": "Kingdom of Avalien",
+    "shortName": "阿瓦",
+    "aliases": [],
+    "oldLabels": [
+      {
+        "label": "湖泽",
+        "reason": "旧图区域标签"
+      },
+      {
+        "label": "埃瑞杜",
+        "reason": "湖泽旧案"
+      }
+    ],
+    "origin": "Avalon",
+    "originSource": "亚瑟王传统",
+    "basis": "苹果岛、水泽、果园与宁静庇护的意象。",
+    "sourceLine": 827,
+    "detailLines": [
+      995,
+      1000,
+      1339,
+      2477,
+      2478
+    ]
+  },
+  "nvp-green": {
+    "kind": "王国",
+    "name": "阿卡缇亚",
+    "nameEn": "Arcatia",
+    "status": "已确认",
+    "statusEn": "工作拼写",
+    "fullName": "阿卡缇亚王国",
+    "fullNameEn": "Kingdom of Arcatia",
+    "shortName": "阿卡",
+    "aliases": [],
+    "oldLabels": [
+      {
+        "label": "青丘",
+        "reason": "旧图区域标签"
+      },
+      {
+        "label": "阿瓦利恩",
+        "reason": "仅限明确指森林的旧稿。同名现指湖泽，需按位置核对"
+      }
+    ],
+    "origin": "Arcadia",
+    "originSource": "阿卡迪亚的自然与田园意象",
+    "basis": "阿卡迪亚的山林与自然意象。",
+    "sourceLine": 828,
+    "detailLines": [
+      1002,
+      1007,
+      1340,
+      2477,
+      2478
+    ]
+  },
+  "person.heron": {
+    "kind": "开国君主",
+    "name": "赫罗恩",
+    "nameEn": "Heron",
+    "status": "已确认",
+    "statusEn": "已确认",
+    "kingdomId": "nvp-central",
+    "cityId": "nvp-central-c1",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "洛格瑞恩开国之君，凭盟约凝聚诸国。同名城市在其生前为王都，梅洛恩建帝后兼为帝都。",
+    "sourceLine": 1387,
+    "detailLines": [
+      579,
+      582,
+      905,
+      2408
+    ]
+  },
+  "person.sotera": {
+    "kind": "女皇",
+    "name": "索缇拉",
+    "nameEn": "Sotera",
+    "status": "已确认",
+    "statusEn": "已确认",
+    "aliases": [
+      {
+        "name": "地下女皇索缇拉",
+        "nameEn": "Empress Sotera",
+        "usage": "地下身份"
+      },
+      {
+        "name": "湖中女神",
+        "nameEn": null,
+        "usage": "民间传说"
+      },
+      {
+        "name": "开国王后",
+        "nameEn": null,
+        "usage": "洛格瑞恩史籍"
+      }
+    ],
+    "oldLabels": [
+      {
+        "label": "薇吉莉娅",
+        "reason": "早期候选，未采用"
+      },
+      {
+        "label": "索缇娅",
+        "reason": "早期候选，未采用"
+      }
+    ],
+    "origin": null,
+    "originSource": null,
+    "basis": "主动越湖调查异变，后来亲自断开通道。女皇、王后和传说人物的关系由对照藏书、家书、壁画等互证。",
+    "sourceLine": 1387,
+    "detailLines": [
+      208,
+      580,
+      1433,
+      2398,
+      2409,
+      2476
+    ]
+  },
+  "person.melorn": {
+    "kind": "建国君主",
+    "name": "梅洛恩",
+    "nameEn": "Melorn",
+    "status": "已确认",
+    "statusEn": "已确认",
+    "kingdomId": "nvp-central",
+    "empireId": "empire",
+    "aliases": [],
+    "oldLabels": [
+      {
+        "label": "帝国第二任皇帝",
+        "reason": "与现行王统相悖"
+      }
+    ],
+    "origin": null,
+    "originSource": null,
+    "basis": "赫罗恩与索缇拉之子，洛格瑞恩第二王、奥索尼亚首帝。承继圣铠，未召出圣剑。终生以为母亲仍在世。",
+    "sourceLine": 1387,
+    "detailLines": [
+      581,
+      701,
+      886,
+      2410,
+      2446
+    ]
+  },
+  "person.heimir": {
+    "kind": "开国君主",
+    "name": "海米尔",
+    "nameEn": "Heimir",
+    "status": "首选工作名",
+    "statusEn": "首选工作名",
+    "kingdomId": "nvp-crown",
+    "succession": "支持",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": "Heimir",
+    "originSource": "《沃尔松格萨迦》第二十七章",
+    "basis": "取受托照顾英雄后代的长辈形象。赫罗恩的挚友，受托照顾梅洛恩。知女皇身份与离去，不知她的死讯和完整缘由。",
+    "sourceLine": 907,
+    "detailLines": [
+      908,
+      909,
+      1388,
+      1481,
+      2475,
+      2411
+    ]
+  },
+  "person.nagal": {
+    "kind": "开国君主",
+    "name": "纳加尔",
+    "nameEn": "Nagal",
+    "status": "首选工作名",
+    "statusEn": "首选工作名",
+    "kingdomId": "nvp-crags",
+    "succession": "容许质疑，后经外交加入",
+    "aliases": [],
+    "oldLabels": [
+      {
+        "label": "伊尔玛 / Ilmar",
+        "reason": "未采用的备选，取自《卡勒瓦拉》的 Ilmarinen"
+      }
+    ],
+    "origin": "Ninagal",
+    "originSource": "Oracc 古代词汇文本 P450800",
+    "basis": "取神圣锻造者的工艺意象。矿业、工匠与军需组织为其人物方向。",
+    "sourceLine": 911,
+    "detailLines": [
+      912,
+      913,
+      1388,
+      1483,
+      2475,
+      914
+    ]
+  },
+  "person.utana": {
+    "kind": "开国君主",
+    "name": "乌塔纳",
+    "nameEn": "Utana",
+    "status": "首选工作名",
+    "statusEn": "首选工作名",
+    "kingdomId": "nvp-gorge",
+    "succession": "支持",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": "Utanapishtim",
+    "originSource": "《吉尔伽美什史诗》第十一泥板",
+    "basis": "取保存生命、接待来客的意象。曾庇护赫罗恩，见过索缇拉的能力，不知其女皇身份。",
+    "sourceLine": 916,
+    "detailLines": [
+      917,
+      918,
+      1388,
+      1485,
+      2475,
+      880,
+      2412
+    ]
+  },
+  "person.alkino": {
+    "kind": "开国君主",
+    "name": "阿尔基诺",
+    "nameEn": "Alkino",
+    "status": "首选工作名",
+    "statusEn": "首选工作名",
+    "kingdomId": "nvp-tide",
+    "succession": "容许质疑，后经外交加入",
+    "aliases": [],
+    "oldLabels": [
+      {
+        "label": "Alkinor",
+        "reason": "已更正的早期拼写"
+      }
+    ],
+    "origin": "Alkinoos／Alcinous",
+    "originSource": "《奥德赛》第十三卷",
+    "basis": "取接待、赠礼与航船护送的意象。对应早期海运与粮船合作。",
+    "sourceLine": 920,
+    "detailLines": [
+      921,
+      922,
+      1388,
+      1487,
+      2475,
+      2479
+    ]
+  },
+  "person.idomon": {
+    "kind": "开国君主",
+    "name": "伊多蒙",
+    "nameEn": "Idomon",
+    "status": "首选工作名",
+    "statusEn": "首选工作名",
+    "kingdomId": "nvp-isles",
+    "succession": "与霍沙兰组成反对联军",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": "Idomeneus",
+    "originSource": "《伊利亚特》第二卷",
+    "basis": "取克里特诸城与舰队领袖的意象。岛上王权有独立传统。",
+    "sourceLine": 924,
+    "detailLines": [
+      925,
+      926,
+      1388,
+      1489,
+      2475
+    ]
+  },
+  "person.rustan": {
+    "kind": "开国君主",
+    "name": "鲁斯坦",
+    "nameEn": "Rustan",
+    "status": "首选工作名",
+    "statusEn": "首选工作名",
+    "kingdomId": "nvp-mesa",
+    "succession": "与克瑞提亚组成反对联军",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": "Rustam／Rostam",
+    "originSource": "《列王纪》",
+    "basis": "取英雄的功业与独立威望。曾与赫罗恩为敌，败后归附。",
+    "sourceLine": 928,
+    "detailLines": [
+      929,
+      930,
+      1388,
+      1491,
+      2475,
+      880
+    ]
+  },
+  "person.manawen": {
+    "kind": "开国君主",
+    "name": "玛纳温",
+    "nameEn": "Manawen",
+    "status": "首选工作名",
+    "statusEn": "首选工作名",
+    "kingdomId": "nvp-lakes",
+    "succession": "保持中立",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": "Manawydan",
+    "originSource": "《马比诺吉昂》",
+    "basis": "取审慎与克制的意象，对应民生、水利和战争代价的权衡。",
+    "sourceLine": 932,
+    "detailLines": [
+      933,
+      934,
+      1388,
+      1493,
+      2475
+    ]
+  },
+  "person.evander": {
+    "kind": "开国君主",
+    "name": "埃凡德",
+    "nameEn": "Evander",
+    "status": "首选工作名",
+    "statusEn": "首选工作名",
+    "kingdomId": "nvp-green",
+    "succession": "支持",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": "Evander",
+    "originSource": "《埃涅阿斯纪》第八卷",
+    "basis": "取来自阿卡迪亚、与远方英雄结盟的意象。以实际行动回报赫罗恩的恩义。",
+    "sourceLine": 936,
+    "detailLines": [
+      937,
+      938,
+      1388,
+      1495,
+      2475
+    ]
+  },
+  "person.restorer": {
+    "kind": "君主称号",
+    "name": "中兴之主",
+    "nameEn": "the Restorer",
+    "status": "称号",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "王权与教会战争期间的第二次持剑者，距梅洛恩许多代。个人本名待定。",
+    "sourceLine": 1440,
+    "detailLines": [
+      586,
+      703,
+      2414
+    ]
+  },
+  "ferry.craftsman": {
+    "kind": "来客",
+    "name": "罗温·铁钉",
+    "nameEn": "Rowan Ironnail",
+    "status": "原型用名",
+    "statusEn": "工作拼写",
+    "definitionPath": "Assets/GameData/Character/FerryTavern/Craftsman.asset",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "渡口柜台的原型工匠，沿用现有角色款式与中文名。",
+    "sourceLine": 1389,
+    "detailLines": []
+  },
+  "place.palace": {
+    "kind": "皇宫",
+    "name": "索缇拉宫",
+    "nameEn": "Sotera Palace",
+    "status": "已确认",
+    "statusEn": "已确认",
+    "cityId": "nvp-central-c1",
+    "shapeId": "palace",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "位于帝都。可公开宫名，命名与女皇的关系跟随家庭线揭示。",
+    "sourceLine": 1392,
+    "detailLines": [
+      583,
+      1795,
+      2386
+    ]
+  },
+  "capital-sacred-lake": {
+    "kind": "湖泊",
+    "name": "索缇拉湖",
+    "nameEn": "Lake Sotera",
+    "status": "已确认",
+    "statusEn": "已确认",
+    "cityId": "nvp-central-c1",
+    "shapeId": "sacred-lake",
+    "aliases": [
+      {
+        "name": "圣湖",
+        "nameEn": "the Sacred Lake",
+        "usage": "公开称呼"
+      }
+    ],
+    "oldLabels": [
+      {
+        "label": "城中圣湖",
+        "reason": "地图功能标签"
+      }
+    ],
+    "origin": null,
+    "originSource": null,
+    "basis": "帝都内的地表圣湖，索缇拉已主动切断跨界通道。后人无法凭血脉或圣剑调兵越湖。",
+    "sourceLine": 1393,
+    "detailLines": [
+      273,
+      583,
+      948,
+      1351
+    ]
+  },
+  "place.river": {
+    "kind": "地底水系",
+    "name": "永安之河",
+    "nameEn": "the River of Everpeace",
+    "status": "已确认",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "孕育后继守护文明的河流。保留其独立水体身份。",
+    "sourceLine": 1394,
+    "detailLines": [
+      271,
+      585,
+      1027,
+      2474
+    ]
+  },
+  "place.sealed": {
+    "kind": "封印地域",
+    "name": "神封之地",
+    "nameEn": "the Godsealed Lands",
+    "status": "已确认",
+    "statusEn": "工作译名",
+    "aliases": [
+      {
+        "name": "神封世界",
+        "nameEn": "the Godsealed Realm",
+        "usage": "叙述别称"
+      }
+    ],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "含地表与地下。灾前外界只见海洋，天灾显陆。教主死亡取得入口，无须先毁核。",
+    "sourceLine": 1395,
+    "detailLines": [
+      261,
+      263,
+      265,
+      457,
+      479,
+      2474
+    ]
+  },
+  "place.guardian-ruins": {
+    "kind": "遗迹",
+    "name": "守护者遗迹",
+    "nameEn": "Guardian Ruins",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [
+      {
+        "name": "守护者遗址",
+        "nameEn": null,
+        "usage": "同处异写"
+      }
+    ],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "首次神封远征获取反制方法的地点。操作知识可先揭示，大祭司完整布局留给正式结局。",
+    "sourceLine": 1432,
+    "detailLines": [
+      493,
+      495,
+      501,
+      2395
+    ]
+  },
+  "civilization.underground": {
+    "kind": "文明",
+    "name": "地底文明",
+    "nameEn": "the Underground Civilization",
+    "status": "描述性占位",
+    "statusEn": "描述性占位",
+    "aliases": [
+      {
+        "name": "地下文明",
+        "nameEn": null,
+        "usage": "同一文明"
+      },
+      {
+        "name": "后继守护文明",
+        "nameEn": null,
+        "usage": "使命描述"
+      }
+    ],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "永安之河孕育的后继守护文明，由索缇拉统治。正式文明名待定。",
+    "sourceLine": 1396,
+    "detailLines": [
+      108,
+      271,
+      585
+    ]
+  },
+  "place.underground-capital": {
+    "kind": "都城",
+    "name": "地下首都",
+    "nameEn": "the Underground Capital",
+    "status": "描述性占位",
+    "statusEn": "描述性占位",
+    "aliases": [
+      {
+        "name": "地底首都",
+        "nameEn": null,
+        "usage": "同一都城"
+      }
+    ],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "位于帝都下方的地底文明都城。两座城市独立登记，地下都名待定。",
+    "sourceLine": 1396,
+    "detailLines": [
+      585,
+      948
+    ]
+  },
+  "relic.world-tree": {
+    "kind": "圣物",
+    "name": "世界树",
+    "nameEn": "the World Tree",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "精灵的立足之本。初版已知世界西北，与人类森林王国分开。",
+    "sourceLine": 1397,
+    "detailLines": [
+      130,
+      1526,
+      2450
+    ]
+  },
+  "relic.deep-forge": {
+    "kind": "圣物",
+    "name": "地下熔炉",
+    "nameEn": "the Deep Forge",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "矮人各部落的共同根基，区别于具体矿山和各部落的符文石。",
+    "sourceLine": 1397,
+    "detailLines": [
+      130,
+      1524
+    ]
+  },
+  "relic.runestone": {
+    "kind": "圣物类别",
+    "name": "符文石",
+    "nameEn": "Runestone",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "各部落另有符文石和符文传承。此处只登记通称。",
+    "sourceLine": 1397,
+    "detailLines": [
+      130,
+      1524
+    ]
+  },
+  "history.draconic-dynasty": {
+    "kind": "王朝",
+    "name": "巨龙王朝",
+    "nameEn": "the Draconic Dynasty",
+    "status": "历史称呼",
+    "statusEn": "工作译名",
+    "aliases": [
+      {
+        "name": "巨龙国度",
+        "nameEn": null,
+        "usage": "历史语境"
+      }
+    ],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "巨龙时代的统治及其遗产，正式王朝专名待定。",
+    "sourceLine": 1398,
+    "detailLines": [
+      180,
+      188,
+      1028
+    ]
+  },
+  "history.dragon-court": {
+    "kind": "王庭",
+    "name": "巨龙王庭",
+    "nameEn": "the Dragon Court",
+    "status": "历史称呼",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "指向巨龙统治与遗产的王庭称呼，与巨龙王朝并用时不新增国家。",
+    "sourceLine": 1398,
+    "detailLines": [
+      795,
+      1028
+    ]
+  },
+  "relic.sword": {
+    "kind": "圣剑",
+    "name": "圣剑梅洛恩",
+    "nameEn": "Melorn, the Sacred Sword",
+    "status": "已确认",
+    "statusEn": "已确认",
+    "kingdomId": "nvp-central",
+    "aliases": [
+      {
+        "name": "梅洛恩",
+        "nameEn": "Melorn",
+        "usage": "剑的专名，与人物分列"
+      }
+    ],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "先授剑，孩子得名后再以其名命剑，之后才有公开宣读。早期可见剑名，命名次序在正式结局印证。",
+    "sourceLine": 1401,
+    "detailLines": [
+      584,
+      639,
+      641,
+      643,
+      697,
+      2386,
+      2404
+    ]
+  },
+  "relic.armor": {
+    "kind": "圣铠",
+    "name": "圣铠",
+    "nameEn": "the Sacred Armor",
+    "status": "描述性占位",
+    "statusEn": "描述性占位",
+    "kingdomId": "nvp-central",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "随洛格瑞恩王座交接。使用至少需要赫罗恩血脉。独立专名、来源与具体能力待定。",
+    "sourceLine": 1402,
+    "detailLines": [
+      693,
+      695,
+      701
+    ]
+  },
+  "relic.nvp-crown": {
+    "kind": "王室圣物",
+    "name": "御冬王袍",
+    "nameEn": "Royal Robe of Winter",
+    "status": "工作名",
+    "statusEn": "工作译名",
+    "kingdomId": "nvp-crown",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "波赫洛亚王室圣物。来源、能力与传承规则待定。",
+    "sourceLine": 1405,
+    "detailLines": [
+      942,
+      956,
+      1037,
+      1453
+    ]
+  },
+  "relic.nvp-crags": {
+    "kind": "王室圣物",
+    "name": "镇岳之锤",
+    "nameEn": "Hammer of the Mountain",
+    "status": "工作名",
+    "statusEn": "工作译名",
+    "kingdomId": "nvp-crags",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "阿拉塔王室圣物。来源、能力与传承规则待定。",
+    "sourceLine": 1406,
+    "detailLines": [
+      942,
+      963,
+      1037,
+      1453
+    ]
+  },
+  "relic.nvp-gorge": {
+    "kind": "王室圣物",
+    "name": "回声王角",
+    "nameEn": "Royal Horn of Echoes",
+    "status": "工作名",
+    "statusEn": "工作译名",
+    "kingdomId": "nvp-gorge",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "玛舒拉王室圣物。来源、能力与传承规则待定。",
+    "sourceLine": 1407,
+    "detailLines": [
+      942,
+      970,
+      1037,
+      1453
+    ]
+  },
+  "relic.nvp-tide": {
+    "kind": "王室圣物",
+    "name": "平澜王玺",
+    "nameEn": "Royal Seal of Still Waters",
+    "status": "工作名",
+    "statusEn": "工作译名",
+    "kingdomId": "nvp-tide",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "斯刻里亚王室圣物。来源、能力与传承规则待定。",
+    "sourceLine": 1408,
+    "detailLines": [
+      942,
+      977,
+      1037,
+      1453
+    ]
+  },
+  "relic.nvp-isles": {
+    "kind": "王室圣物",
+    "name": "归航星盘",
+    "nameEn": "Astrolabe of Homecoming",
+    "status": "工作名",
+    "statusEn": "工作译名",
+    "kingdomId": "nvp-isles",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "克瑞提亚王室圣物。来源、能力与传承规则待定。",
+    "sourceLine": 1409,
+    "detailLines": [
+      942,
+      984,
+      1037,
+      1453
+    ]
+  },
+  "relic.nvp-mesa": {
+    "kind": "王室圣物",
+    "name": "深泉之杖",
+    "nameEn": "Staff of Deep Springs",
+    "status": "工作名",
+    "statusEn": "工作译名",
+    "kingdomId": "nvp-mesa",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "霍沙兰王室圣物。来源、能力与传承规则待定。",
+    "sourceLine": 1410,
+    "detailLines": [
+      942,
+      991,
+      1037,
+      1453
+    ]
+  },
+  "relic.nvp-lakes": {
+    "kind": "王室圣物",
+    "name": "定流之衡",
+    "nameEn": "Balance of the Steady Current",
+    "status": "工作名",
+    "statusEn": "工作译名",
+    "kingdomId": "nvp-lakes",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "阿瓦利恩王室圣物。来源、能力与传承规则待定。",
+    "sourceLine": 1411,
+    "detailLines": [
+      942,
+      998,
+      1037,
+      1453
+    ]
+  },
+  "relic.nvp-green": {
+    "kind": "王室圣物",
+    "name": "眠芽圣匣",
+    "nameEn": "Reliquary of Dormant Buds",
+    "status": "工作名",
+    "statusEn": "工作译名",
+    "kingdomId": "nvp-green",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "阿卡缇亚王室圣物。来源、能力与传承规则待定。",
+    "sourceLine": 1412,
+    "detailLines": [
+      942,
+      1005,
+      1037,
+      1453
+    ]
+  },
+  "church.nvp-crown": {
+    "kind": "教会",
+    "name": "冰霜教会",
+    "nameEn": "Church of Frost",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "kingdomId": "nvp-crown",
+    "seatCityId": "nvp-crown-c2",
+    "sanctuaryId": "nvp-crown-sanctuary",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "波赫洛亚的教会。总部所在地区按地图原型核对，正式总部名与教义待定。",
+    "sourceLine": 1415,
+    "detailLines": [
+      944,
+      956,
+      1417
+    ]
+  },
+  "church.nvp-crags": {
+    "kind": "教会",
+    "name": "金属教会",
+    "nameEn": "Church of Metal",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "kingdomId": "nvp-crags",
+    "seatCityId": "nvp-crags-c1",
+    "sanctuaryId": "nvp-crags-sanctuary",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "阿拉塔的教会。总部所在地区按地图原型核对，正式总部名与教义待定。",
+    "sourceLine": 1415,
+    "detailLines": [
+      944,
+      963,
+      1417
+    ]
+  },
+  "church.nvp-gorge": {
+    "kind": "教会",
+    "name": "暗影教会",
+    "nameEn": "Church of Shadow",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "kingdomId": "nvp-gorge",
+    "seatCityId": "nvp-gorge-c1",
+    "sanctuaryId": "nvp-gorge-sanctuary",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "玛舒拉的教会。总部所在地区按地图原型核对，正式总部名与教义待定。",
+    "sourceLine": 1415,
+    "detailLines": [
+      944,
+      970,
+      1417
+    ]
+  },
+  "church.nvp-tide": {
+    "kind": "教会",
+    "name": "光明教会",
+    "nameEn": "Church of Light",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "kingdomId": "nvp-tide",
+    "seatCityId": "nvp-tide-c3",
+    "sanctuaryId": "nvp-tide-sanctuary",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "斯刻里亚的教会。总部所在地区按地图原型核对，正式总部名与教义待定。",
+    "sourceLine": 1415,
+    "detailLines": [
+      944,
+      977,
+      1417
+    ]
+  },
+  "church.nvp-isles": {
+    "kind": "教会",
+    "name": "死灵教会",
+    "nameEn": "Church of the Dead",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "kingdomId": "nvp-isles",
+    "seatCityId": "nvp-isles-c3",
+    "sanctuaryId": "nvp-isles-sanctuary",
+    "aliases": [
+      {
+        "name": "死亡教会",
+        "nameEn": null,
+        "usage": "旧职能描述"
+      }
+    ],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "克瑞提亚的教会。总部所在地区按地图原型核对，正式总部名与教义待定。",
+    "sourceLine": 1416,
+    "detailLines": [
+      944,
+      984,
+      1417
+    ]
+  },
+  "church.nvp-mesa": {
+    "kind": "教会",
+    "name": "火焰教会",
+    "nameEn": "Church of the Flame",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "kingdomId": "nvp-mesa",
+    "seatCityId": "nvp-mesa-c2",
+    "sanctuaryId": "nvp-mesa-sanctuary",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "霍沙兰的教会。总部所在地区按地图原型核对，正式总部名与教义待定。",
+    "sourceLine": 1416,
+    "detailLines": [
+      944,
+      991,
+      1417
+    ]
+  },
+  "church.nvp-lakes": {
+    "kind": "教会",
+    "name": "腐蚀教会",
+    "nameEn": "Church of Corrosion",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "kingdomId": "nvp-lakes",
+    "seatCityId": "nvp-lakes-c3",
+    "sanctuaryId": "nvp-lakes-sanctuary",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "阿瓦利恩的教会。总部所在地区按地图原型核对，正式总部名与教义待定。",
+    "sourceLine": 1416,
+    "detailLines": [
+      944,
+      998,
+      1417
+    ]
+  },
+  "church.nvp-green": {
+    "kind": "教会",
+    "name": "生命教会",
+    "nameEn": "Church of Life",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "kingdomId": "nvp-green",
+    "seatCityId": "nvp-green-c3",
+    "sanctuaryId": "nvp-green-sanctuary",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "阿卡缇亚的教会。总部所在地区按地图原型核对，正式总部名与教义待定。",
+    "sourceLine": 1416,
+    "detailLines": [
+      944,
+      1005,
+      1417
+    ]
+  },
+  "age.creation": {
+    "kind": "时代",
+    "name": "神创时代",
+    "nameEn": "Age of Creation",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "最初神与外来魔神交战，最初神封印残力并留下后手。",
+    "sourceLine": 1421,
+    "detailLines": [
+      116,
+      118,
+      120,
+      122
+    ]
+  },
+  "age.gods": {
+    "kind": "时代",
+    "name": "神祇时代",
+    "nameEn": "Age of the Gods",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [
+      {
+        "name": "巨龙时代",
+        "nameEn": "Age of Dragons",
+        "usage": "同一时代，侧重巨龙统治"
+      }
+    ],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "圣物影响下的诸族强者被后人尊为神祇。巨龙取得统治时又有另一时代称呼。",
+    "sourceLine": 1422,
+    "detailLines": [
+      126,
+      174,
+      178,
+      180
+    ]
+  },
+  "age.origins": {
+    "kind": "时代",
+    "name": "起源时代",
+    "nameEn": "Age of Origins",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "诸神之战让巨龙王朝覆灭，人类迎来崛起的机会。",
+    "sourceLine": 1423,
+    "detailLines": [
+      182,
+      194,
+      204
+    ]
+  },
+  "war.gods": {
+    "kind": "战争",
+    "name": "诸神之战",
+    "nameEn": "War of the Gods",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "巨龙王与精灵联军等强族的战争。神创时代的入侵另记。",
+    "sourceLine": 1424,
+    "detailLines": [
+      178,
+      184,
+      186,
+      196
+    ]
+  },
+  "age.golden": {
+    "kind": "时代",
+    "name": "辉煌时代",
+    "nameEn": "the Golden Age",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "魔法、机械与世俗王权发展，圣创者组织逐渐壮大。",
+    "sourceLine": 1425,
+    "detailLines": [
+      214,
+      218,
+      220
+    ]
+  },
+  "war.crown": {
+    "kind": "战争",
+    "name": "王权与教会战争",
+    "nameEn": "the War between Crown and Church",
+    "status": "描述性占位",
+    "statusEn": "工作译名",
+    "aliases": [
+      {
+        "name": "中兴之战",
+        "nameEn": null,
+        "usage": "描述性工作称呼"
+      }
+    ],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "后世危局引出第二次持剑。梅洛恩的继位冲突在更早的年代，战争正式名称待定。",
+    "sourceLine": 1428,
+    "detailLines": [
+      220,
+      586,
+      1015
+    ]
+  },
+  "document.declaration": {
+    "kind": "宣言",
+    "name": "共同宣言",
+    "nameEn": "the Joint Declaration",
+    "status": "描述性占位",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "王权与教会战后和解，约定豁免与内部自治。正式宣言名称待定。",
+    "sourceLine": 1428,
+    "detailLines": [
+      236,
+      238,
+      1015
+    ]
+  },
+  "age.vigil": {
+    "kind": "时代",
+    "name": "守望时代",
+    "nameEn": "Age of Vigil",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [
+      {
+        "name": "后辉煌时代",
+        "nameEn": "the Later Golden Age",
+        "usage": "同一时代，侧重历史分期"
+      }
+    ],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "玩家开始经营的年代，沿用辉煌时代的成果。两个名称指同一时期。",
+    "sourceLine": 1426,
+    "detailLines": [
+      244,
+      246,
+      1506
+    ]
+  },
+  "age.calamity": {
+    "kind": "时代",
+    "name": "天灾时代",
+    "nameEn": "Age of Calamity",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "历史时期，与天灾事件分列。",
+    "sourceLine": 1427,
+    "detailLines": [
+      283,
+      329
+    ]
+  },
+  "event.calamity": {
+    "kind": "事件",
+    "name": "天灾",
+    "nameEn": "the Calamity",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "隐去的陆块显形，灾情波及商路与熟客。灾前海图不得先显出陆块。",
+    "sourceLine": 1427,
+    "detailLines": [
+      263,
+      265,
+      1577
+    ]
+  },
+  "deity.first": {
+    "kind": "神祇",
+    "name": "最初神",
+    "nameEn": "the First God",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [
+      {
+        "name": "原初神",
+        "nameEn": "the First God",
+        "usage": "同一神祇"
+      }
+    ],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "世界诞生时的神祇。神祇时代的诸族强者在其身后出现。",
+    "sourceLine": 1430,
+    "detailLines": [
+      102,
+      118,
+      178
+    ]
+  },
+  "deity.invader": {
+    "kind": "神祇",
+    "name": "外来魔神",
+    "nameEn": "the Invading Demon God",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "神创时代的入侵者。当前采用战后残力不以独立人格发号施令的写法。外来魔神的意识是否彻底消散仍待定。",
+    "sourceLine": 1431,
+    "detailLines": [
+      103,
+      124,
+      287,
+      2487
+    ]
+  },
+  "power.residual": {
+    "kind": "力量",
+    "name": "魔神残力",
+    "nameEn": "the Demon God’s Residual Power",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "受封印的残存力量，可侵蚀生命、放大欲望。龙后的谋划和选择仍归她本人。",
+    "sourceLine": 1431,
+    "detailLines": [
+      104,
+      287,
+      2685
+    ]
+  },
+  "people.guardians": {
+    "kind": "族群",
+    "name": "第一代守护者",
+    "nameEn": "the First Guardians",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [
+      {
+        "name": "守护者",
+        "nameEn": "the Guardians",
+        "usage": "族群通称，按上下文辨认"
+      }
+    ],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "最初神亲自创造、世代看守封印的族群。后继守护文明另列。",
+    "sourceLine": 1432,
+    "detailLines": [
+      107,
+      120,
+      269,
+      271
+    ]
+  },
+  "office.high-priest": {
+    "kind": "职务",
+    "name": "守护大祭司",
+    "nameEn": "the Guardian High Priest",
+    "status": "职务通称",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "历代职务。最早发现反制法并主动留隙者在正式结局留下残影。许多代后的末代大祭司率全族牺牲加固封印。",
+    "sourceLine": 1432,
+    "detailLines": [
+      138,
+      160,
+      166,
+      269,
+      2416,
+      2438
+    ]
+  },
+  "person.dragon-king": {
+    "kind": "君主称号",
+    "name": "巨龙王",
+    "nameEn": "the Dragon King",
+    "status": "称号",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "在诸神之战中身亡，能量波动撼动古老封印。",
+    "sourceLine": 1433,
+    "detailLines": [
+      186,
+      196
+    ]
+  },
+  "person.dragon-queen": {
+    "kind": "独立首领",
+    "name": "龙后",
+    "nameEn": "the Dragon Queen",
+    "status": "称号",
+    "statusEn": "工作译名",
+    "aliases": [
+      {
+        "name": "巨龙王后",
+        "nameEn": "the Dragon Queen",
+        "usage": "王后身份"
+      },
+      {
+        "name": "龙母",
+        "nameEn": "the Dragon Matriarch",
+        "usage": "另一称号"
+      },
+      {
+        "name": "魔神皇",
+        "nameEn": "the Demon Empress",
+        "usage": "统率魔神诸族的称号"
+      }
+    ],
+    "oldLabels": [
+      {
+        "label": "第1魔神",
+        "reason": "旧编号绑定撤销。第1号领主待定"
+      }
+    ],
+    "origin": null,
+    "originSource": null,
+    "basis": "曾为巨龙王后，主动拥抱魔神源。独立于编号魔神，三十六核全毁才可见。她对源弱点的了解程度待定。",
+    "sourceLine": 1433,
+    "detailLines": [
+      109,
+      283,
+      291,
+      2416,
+      2459,
+      2685,
+      2687
+    ]
+  },
+  "people.awakened": {
+    "kind": "历史群体",
+    "name": "圣创者",
+    "nameEn": "the Sacred Awakened",
+    "status": "历史称呼",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "辉煌时代觉醒沟通天地能量能力的人类，教会组织由此发展。该译名不赋予世袭身份。",
+    "sourceLine": 1439,
+    "detailLines": [
+      106,
+      216,
+      248
+    ]
+  },
+  "people.demonic-dragons": {
+    "kind": "族群",
+    "name": "魔龙族",
+    "nameEn": "the Demonic Dragons",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "残龙转化而成，内部十八族之一。具体席位待定，不能用龙后的旧编号推定。",
+    "sourceLine": 1434,
+    "detailLines": [
+      283,
+      291,
+      293
+    ]
+  },
+  "people.kindreds": {
+    "kind": "族群统称",
+    "name": "魔神族群",
+    "nameEn": "Demon Kindreds",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "族群与具体领主分开。外部来历各异，不能统称灾前信众。",
+    "sourceLine": 1434,
+    "detailLines": [
+      110,
+      291,
+      319
+    ]
+  },
+  "role.numbered-lords": {
+    "kind": "领主统称",
+    "name": "编号魔神",
+    "nameEn": "Numbered Demon Lords",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "内部第 1–18，外部第 19–36。核心未毁时会再现魔神，个体死亡与历史仍需保留。",
+    "sourceLine": 1434,
+    "detailLines": [
+      323,
+      467,
+      2456
+    ]
+  },
+  "person.cult-leader": {
+    "kind": "外部首领",
+    "name": "邪教教主",
+    "nameEn": "the Cult Leader",
+    "status": "职务与编号",
+    "statusEn": "工作译名",
+    "number": 19,
+    "aliases": [
+      {
+        "name": "第十九魔神",
+        "nameEn": "the Nineteenth Demon Lord",
+        "usage": "编号"
+      },
+      {
+        "name": "第19魔神",
+        "nameEn": null,
+        "usage": "数字写法"
+      }
+    ],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "占外部第 19 号。教主死亡即获传送门入口，零毁核也可首次进入。个人本名与通道机制待定。",
+    "sourceLine": 1438,
+    "detailLines": [
+      323,
+      325,
+      457,
+      481,
+      2673
+    ]
+  },
+  "power.numbered-cores": {
+    "kind": "封印组成",
+    "name": "编号核心",
+    "nameEn": "Numbered Cores",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [
+      {
+        "name": "魔神核心",
+        "nameEn": "Demon Cores",
+        "usage": "沿用称呼"
+      }
+    ],
+    "oldLabels": [
+      {
+        "label": "七十二魔神柱",
+        "reason": "数量与结构均已撤下"
+      }
+    ],
+    "origin": null,
+    "originSource": null,
+    "basis": "36 枚受侵蚀的封印兼具束缚与源力承载作用。全毁同时解封并使源可毁，尚未达成结局。",
+    "sourceLine": 2605,
+    "detailLines": [
+      148,
+      150,
+      1434,
+      2465,
+      2466,
+      2687
+    ]
+  },
+  "material.fragments": {
+    "kind": "材料",
+    "name": "魔神碎片",
+    "nameEn": "Demon Fragments",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "物质不可摧毁。毁核令同编号来源的碎片失灵，持有人、装配方式或存放地点不改变这一结果。",
+    "sourceLine": 2604,
+    "detailLines": [
+      1434,
+      2458,
+      2649,
+      2653,
+      2657
+    ]
+  },
+  "quest.implement": {
+    "kind": "任务道具",
+    "name": "毁核器具",
+    "nameEn": "Core-Breaking Implement",
+    "status": "功能称呼",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [
+      {
+        "label": "毁核武器 / Core-Breaking Weapon",
+        "reason": "旧功能描述，现用任务道具分类"
+      }
+    ],
+    "origin": null,
+    "originSource": null,
+    "basis": "36–28、27–19、18–10 各组九种不同来源，每件限本组九次，无装备槽与战斗增益。三件器具的专名待定。",
+    "sourceLine": 2606,
+    "detailLines": [
+      1435,
+      2457,
+      2621,
+      2622,
+      2623,
+      2625,
+      2629
+    ]
+  },
+  "part.carrier": {
+    "kind": "器具结构",
+    "name": "碎片载体",
+    "nameEn": "Fragment Carrier",
+    "status": "功能称呼",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "由其他适合的材料制成，承载同组九种独立碎片。材料、形状和工艺待定。",
+    "sourceLine": 2612,
+    "detailLines": [
+      67,
+      2629,
+      2661,
+      2669
+    ]
+  },
+  "part.socket": {
+    "kind": "器具结构",
+    "name": "镶嵌位置",
+    "nameEn": "Fragment Socket",
+    "status": "功能称呼",
+    "statusEn": "工作译名",
+    "aliases": [
+      {
+        "name": "槽位",
+        "nameEn": "Fragment Socket",
+        "usage": "同义简称"
+      }
+    ],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "每处保留来源和碎片实物。毁一核只让对应位置失灵，其余位置仍可独立使用。",
+    "sourceLine": 2612,
+    "detailLines": [
+      67,
+      2663,
+      2665,
+      2667
+    ]
+  },
+  "artifact.armament": {
+    "kind": "对应魔器",
+    "name": "魔器",
+    "nameEn": "Demonic Armament",
+    "status": "功能称呼",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "第 9 至第 1 号各由本号核心直接孕育。击杀对应魔神并取得魔器后，可独立摧毁该核，顺序自由。该核一毁，其魔器与碎片一起失灵。九件专名待定。",
+    "sourceLine": 2607,
+    "detailLines": [
+      1436,
+      2639,
+      2641,
+      2643,
+      2645,
+      2651
+    ]
+  },
+  "power.source": {
+    "kind": "终局根源",
+    "name": "魔神源",
+    "nameEn": "Demon Source",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [
+      {
+        "name": "最终的核心",
+        "nameEn": null,
+        "usage": "剧情描述，排除在编号核心之外"
+      }
+    ],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "龙后携带的独立根源，无编号。作出选择前须得知保留魔神源能再造军团。主动拥抱魔神源才进入坏结局。",
+    "sourceLine": 2609,
+    "detailLines": [
+      1437,
+      2459,
+      2697,
+      2713,
+      2715,
+      2721
+    ]
+  },
+  "material.source-fragment": {
+    "kind": "终局材料",
+    "name": "魔神源碎片",
+    "nameEn": "Demon Source Fragment",
+    "status": "通称",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "龙后败亡后从其体内取得。与普通碎片同质且不灭，毁源后实体留存，活性与用途待定。",
+    "sourceLine": 2610,
+    "detailLines": [
+      1437,
+      2468,
+      2699,
+      2705,
+      2707
+    ]
+  },
+  "artifact.final": {
+    "kind": "终局魔器",
+    "name": "最终魔器",
+    "nameEn": "Final Demonic Armament",
+    "status": "功能称呼",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "由魔神源直接孕育的最强魔器，与源碎片结合以摧毁魔神源。独立于第 1 魔器，取得时机、能力与正式名待定。",
+    "sourceLine": 2611,
+    "detailLines": [
+      1437,
+      2467,
+      2703,
+      2711,
+      2719
+    ]
+  },
+  "book.badger": {
+    "kind": "儿童读物",
+    "name": "小獾回家",
+    "nameEn": "Little Badger Comes Home",
+    "status": "工作名",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "与门环批注及对照译本相关，保留多次翻阅的识别过程。",
+    "sourceLine": 1442,
+    "detailLines": [
+      1905,
+      2481
+    ]
+  },
+  "book.manuscripts": {
+    "kind": "皇家收藏",
+    "name": "梅洛恩御笔手稿",
+    "nameEn": "The Manuscripts of Melorn",
+    "status": "工作名",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [
+      {
+        "label": "第二任皇帝御笔手稿",
+        "reason": "帝位次序已修正"
+      }
+    ],
+    "origin": null,
+    "originSource": null,
+    "basis": "整理用书名。公开作者与收藏信息不解锁内页译文。",
+    "sourceLine": 1443,
+    "detailLines": [
+      1852,
+      2480
+    ]
+  },
+  "label.manuscripts": {
+    "kind": "护封题签",
+    "name": "梅洛恩皇帝御笔",
+    "nameEn": "In the Hand of Emperor Melorn",
+    "status": "工作名",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [
+      {
+        "label": "第二任皇帝御笔",
+        "reason": "帝位次序已修正"
+      }
+    ],
+    "origin": null,
+    "originSource": null,
+    "basis": "后世典藏官所题，原题未识。此题签附在同一套手稿上。",
+    "sourceLine": 1443,
+    "detailLines": [
+      1862,
+      2480
+    ]
+  },
+  "scene.journey": {
+    "kind": "政绩轶事",
+    "name": "一日可达",
+    "nameEn": "Within a Day’s Journey",
+    "status": "工作名",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "帝国档案与商路口述的演出标题。",
+    "sourceLine": 1444,
+    "detailLines": [
+      1818,
+      2481
+    ]
+  },
+  "scene.lamp": {
+    "kind": "正式结局演出",
+    "name": "夜灯未熄",
+    "nameEn": "The Lamp Still Burns",
+    "status": "工作名",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "保留为演出标题。正反结局的正式中英专名都待定。",
+    "sourceLine": 1442,
+    "detailLines": [
+      2217,
+      2481,
+      2719,
+      2404
+    ]
+  },
+  "scene.naming": {
+    "kind": "圣剑记忆",
+    "name": "这回是叫你",
+    "nameEn": "This Time, I Mean You",
+    "status": "工作名",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "正式结局确认孩子和剑的命名先后。",
+    "sourceLine": 1444,
+    "detailLines": [
+      2247,
+      2481,
+      2404
+    ]
+  },
+  "scene.parting": {
+    "kind": "圣剑记忆",
+    "name": "尚能谈起白头的时候",
+    "nameEn": "When We Could Still Speak of Growing Old",
+    "status": "工作名",
+    "statusEn": "工作译名",
+    "aliases": [],
+    "oldLabels": [],
+    "origin": null,
+    "originSource": null,
+    "basis": "正式结局的家庭片段，保留原演出次序。",
+    "sourceLine": 1444,
+    "detailLines": [
+      2279,
+      2481,
+      2404
+    ]
+  }
+}

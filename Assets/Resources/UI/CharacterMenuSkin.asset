@@ -91,8 +91,6 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: b5652cb87ee2537e865d55d797be2c42, type: 3}
   - key: parchment-background
     sprite: {fileID: 21300000, guid: 45a8d76a49215c9a9ca4a897295aa070, type: 3}
-  - key: portrait-arthur
-    sprite: {fileID: 21300000, guid: 5d852c612f715350b9cc2182bde68614, type: 3}
   - key: resource-plate
     sprite: {fileID: 21300000, guid: 9d6a0e3bb830561a8670eea0cd9449b2, type: 3}
   - key: scroll-thumb

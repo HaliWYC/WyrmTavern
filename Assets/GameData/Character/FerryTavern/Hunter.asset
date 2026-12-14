@@ -17,6 +17,7 @@ MonoBehaviour:
     displayName: 猎人
     raceId: 人类
     professionId: 猎人
+  startingAppearance: {fileID: 11400000, guid: 4fef6c62da8146caad96c6702eccc961, type: 2}
   attributes:
     strength: 16
     dexterity: 10

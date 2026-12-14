@@ -17,6 +17,7 @@ MonoBehaviour:
     displayName: 守卫
     raceId: 人类
     professionId: 守卫
+  startingAppearance: {fileID: 11400000, guid: f5feb7d35db449cebe8bbcd5de943ce5, type: 2}
   attributes:
     strength: 10
     dexterity: 10

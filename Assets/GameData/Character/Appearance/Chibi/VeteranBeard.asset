@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2173ddc394664c499a2055e97d448348, type: 3}
+  m_Name: VeteranBeard
+  m_EditorClassIdentifier: 
+  artworkScale: 1.66667
+  mirrorSideGaitsInPhase: 1
+  fittedBody: {fileID: 11400000, guid: 0e2f030e528a5409a702c3e2dc165f12, type: 2}
+  motionSheets:
+  - motion: 0
+    texture: {fileID: 2800000, guid: a38cdaf610845a169ee8de569941825f, type: 3}
+    framesPerFacing: 10
+    columns: 8
+    footInCell: {x: 89, y: -165}
+    frameSeconds: []
+  - motion: 1
+    texture: {fileID: 2800000, guid: 5f692ae39dc158e0a3aab30e2a77a890, type: 3}
+    framesPerFacing: 8
+    columns: 8
+    footInCell: {x: 91, y: -162}
+    frameSeconds: []
+  - motion: 2
+    texture: {fileID: 2800000, guid: e52727e6aff253f9a41cb90d263770a4, type: 3}
+    framesPerFacing: 10
+    columns: 8
+    footInCell: {x: 109, y: -159}
+    frameSeconds: []
+  - motion: 3
+    texture: {fileID: 2800000, guid: 83a35009b5cc5a7eae1442b2fa32aa1d, type: 3}
+    framesPerFacing: 8
+    columns: 8
+    footInCell: {x: 110, y: -165}
+    frameSeconds: []
+  - motion: 4
+    texture: {fileID: 2800000, guid: 5c673baed2615a14b2dc1eecf86cceb5, type: 3}
+    framesPerFacing: 6
+    columns: 8
+    footInCell: {x: 89, y: -161}
+    frameSeconds: []
+  - motion: 5
+    texture: {fileID: 2800000, guid: 01a0ca8e7e0a5686a6dbb473f598b97c, type: 3}
+    framesPerFacing: 8
+    columns: 4
+    footInCell: {x: 140, y: -26}
+    frameSeconds: []
+  - motion: 6
+    texture: {fileID: 2800000, guid: 45780fe79ba85a54bf76ba1d67a7fd4e, type: 3}
+    framesPerFacing: 6
+    columns: 8
+    footInCell: {x: 115, y: -151}
+    frameSeconds: []
+  - motion: 7
+    texture: {fileID: 2800000, guid: 95e4eca97786555995613fdc1d58e5f7, type: 3}
+    framesPerFacing: 8
+    columns: 8
+    footInCell: {x: 89, y: -145}
+    frameSeconds: []
+  - motion: 8
+    texture: {fileID: 2800000, guid: 816861014ff05c3881fe30b1e47548e5, type: 3}
+    framesPerFacing: 6
+    columns: 8
+    footInCell: {x: 95, y: -159}
+    frameSeconds: []

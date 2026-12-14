@@ -124,18 +124,27 @@ namespace WyrmTavern
             {
                 if (keyboard.escapeKey.wasPressedThisFrame || keyboard.tabKey.wasPressedThisFrame)
                     CloseCharacterMenu();
+                else if (keyboard.mKey.wasPressedThisFrame)
+                {
+                    if (menu.IsMapSelected) CloseCharacterMenu();
+                    else menu.SelectMap();
+                }
                 else if (keyboard.zKey.wasPressedThisFrame) menu.Cycle(-1);
                 else if (keyboard.cKey.wasPressedThisFrame) menu.Cycle(1);
             }
             else if (keyboard.tabKey.wasPressedThisFrame && menuClosedFrame != Time.frameCount)
                 OpenCharacterMenu();
+            else if (keyboard.mKey.wasPressedThisFrame && menuClosedFrame != Time.frameCount)
+                OpenMenu(true);
         }
 
-        public void OpenCharacterMenu()
+        public void OpenCharacterMenu() => OpenMenu(false);
+
+        private void OpenMenu(bool openMap)
         {
             if (SceneLoadManager.BlocksLocationInput || MenuOpen) return;
             if (!menu) menu = CharacterMenuView.Create(transform, CloseCharacterMenu, statusBar.DisplayFont);
-            menu.ShowCharacter(PlayerCharacter, Gold);
+            menu.ShowCharacter(PlayerCharacter, Gold, BackpackSession.Members[0].Portrait, openMap);
             statusBar.gameObject.SetActive(false);
         }
 

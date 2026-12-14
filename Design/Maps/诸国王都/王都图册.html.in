@@ -1,0 +1,194 @@
+<section lang="zh-CN" id="__BOOK_ID__">
+<header><h2>__BOOK_TITLE__</h2>__COUNTRY_FILTER__<label class="form-label">图幅 <select data-realm class="form-select"><option value="">__GALLERY_TITLE__</option></select></label></header>
+<div data-gallery></div>
+<section data-city hidden>
+ <div class="royal-heading"><h3 data-title></h3><span data-model class="text-muted"></span></div>
+ <div class="royal-sheet"><svg data-map role="img" aria-label="__MAP_LABEL__" preserveAspectRatio="xMidYMid meet"></svg><span class="royal-north">↑ 北</span></div>
+ <div class="royal-tools viz-controls"><button class="btn" data-fit type="button">全城</button><button class="btn" data-out aria-label="缩小" type="button">−</button><button class="btn" data-in aria-label="放大" type="button">＋</button><label class="form-label">定位 <select class="form-select" data-point></select></label>__PLOT_TOGGLE__<span data-bar></span></div>
+ <p data-detail aria-live="polite"></p>
+ <details><summary>__DETAIL_HEADING__</summary><p data-seats></p><p data-route></p><ul data-sources></ul></details>
+</section>
+</section>
+<style>
+#__BOOK_ID__{display:grid;gap:.8em;min-width:0;color:var(--foreground,#383e38);font-family:system-ui,sans-serif}
+#__BOOK_ID__ [hidden]{display:none!important}#__BOOK_ID__ header,#__BOOK_ID__ .royal-heading,#__BOOK_ID__ .royal-tools{display:flex;align-items:center;justify-content:space-between;gap:.65em;flex-wrap:wrap}
+#__BOOK_ID__ h2,#__BOOK_ID__ h3,#__BOOK_ID__ p{margin:0}#__BOOK_ID__ h2,#__BOOK_ID__ h3{font-family:"Songti SC",serif;font-weight:500}
+#__BOOK_ID__ [data-city],#__BOOK_ID__ details[open]{display:grid;gap:.5em}#__BOOK_ID__ label{display:flex;align-items:center;gap:.4em}#__BOOK_ID__ [data-gallery]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1em .8em}
+#__BOOK_ID__ .royal-thumb{display:grid;gap:.35em;min-width:0}#__BOOK_ID__ .royal-thumb svg{width:100%;display:block;aspect-ratio:1000/660;}
+#__BOOK_ID__ .royal-thumb .thumb-name{display:flex;align-items:baseline;justify-content:space-between;gap:.3em;flex-wrap:wrap}#__BOOK_ID__ .royal-thumb button{font:inherit}
+#__BOOK_ID__ .royal-sheet{position:relative;overflow:hidden}#__BOOK_ID__ [data-map]{display:block;width:100%;aspect-ratio:1000/660;background:#e6dfc8;touch-action:none;cursor:grab}
+#__BOOK_ID__ [data-map]:active{cursor:grabbing}#__BOOK_ID__ .royal-north{position:absolute;right:.6em;top:.4em;background:#f5efde;color:#36473d;padding:.1em .36em;pointer-events:none}
+#__BOOK_ID__ .royal-tools{justify-content:flex-start}#__BOOK_ID__ [data-bar]{margin-left:auto;border-bottom:2px solid currentColor;text-align:center;white-space:nowrap;max-width:40%}#__BOOK_ID__ details summary{cursor:pointer}#__BOOK_ID__ [data-sources]{margin:.2em 0;padding-left:1.4em}#__BOOK_ID__ [data-sources] li+li{margin-top:.4em}
+#__BOOK_ID__.hide-plots [data-plot],#__BOOK_ID__.hide-plots [data-plot-gate]{display:none}
+#__BOOK_ID__ .royal-label{fill:#312e28;stroke:#f7f1df;paint-order:stroke;stroke-linecap:round;stroke-linejoin:round;font-family:"Songti SC",serif;font-weight:600;pointer-events:auto}
+#__BOOK_ID__ .royal-label.royal-water{fill:#345e6a;stroke:#d8e9e7}
+@media(max-width:460px){#__BOOK_ID__ [data-map]{aspect-ratio:1.2}#__BOOK_ID__ [data-gallery]{gap:.7em .5em}#__BOOK_ID__ .royal-thumb .thumb-name{display:grid}#__BOOK_ID__ .royal-tools{gap:.4em}#__BOOK_ID__ [data-point]{max-width:12em}}
+</style>
+<script>
+(()=>{
+__SHARED_DRAWING__
+const plans=__EIGHT_PLANS__;
+const root=document.getElementById('__BOOK_ID__'), $=s=>root.querySelector(s), map=$('[data-map]'), realm=$('[data-realm]'), point=$('[data-point]'),gallery=$('[data-gallery]');
+if(root.parentElement===document.body&&!document.querySelector('meta[name="viewport"]')){
+ const viewport=document.createElement('meta');viewport.name='viewport';viewport.content='width=device-width, initial-scale=1';document.head.append(viewport);
+}
+const planKey=p=>p.styleKey?p.cityId:p.realm;
+const planName=p=>p.styleKey?p.name:p.realm+' · '+p.name;
+const plotControl=$('[data-show-plots]'),countrySelect=$('[data-kingdom]');
+const countries=[...new Set(plans.map(p=>p.realm))];
+if(countrySelect)for(const k of countries)countrySelect.add(new Option(k,k));
+let showPlots=true;
+function setPlotVisibility(value){showPlots=value;if(plotControl)plotControl.checked=value;root.classList.toggle('hide-plots',!value);}
+const ns='http://www.w3.org/2000/svg';
+function el(name,atts={},parent=null){const o=document.createElement(name);for(const[k,v]of Object.entries(atts))o.setAttribute(k,v);parent?.append(o);return o;}
+function svgEl(name,atts,parent){const o=document.createElementNS(ns,name);for(const[k,v]of Object.entries(atts))o.setAttribute(k,v);parent?.append(o);return o;}
+let current=null, selection='', zoom=1,cx=500,cy=330,ink=null,words=null;
+let zoomFrame=0,zoomTarget=null;
+function stopZoom(){if(zoomFrame)cancelAnimationFrame(zoomFrame);zoomFrame=0;zoomTarget=null;}
+function remember(){window.openai?.setWidgetState?.({modelContent:{atlas:'__BOOK_STATE__',realm:current?planKey(current):'',place:selection,...(countrySelect?{kingdom:countrySelect.value}:{})},privateContent:{zoom,cx,cy,...(plotControl?{showPlots}:{})}})?.catch(()=>{});}
+for(const p of plans){
+ const opt=el('option',{value:planKey(p)},realm);opt.textContent=planName(p);
+ const tile=el('div',{class:'royal-thumb','data-country':p.realm},gallery);const thumb=svgEl('svg',{viewBox:'0 0 1000 660',role:'img','aria-label':planName(p)+'地形与街廓'},tile);drawRoyalSeat(thumb,p,'th-'+p.cityId);
+ const row=el('div',{class:'thumb-name'},tile);const btn=el('button',{type:'button',class:'btn'},row);btn.textContent=planName(p);const note=el('span',{class:'text-muted text-small'},row);note.textContent=p.model;
+ btn.onclick=thumb.onclick=()=>{show(planKey(p));remember();};thumb.classList.add('cursor-interaction');
+}
+function filterCountry(name){
+ if(!countrySelect)return;
+ countrySelect.value=countries.includes(name)?name:(countries.includes('斯刻里亚')?'斯刻里亚':countries[0]);
+ realm.replaceChildren(new Option('本国各城',''));
+ for(const p of plans.filter(p=>p.realm===countrySelect.value))realm.add(new Option(planName(p),planKey(p)));
+ for(const thumb of gallery.children)thumb.hidden=thumb.dataset.country!==countrySelect.value;
+}
+if(countrySelect)countrySelect.onchange=()=>{filterCountry(countrySelect.value);show('');remember();};
+function entries(){return [...current.wards.map((w,i)=>({key:'w'+i,xy:w.label,name:w.name,note:w.note,ward:true})),...(showPlots?vacantCityPlots(current):[]).map(p=>({key:'p:'+p.id,xy:p.label,name:p.name,note:p.note,plot:true})),...(current.mapLabels||[]).map(l=>({key:'map:'+l.id,xy:l.label,name:l.name,note:l.note,landmark:l.kind})),...current.sites.map((s,i)=>({key:'s'+i,xy:[s.x,s.y],name:s.name,note:s.note,featured:s.featured,primary:s.seat||['palace','temple','gate','market','dock'].includes(s.kind)}))];}
+function show(name){
+ stopZoom();
+ current=plans.find(p=>planKey(p)===name)||null;selection='';realm.value=current?planKey(current):'';gallery.hidden=!!current;$('[data-city]').hidden=!current;
+ if(!current)return;
+ $('[data-title]').textContent=planName(current);
+ const subtitle=current.name===current.oldLabel?'工作标签':current.nameEn;
+ $('[data-model]').textContent=subtitle+' · '+current.model;
+ map.replaceChildren();ink=svgEl('g',{},map);
+ if(countrySelect)drawSeatOutline(ink,current);
+ drawRoyalSeat(ink,current,'seat-'+current.cityId,!!countrySelect);words=svgEl('g',{},map);
+ fillChoices();
+ $('[data-seats]').textContent=current.seats;$('[data-route]').textContent='进城路线 · '+current.route;
+ const list=$('[data-sources]');list.replaceChildren();
+ for(const ref of current.sources){const row=el('li',{},list);const a=el('a',{href:ref.url,target:'_blank',rel:'noopener noreferrer'},row);a.textContent=ref.title;row.append(' · '+ref.visual+' '+ref.take);}
+ cx=500;cy=330;zoom=1;
+ if(current.focusBox){
+   const [x,y,w,h]=current.focusBox, v=frame();zoom=Math.min(6,v.w/w,v.h/h);cx=x+w/2;cy=y+h/2;
+ }
+ refresh();
+}
+function fillChoices(){
+ point.replaceChildren(new Option('全城街区与建筑',''));
+ for(const [category,title] of [['ward','街区'],['site','建筑与入口'],['landmark','水域与道路'],['plot','可增建地块']]){
+  const items=entries().filter(e=>(e.ward?'ward':e.plot?'plot':e.landmark?'landmark':'site')===category);
+  if(!items.length)continue;
+  const group=el('optgroup',{label:title},point);
+  for(const e of items)group.append(new Option(e.name,e.key));
+ }
+ point.value=selection;
+}
+if(plotControl)plotControl.onchange=()=>{
+ setPlotVisibility(plotControl.checked);if(!showPlots&&selection.startsWith('p:'))selection='';
+ if(current){fillChoices();refresh();}remember();
+};
+function maxZoom(){return current?.styleKey?Math.max(6,Math.min(32,current.kmWidth/.65)):6;}
+function featureZoom(e){return Math.min(maxZoom(),(e.ward?2.25:3.5)*(current.styleKey?Math.max(1,current.kmWidth/5):1));}
+function frame(){
+ const b=map.getBoundingClientRect(),r=(b.width||500)/(b.height||330);
+ const width=Math.max(1000,660*r)/zoom, height=width/r;
+ cx=Math.min(Math.max(cx,Math.min(width/2,500)),Math.max(500,1000-width/2));cy=Math.min(Math.max(cy,Math.min(height/2,330)),Math.max(330,660-height/2));
+ return {x:cx-width/2,y:cy-height/2,w:width,h:height,screenWidth:b.width||500,screenHeight:b.height||330};
+}
+function refresh(){
+ if(!current||!words)return;
+ const v=frame();map.setAttribute('viewBox',[v.x,v.y,v.w,v.h].join(' '));words.replaceChildren();
+ const span=1000*v.screenWidth/v.w;
+ if(countrySelect)setSeatInkScale(ink,span);
+ const marks=entries(),selected=marks.find(e=>e.key===selection);
+ const list=marks.filter(e=>countrySelect||e.ward||e.plot||e.featured||e.landmark||zoom>=1.9||e.key===selection).sort((a,b)=>rank(b)-rank(a));
+ function rank(e){
+  if(e.key===selection||e.featured||e.landmark)return e.key===selection?500:e.featured?125:95;
+  if(countrySelect){const near=zoomFade(span,350,950);return e.ward?70-50*near:e.plot?55:(e.primary?85:65)*near;}
+  return zoom<1.9?(e.plot?55:e.ward*70):(e.ward?20:e.primary?85:65);
+ }
+ const unit=v.w/v.screenWidth,panels=[],font=v.screenWidth<450?11.5:13;
+ for(const e of list){
+   const opacity=countrySelect&&e!==selected?seatLabelInk(span,e):1;
+   if(opacity<.015)continue;
+   const [x,y]=e.xy,sx=(x-v.x)/unit,sy=(y-v.y)/unit,half=e.name.length*font*.5+2;
+   if(sx<0||sy<0||sx>v.screenWidth||sy>v.screenHeight)continue;
+   const baseOffset=e.ward?0:-9;
+   for(const dy of [baseOffset,baseOffset-12,baseOffset+13]){
+     const lx=Math.min(Math.max(sx,half+1),v.screenWidth-half-1),ly=Math.min(Math.max(sy+dy,9),v.screenHeight-9);
+     const box={l:lx-half,r:lx+half,t:ly-font*.6,b:ly+font*.6};if(panels.some(o=>o.r>box.l&&o.l<box.r&&o.t<box.b&&o.b>box.t))continue;
+     panels.push(box);
+     const t=svgEl('text',{x:v.x+lx*unit,y:v.y+ly*unit,'text-anchor':'middle','dominant-baseline':'central','data-label-key':e.key,class:'royal-label'+(e.landmark==='water'?' royal-water':''),'stroke-width':unit*3,'font-size':unit*font,opacity},words);t.textContent=e.name;
+     if(opacity<.3)t.style.pointerEvents='none';break;
+   }
+ }
+ if(selected){const [x,y]=selected.xy;svgEl('circle',{cx:x,cy:y,r:6*unit,fill:'none',stroke:'#9c4b39','stroke-width':2*unit,'pointer-events':'none'},words);}
+ const targetKm=current.kmWidth*v.w/1000*65/v.screenWidth;
+ const power=10**Math.floor(Math.log10(targetKm)),size=[1,2,5,10].map(n=>n*power).reduce((a,b)=>Math.abs(a-targetKm)<Math.abs(b-targetKm)?a:b);
+ const bar=$('[data-bar]');bar.style.width=(size/current.kmWidth*1000/unit)+'px';bar.textContent=size>=1?size+' 公里':Math.round(size*1000)+' 米';
+ $('[data-detail]').textContent=selected?selected.name+' · '+selected.note:current.logic;
+ $('[data-out]').disabled=zoom<=1.001;$('[data-in]').disabled=zoom>=maxZoom();
+}
+function focusOn(key){stopZoom();selection=key;const s=entries().find(e=>e.key===key);if(s){[cx,cy]=s.xy;zoom=featureZoom(s);}else{cx=500;cy=330;zoom=1;}point.value=key;refresh();remember();}
+function scale(factor,anchor){const old=zoom;zoom=Math.max(1,Math.min(maxZoom(),zoom*factor));if(anchor){cx=anchor[0]+(cx-anchor[0])*old/zoom;cy=anchor[1]+(cy-anchor[1])*old/zoom;}refresh();}
+function zoomToward(factor,anchor){
+ if(!countrySelect||window.matchMedia('(prefers-reduced-motion:reduce)').matches){scale(factor,anchor);remember();return;}
+ const now=performance.now();
+ zoomTarget={z:Math.max(1,Math.min(maxZoom(),(zoomTarget?.z??zoom)*factor)),anchor,at:now};
+ if(zoomFrame)return;
+ let last=now;
+ function tick(t){
+  const {z,anchor,at}=zoomTarget,delta=Math.log(z/zoom),done=Math.abs(delta)<.001||t-at>360;
+  scale(done?z/zoom:Math.exp(delta*(1-Math.exp(-Math.max(0,t-last)/58))),anchor);
+  last=t;
+  if(done){zoomFrame=0;zoomTarget=null;remember();}else zoomFrame=requestAnimationFrame(tick);
+ }
+ zoomFrame=requestAnimationFrame(tick);
+}
+realm.onchange=()=>{show(realm.value);remember();};
+point.onchange=()=>focusOn(point.value);$('[data-fit]').onclick=()=>focusOn('');
+$('[data-in]').onclick=()=>zoomToward(1.6);$('[data-out]').onclick=()=>zoomToward(1/1.6);
+const touches=new Map();let moved=false,hit='';
+function hitAt(e){
+ if(e.target.dataset.labelKey)return e.target.dataset.labelKey;
+ const target=e.target.closest('[data-site],[data-ward],[data-plot],[data-plot-gate]');
+ if(target?.hasAttribute('data-plot')||target?.hasAttribute('data-plot-gate'))return 'p:'+(target.dataset.plot||target.dataset.plotGate);
+ if(target?.hasAttribute('data-site'))return 's'+target.dataset.site;
+ if(current&&e.pointerType==='touch'){
+   const b=map.getBoundingClientRect(),v=frame(),unit=v.w/v.screenWidth;
+   const x=v.x+(e.clientX-b.left)*unit,y=v.y+(e.clientY-b.top)*unit;
+   let nearby=-1,distance=8*unit;
+   current.sites.forEach((site,i)=>{const d=Math.hypot(site.x-x,site.y-y);if(d<distance){nearby=i;distance=d;}});
+   if(nearby>=0)return 's'+nearby;
+ }
+ return target?'w'+target.dataset.ward:'';
+}
+map.onpointerdown=e=>{stopZoom();hit=hitAt(e);moved=touches.size>0;touches.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY});map.setPointerCapture(e.pointerId);};
+map.onpointermove=e=>{const pt=touches.get(e.pointerId);if(!pt||!current)return;const old=[...touches.values()].map(v=>[v.x,v.y]);const v=frame(),u=v.w/v.screenWidth;
+ const dx=e.clientX-pt.x,dy=e.clientY-pt.y;pt.x=e.clientX;pt.y=e.clientY;
+ if(Math.hypot(pt.x-pt.sx,pt.y-pt.sy)>4)moved=true;
+ if(touches.size===2){const now=[...touches.values()],d0=Math.hypot(old[1][0]-old[0][0],old[1][1]-old[0][1]),d1=Math.hypot(now[1].x-now[0].x,now[1].y-now[0].y);if(d0>2&&d1>2){const b=map.getBoundingClientRect(),ax=(old[0][0]+old[1][0])/2-b.left,ay=(old[0][1]+old[1][1])/2-b.top;scale(d1/d0,[v.x+ax*u,v.y+ay*u]);cx-=dx*.5*u;cy-=dy*.5*u;refresh();}moved=true;}
+ else if(moved){cx-=dx*u;cy-=dy*u;refresh();}};
+map.onpointerup=e=>{if(!touches.has(e.pointerId))return;touches.delete(e.pointerId);if(!moved&&hit&&current)focusOn(hit);else remember();};
+map.onpointercancel=e=>{touches.delete(e.pointerId);moved=true;};
+map.addEventListener('wheel',e=>{
+ if(!current||!e.deltaY)return;e.preventDefault();
+ const b=map.getBoundingClientRect(),v=frame(),dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?b.height:1);
+ const factor=countrySelect?Math.exp(Math.max(-1.6,Math.min(1.6,-dy*(e.ctrlKey?.0068:.002)))):(dy<0?1.2:1/1.2);
+ zoomToward(factor,[v.x+(e.clientX-b.left)*v.w/v.screenWidth,v.y+(e.clientY-b.top)*v.h/v.screenHeight]);
+},{passive:false});
+function restore(state){const m=state?.modelContent,p=state?.privateContent;if(countrySelect){
+ const chosen=m?.atlas==='__BOOK_STATE__'?plans.find(p=>planKey(p)===m.realm):null;
+ filterCountry(chosen?.realm||(m?.atlas==='__BOOK_STATE__'&&m.kingdom));
+}setPlotVisibility(!plotControl||m?.atlas!=='__BOOK_STATE__'||p?.showPlots!==false);show(m?.atlas==='__BOOK_STATE__'?m.realm:'');if(current&&p&&[p.zoom,p.cx,p.cy].every(Number.isFinite)){zoom=Math.min(maxZoom(),Math.max(1,p.zoom));cx=p.cx;cy=p.cy;selection=entries().some(e=>e.key===m.place)?m.place:'';point.value=selection;refresh();}else if(current&&m?.place){const e=entries().find(e=>e.key===m.place);if(e){selection=e.key;point.value=e.key;[cx,cy]=e.xy;zoom=featureZoom(e);refresh();}}}
+new ResizeObserver(()=>refresh()).observe(map);restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',e=>{if('widgetState' in (e.detail?.globals||{}))restore(e.detail.globals.widgetState);});
+})();
+</script>

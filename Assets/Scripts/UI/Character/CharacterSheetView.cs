@@ -244,11 +244,7 @@ namespace WyrmTavern.UI
             MenuSkinDataSO skin, Action<RectTransform, Rect, string> drawSlotLabel,
             Action<CharacterEquipmentSlot, Image, EquipmentItemDetails> bindSlot = null)
         {
-            if (portrait)
-            {
-                var art = AddImage(RectAt("人物立绘", panel, new Rect(94, 4, 354, 511)), portrait, Color.white);
-                art.preserveAspect = true;
-            }
+            ModularCharacterPortrait.Create(panel, new Rect(94, 4, 354, 511), character, portrait);
 
             for (int i = 0; i < Slots.Length; i++)
             {

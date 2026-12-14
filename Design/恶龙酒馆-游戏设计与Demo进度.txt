@@ -251,5 +251,5 @@
   Design/crafting-quality.md  制作品质草案
   Art/FerryLanding/appraisal-appearances.md  鉴定、品相和鲜度
   Art/FerryLanding/art-direction.md  美术基准、布局、历次试验和图片索引
-  Art/FerryLanding/trade-ui/guest-stock.png  三格区交易实机参考
+  Art/美术废稿/物品与交易/06-交易界面/guest-stock.png  三格区交易实机参考
   Assets/Scenes/Boot.unity  正式运行入口

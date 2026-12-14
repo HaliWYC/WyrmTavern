@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>渡口酒馆 · 等距试走</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#211a1b;--ink:#eee1c9;--gold:#efbe75;--edge:#554037;--muted:#baa998}
+body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100dvh;min-height:370px;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,"PingFang SC",sans-serif}
+header,footer{background:#191416;padding:9px clamp(14px,3vw,56px)}
+header{border-bottom:1px solid var(--edge)}
+footer{border-top:1px solid var(--edge)}
+.row,.tools,.title,nav,.stats{display:flex;align-items:center;gap:8px}
+.row{max-width:1600px;margin:auto;justify-content:space-between;gap:14px}
+.title{gap:14px}
+svg{width:32px;height:32px;fill:none;stroke:var(--gold);stroke-width:1.5}
+h1{font:600 23px/1.5 "Songti SC",STSong,serif;letter-spacing:.12em;margin:0}
+small,#hint{color:var(--muted);font-size:13px}
+button,a{font:inherit;color:inherit;cursor:pointer;white-space:nowrap;text-decoration:none;background:#281f1f;border:1px solid var(--edge);padding:5px 12px;border-radius:4px}
+a{color:#d0bba2;border-color:transparent;background:none}
+button:hover,a:hover{color:#fff2cd;border-color:#ba905d}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #edc27c;outline-offset:2px}
+button[aria-pressed=true]{color:#ffe1ac;border-color:#b48754;background:#493427}
+button:disabled{opacity:.5;cursor:default}
+kbd{color:#c5b097;font:12px system-ui;display:inline-block;margin-left:6px}
+.tools button small{margin-right:6px;color:#c5b097}
+@media(max-width:1210px){
+  .party .title small,.party .tools button small{display:none}
+}
+main{position:relative;overflow:hidden;touch-action:none;background:radial-gradient(ellipse at 50% 50%,#332326 0%,#211a1b 65%,#1c1617)}
+canvas{position:absolute;display:block;image-rendering:pixelated;touch-action:none;user-select:none}
+#loading{position:absolute;inset:42% 10% auto;text-align:center;color:var(--gold);pointer-events:none}
+#hint{position:absolute;left:2%;bottom:12px;font-size:12px;pointer-events:none;text-shadow:0 1px 3px #171111}
+.stats{gap:16px;font-variant-numeric:tabular-nums}
+#facing{color:#a0ddc5;white-space:nowrap}
+#status{color:var(--gold);min-width:105px}
+#status:empty{display:none}
+@media(max-width:1000px){
+  #hint,.title small,kbd{display:none}
+  button,a{padding:5px 9px}
+  .stats{gap:8px}.row{gap:8px}
+}
+@media(max-width:980px){
+  #cycle:not([hidden]) ~ #cost{display:none}
+}
+@media(max-width:850px){
+  body{font-size:13px}
+  footer .row{flex-direction:column-reverse}
+  header,footer{padding:7px 9px}
+  .title,.tools,nav{gap:5px}
+  h1{font-size:19px}
+  svg{width:23px;height:23px}
+  nav small{display:none}
+  button,a{padding:6px 8px}
+  .stats{min-height:21px;justify-content:center}
+}
+@media(max-width:680px){
+  header .row{flex-wrap:wrap;justify-content:center;gap:5px}
+  .title small{display:inline}
+  .tools{flex-wrap:wrap;justify-content:center;gap:4px}
+  .tools button,.tools a{padding:5px}
+  #cost{display:none}
+  nav{justify-content:center;flex-wrap:wrap}
+  main canvas{outline:none}
+}
+@media(max-width:440px){
+  header .row{display:grid;grid-template-columns:repeat(6,auto);gap:4px}
+  .title{grid-column:1/5;grid-row:1}
+  .title small{display:none}
+  .tools{display:contents}
+  .tools a{grid-column:5/7;grid-row:1;text-align:right}
+}
+@media(max-width:720px){
+  .party header .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .party .title{grid-column:1/3;grid-row:1}
+  .party .tools{display:contents}
+  .party .tools a{grid-column:3/5;grid-row:1;text-align:right}
+  .party .tools button{padding:5px 0}
+}
+@media(min-width:430px) and (max-width:720px){
+  .party .tools button small{display:inline}
+}
+</style>
+</head>
+<body>
+<header><div class="row">
+<div class="title"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 12 16 4 30 12 16 20Z M2 12v7l14 8 14-8v-7 M16 20v7 M9 8l14 8 M9 16l14-8"/></svg><h1>渡口酒馆</h1><small>一楼 · 等距试走</small></div>
+<div class="tools">
+<button id="vest" aria-pressed="false" aria-keyshortcuts="V">试穿<kbd>V</kbd></button>
+<button id="hair" aria-pressed="false" aria-keyshortcuts="H">头发<kbd>H</kbd></button>
+<button id="beard" hidden aria-keyshortcuts="J">胡须</button>
+<button id="restore" hidden aria-keyshortcuts="K" title="恢复当前角色的发型、胡须和衣装">原装<kbd>K</kbd></button>
+<button id="axes" aria-pressed="false" aria-keyshortcuts="B" title="停步后切换，亮起时只能沿四条格轴行走">仅四向<kbd>B</kbd></button>
+<button id="grid" aria-pressed="false" aria-keyshortcuts="G">战斗格<kbd>G</kbd></button>
+<button id="tables" aria-pressed="true" aria-keyshortcuts="T">桌椅<kbd>T</kbd></button>
+<button id="reset" aria-keyshortcuts="R">归位<kbd>R</kbd></button>
+<a href="arthur.html">亚瑟对比 ↗</a>
+</div>
+</div></header>
+<main><canvas width="1280" height="800" aria-label="等距大厅。点击地面或按 WASD 移动，滚轮缩放，拖动画面。"></canvas>
+<div id="loading" role="status">正在铺设大厅…</div>
+<div id="hint">点地面或 WASD 移动　·　组合键斜走　·　滚轮缩放　·　拖动查看</div></main>
+<footer><div class="row">
+<nav aria-label="走到指定地点"><small>走到</small>
+<button data-place="bar">柜台</button><button data-place="kitchen">厨房</button><button data-place="store">仓库</button><button data-place="stairs">楼梯</button><button data-place="gate">正门</button></nav>
+<div class="stats"><button id="cycle" hidden aria-keyshortcuts="P" title="停步后切换亚瑟、猎人和守卫">换人<kbd>P</kbd></button><span id="facing"></span><span id="status" role="status"></span><small id="cost">直行 1 点 · 斜行 1.5 点</small></div>
+</div></footer>
+<script src="layout.js"></script>
+<script src="idle.js"></script>
+<script src="arthur-study.js"></script>
+<script src="hall.js"></script>
+</body></html>

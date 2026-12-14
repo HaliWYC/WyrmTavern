@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8aa60095accf4225a0b3985015d843dc, type: 3}
+  m_Name: HumanRealmsMap
+  m_EditorClassIdentifier: 
+  baseMap: {fileID: 2800000, guid: da3ee8733d5c4ca0bd108eaaaeb6f3d1, type: 3}
+  symbols: {fileID: 2800000, guid: 4211cb9a045f45e2820a305e7b4af739, type: 3}
+  placeIcons: {fileID: 2800000, guid: adf1ac356bfc52c380537c079634461b, type: 3}
+  placeIconIndex: {fileID: 4900000, guid: 65b4bfb12074548b8fd6f6f95eebd399, type: 3}
+  atlas: {fileID: 4900000, guid: 7e0600b4402b435d9a34eb850714de5f, type: 3}
+  overviewBorders: {fileID: 2800000, guid: e3ab5afeb401405e9e4a313640f52f70, type: 3}
+  flagImprints: {fileID: 2800000, guid: 8b296bcf06a6454fbb33955f261222b8, type: 3}
+  territories: {fileID: 2800000, guid: ecfa9a905ca74efd8f772e358532f6ff, type: 3}
+  terrainSymbols: {fileID: 2800000, guid: 5e1f9504076c52c6ad5152eb45380f9f, type: 3}
+  terrainPaper: {fileID: 2800000, guid: 241ae2a92978580fb1983a05ab379b02, type: 3}
+  terrainDetail: {fileID: 4900000, guid: b242e88f424d5942986780009eac6131, type: 3}
+  forestPages:
+  - {fileID: 2800000, guid: 67818bbebbfbba53f96ab03889fc2a36, type: 3}
+  - {fileID: 2800000, guid: 397acc6008c3957eef3eba6a6b9825fd, type: 3}
+  buildingRoofs: {fileID: 2800000, guid: 82453a03b08ebae11f128494bfde2be6, type: 3}
+  streetPaper: {fileID: 2800000, guid: ad50b079c76d001eec5aa40d99d1bb26, type: 3}

@@ -1,0 +1,163 @@
+{
+  "columns": 8,
+  "rows": 5,
+  "cellSize": 128,
+  "entries": [
+    {
+      "id": "nvp-central-c1",
+      "cell": 0
+    },
+    {
+      "id": "nvp-central-c2",
+      "cell": 1
+    },
+    {
+      "id": "nvp-central-c3",
+      "cell": 2
+    },
+    {
+      "id": "nvp-central-c4",
+      "cell": 3
+    },
+    {
+      "id": "nvp-crown-c1",
+      "cell": 4
+    },
+    {
+      "id": "nvp-crown-c2",
+      "cell": 5
+    },
+    {
+      "id": "nvp-crown-c3",
+      "cell": 6
+    },
+    {
+      "id": "nvp-crown-sanctuary",
+      "cell": 7
+    },
+    {
+      "id": "nvp-crags-c1",
+      "cell": 8
+    },
+    {
+      "id": "nvp-crags-c2",
+      "cell": 9
+    },
+    {
+      "id": "nvp-crags-c3",
+      "cell": 10
+    },
+    {
+      "id": "nvp-crags-sanctuary",
+      "cell": 11
+    },
+    {
+      "id": "nvp-gorge-c1",
+      "cell": 12
+    },
+    {
+      "id": "nvp-gorge-c2",
+      "cell": 13
+    },
+    {
+      "id": "nvp-gorge-c3",
+      "cell": 14
+    },
+    {
+      "id": "nvp-gorge-sanctuary",
+      "cell": 15
+    },
+    {
+      "id": "nvp-tide-c1",
+      "cell": 16
+    },
+    {
+      "id": "nvp-tide-c2",
+      "cell": 17
+    },
+    {
+      "id": "nvp-tide-c3",
+      "cell": 18
+    },
+    {
+      "id": "nvp-tide-c4",
+      "cell": 19
+    },
+    {
+      "id": "nvp-tide-sanctuary",
+      "cell": 20
+    },
+    {
+      "id": "nvp-isles-c1",
+      "cell": 21
+    },
+    {
+      "id": "nvp-isles-c2",
+      "cell": 22
+    },
+    {
+      "id": "nvp-isles-c3",
+      "cell": 23
+    },
+    {
+      "id": "nvp-isles-c4",
+      "cell": 24
+    },
+    {
+      "id": "nvp-isles-sanctuary",
+      "cell": 25
+    },
+    {
+      "id": "nvp-mesa-c1",
+      "cell": 26
+    },
+    {
+      "id": "nvp-mesa-c2",
+      "cell": 27
+    },
+    {
+      "id": "nvp-mesa-c3",
+      "cell": 28
+    },
+    {
+      "id": "nvp-mesa-sanctuary",
+      "cell": 29
+    },
+    {
+      "id": "nvp-lakes-c1",
+      "cell": 30
+    },
+    {
+      "id": "nvp-lakes-c2",
+      "cell": 31
+    },
+    {
+      "id": "nvp-lakes-c3",
+      "cell": 32
+    },
+    {
+      "id": "nvp-lakes-c4",
+      "cell": 33
+    },
+    {
+      "id": "nvp-lakes-sanctuary",
+      "cell": 34
+    },
+    {
+      "id": "nvp-green-c1",
+      "cell": 35
+    },
+    {
+      "id": "nvp-green-c2",
+      "cell": 36
+    },
+    {
+      "id": "nvp-green-c3",
+      "cell": 37
+    },
+    {
+      "id": "nvp-green-sanctuary",
+      "cell": 38
+    }
+  ]
+}

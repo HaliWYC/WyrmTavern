@@ -5,6 +5,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using WyrmTavern.Items;
+using WyrmTavern.Character.Appearance;
+using WyrmTavern.Characters;
 using WyrmTavern.Player;
 using WyrmTavern.Transition;
 using WyrmTavern.UI;
@@ -15,6 +17,7 @@ namespace WyrmTavern.FerryLanding
     public sealed class EntranceTradeView : MonoBehaviour
     {
         [SerializeField] private TextAsset composition;
+        [SerializeField] private CharacterDefinitionDataSO guestDefinition;
         [SerializeField] private ItemDefinitionDataSO[] itemDefinitions;
         [SerializeField] private Texture2D[] artwork;
         [SerializeField] private Rect counterBounds;
@@ -33,6 +36,8 @@ namespace WyrmTavern.FerryLanding
         private Rect guestBounds;
         private float foregroundTop = float.PositiveInfinity;
         private RawImage streetDoor, guest;
+        private ModularCharacterPortrait guestPortrait;
+        public CharacterDetails GuestCharacter { get; private set; }
         private Rect staffExitHit;
         private Vector2[] staffExitPolygon;
         private RawImage[] wares;
@@ -57,10 +62,12 @@ namespace WyrmTavern.FerryLanding
 
         public void SetPlayer(PlayerMovement hallPlayer) => player = hallPlayer;
 
-        public void Configure(TextAsset layout, Texture2D[] images, Rect hit, Transform owner, ItemDefinitionDataSO[] definitions = null)
+        public void Configure(TextAsset layout, Texture2D[] images, Rect hit, Transform owner, ItemDefinitionDataSO[] definitions = null,
+            CharacterDefinitionDataSO guest = null)
         {
             composition = layout;
             itemDefinitions = definitions;
+            guestDefinition = guest;
             artwork = images;
             counterBounds = hit;
             counterLayer = owner;
@@ -119,6 +126,14 @@ namespace WyrmTavern.FerryLanding
                 {
                     guest = image;
                     guestBounds = layer.Bounds;
+                    if (guestDefinition)
+                    {
+                        GuestCharacter = guestDefinition.CreateCharacter();
+                        guestPortrait = ModularCharacterPortrait.CreateForGuest(guest, GuestCharacter);
+                        float width = GuestAspect * guestBounds.height;
+                        guestBounds = new Rect(guestBounds.center.x - width * .5f, guestBounds.y, width, guestBounds.height);
+                        Place(guest, guestBounds);
+                    }
                 }
                 if (layer.id == "counter" || layer.id == "guest-worktop")
                     foregroundTop = Mathf.Min(foregroundTop, layer.y);
@@ -215,13 +230,17 @@ namespace WyrmTavern.FerryLanding
             for (int i = 0; i < wares.Length; i++) PositionItem(i);
         }
 
+        private float GuestAspect => guestPortrait && guestPortrait.ShowsFigure
+            ? guestPortrait.FullAspect
+            : (float)guest.texture.width / guest.texture.height;
+
         private void StartArrival()
         {
             if (!guest || IsServingGuest) return;
             guestPhase = plan.arrival == null ? GuestPhase.AtCounter : GuestPhase.Entering;
             HoldGuestClock();
             motionBegan = Time.unscaledTime;
-            guest.enabled = true;
+            guest.gameObject.SetActive(true);
             transactionStatus = null;
             settledGold = null;
             ledger?.Open();
@@ -262,7 +281,14 @@ namespace WyrmTavern.FerryLanding
             float rise = 1.1f * Mathf.Sin(Mathf.PI * progress) * step * step;
             float towardCounter = entering ? eased : 1f - eased;
             float height = Mathf.Lerp(toHall ? a.endHeight : a.startHeight, a.endHeight, towardCounter) + rise;
-            float width = height * guest.texture.width / guest.texture.height;
+            if (guestPortrait)
+            {
+                bool walking = progress > 0 && progress < 1;
+                var facing = entering ? CharacterIdleFacing.Down : toHall ? CharacterIdleFacing.Left : CharacterIdleFacing.Up;
+                int frameIndex = walking ? guestPortrait.WalkFrameAt(facing, elapsed - (entering ? a.hold : 0f)) : 0;
+                guestPortrait.SetPose(facing, frameIndex, walking);
+            }
+            float width = height * GuestAspect;
             float footX = Mathf.Lerp(toHall ? -width * .5f : a.startFootX, a.endFootX, towardCounter);
             float footY = Mathf.Lerp(toHall ? a.endFootY : a.startFootY, a.endFootY, towardCounter);
             guestBounds = new Rect(footX - width * .5f, footY - height, width, height);
@@ -282,7 +308,7 @@ namespace WyrmTavern.FerryLanding
         {
             if (guestPhase != GuestPhase.LeavingForHall && guestPhase != GuestPhase.LeavingForStreet) return;
             guestPhase = GuestPhase.Empty;
-            guest.enabled = false;
+            guest.gameObject.SetActive(false);
             if (streetDoor) streetDoor.enabled = false;
             guestTimePause?.Dispose();
             guestTimePause = null;
@@ -463,7 +489,7 @@ namespace WyrmTavern.FerryLanding
                 else StartArrival();
                 return;
             }
-            if (guest && guest.enabled && point.y < foregroundTop && guestBounds.Contains(point))
+            if (guest && guest.gameObject.activeSelf && point.y < foregroundTop && guestBounds.Contains(point))
             {
                 if (ledger != null && !ledger.IsOpen) ledger.Open();
                 return;

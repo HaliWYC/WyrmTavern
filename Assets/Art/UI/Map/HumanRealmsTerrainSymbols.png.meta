@@ -1,0 +1,756 @@
+fileFormatVersion: 2
+guid: 5e1f9504076c52c6ad5152eb45380f9f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 326528335487935982
+    second: snowSpire
+  - first:
+      213: 1070379206722372866
+    second: snowMassif
+  - first:
+      213: 378869892765083058
+    second: snowShelf
+  - first:
+      213: 516347369312834930
+    second: snowRocks
+  - first:
+      213: 898037242605057312
+    second: granite
+  - first:
+      213: 1115974587590776196
+    second: crag
+  - first:
+      213: 1085125622011299125
+    second: mesa
+  - first:
+      213: 84071186906465630
+    second: foothill
+  - first:
+      213: 1041322442914596351
+    second: dunes
+  - first:
+      213: 976501260903056685
+    second: fir
+  - first:
+      213: 940245402255169010
+    second: pines
+  - first:
+      213: 983721489738069306
+    second: snowFir
+  - first:
+      213: 1010850059538404777
+    second: frostWood
+  - first:
+      213: 640835535867499825
+    second: oak
+  - first:
+      213: 559675466479994190
+    second: grove
+  - first:
+      213: 478092496362194312
+    second: willow
+  - first:
+      213: 596162046450812379
+    second: reeds
+  - first:
+      213: 111311026951623951
+    second: cypress
+  - first:
+      213: 800244238435669432
+    second: palm
+  - first:
+      213: 291253685518218574
+    second: breakers
+  - first:
+      213: 690411931201131804
+    second: floes
+  - first:
+      213: 295908951611233556
+    second: shoal
+  - first:
+      213: 210271205912335857
+    second: stacks
+  - first:
+      213: 621124358430639549
+    second: spring
+  - first:
+      213: 170380860521686470
+    second: riffle
+  - first:
+      213: 488277169945908700
+    second: field
+  - first:
+      213: 809328848891610380
+    second: pasture
+  - first:
+      213: 946024642400830904
+    second: heather
+  - first:
+      213: 759150362744010151
+    second: post
+  - first:
+      213: 1116243073868940564
+    second: cairn
+  - first:
+      213: 939034168439907652
+    second: lantern
+  - first:
+      213: 193558209941149038
+    second: steps
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+    overridden: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: snowSpire
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 4880fca85dba5ee69df9cfeddfc26303
+      internalID: 326528335487935982
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: snowMassif
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: edac037a7a6c502499bd79e87480bfce
+      internalID: 1070379206722372866
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: snowShelf
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 5420428fe5a65b2996e6465a7c54ba14
+      internalID: 378869892765083058
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: snowRocks
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 72a6f3258995572897ffcf4f935ff167
+      internalID: 516347369312834930
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: granite
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: c76781d388bb5202a37404e7c1e5cd29
+      internalID: 898037242605057312
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: crag
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: f7cbcf987b61584799625357e034cb1e
+      internalID: 1115974587590776196
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: mesa
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: f0f240104a885357a7cfeb91b1e8561f
+      internalID: 1085125622011299125
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: foothill
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 12aae4c8f67c55ebb5367aa659bbe585
+      internalID: 84071186906465630
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: dunes
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: e73853ea29105ff1b3c6060978d015dc
+      internalID: 1041322442914596351
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: fir
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: d8d3ab91ad9052d1b6e68567c8f8890f
+      internalID: 976501260903056685
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: pines
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: d0c6c36331d15f29ad2ef99aad2b0155
+      internalID: 940245402255169010
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: snowFir
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: da6e17ba1c1753aaa5d9e79d93a5472c
+      internalID: 983721489738069306
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: frostWood
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: e0742c5fff815a9d8ecd7a85c7ae6496
+      internalID: 1010850059538404777
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: oak
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 8e4b4864ad455311b6107807d5bfda86
+      internalID: 640835535867499825
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: grove
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 7c45ddf190a854e18fabe446b046156f
+      internalID: 559675466479994190
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: willow
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 6a28697a772c5882a09d9fb7b9304ca2
+      internalID: 478092496362194312
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: reeds
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 845fe38ff4545dbeb21fd78abc73a2f1
+      internalID: 596162046450812379
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: cypress
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 18b74ca0d09150f9b6d67026d4f2a74f
+      internalID: 111311026951623951
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: palm
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: b1b09e51d82d5b8196b0dc1d2997aaa9
+      internalID: 800244238435669432
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: breakers
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 40abdaf10d6354e79fc0642a5ca206bc
+      internalID: 291253685518218574
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: floes
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 994d5fe53ef551c39fa145b3c08179f6
+      internalID: 690411931201131804
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: shoal
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 41b479faaa555145924fbb4b9705a6e6
+      internalID: 295908951611233556
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: stacks
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 2eb088c36e5d5f17a08cf21cde38d036
+      internalID: 210271205912335857
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: spring
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 89ead502999c5bde8a223f70f7e6a1d6
+      internalID: 621124358430639549
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: riffle
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 25d507d6beba5c64af1431882943fa91
+      internalID: 170380860521686470
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: field
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 6c6b57fc28f15dca9ae97b0473a3a554
+      internalID: 488277169945908700
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: pasture
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: b3b504cd0a9050c49cc669ee1a620d4a
+      internalID: 809328848891610380
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: heather
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: d20f466671145b8d9810ce51f1a6ffab
+      internalID: 946024642400830904
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: post
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: a890b3b967735a7ebdc09f6e7d0f44f0
+      internalID: 759150362744010151
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: cairn
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: f7db1295cf2c5143820e22e0a3c75ba5
+      internalID: 1116243073868940564
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: lantern
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: d081e99d9d0a544a824cdf0093db62a2
+      internalID: 939034168439907652
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    - serializedVersion: 2
+      name: steps
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      spriteID: 2afa82a9ae7156ee9e4a0868e84e8c84
+      internalID: 193558209941149038
+      outline: []
+      physicsShape: []
+      vertices: []
+      indices:
+    outline: []
+    physicsShape: []
+    nameFileIdTable:
+      snowSpire: 326528335487935982
+      snowMassif: 1070379206722372866
+      snowShelf: 378869892765083058
+      snowRocks: 516347369312834930
+      granite: 898037242605057312
+      crag: 1115974587590776196
+      mesa: 1085125622011299125
+      foothill: 84071186906465630
+      dunes: 1041322442914596351
+      fir: 976501260903056685
+      pines: 940245402255169010
+      snowFir: 983721489738069306
+      frostWood: 1010850059538404777
+      oak: 640835535867499825
+      grove: 559675466479994190
+      willow: 478092496362194312
+      reeds: 596162046450812379
+      cypress: 111311026951623951
+      palm: 800244238435669432
+      breakers: 291253685518218574
+      floes: 690411931201131804
+      shoal: 295908951611233556
+      stacks: 210271205912335857
+      spring: 621124358430639549
+      riffle: 170380860521686470
+      field: 488277169945908700
+      pasture: 809328848891610380
+      heather: 946024642400830904
+      post: 759150362744010151
+      cairn: 1116243073868940564
+      lantern: 939034168439907652
+      steps: 193558209941149038
+  userData:
+  assetBundleName:
+  assetBundleVariant:

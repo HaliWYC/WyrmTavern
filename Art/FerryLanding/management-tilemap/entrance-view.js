@@ -26,7 +26,7 @@
       alt:'工匠站在柜前，身后是街门。老板左手边的员工门通向大厅，右手边的柜台贴墙。', width:1536, height:864
     },
     previous: {
-      src:'management.png', alt:'早期大厅布局，柜台在右下方。', width:1152, height:768
+      src:'../../美术废稿/酒馆与柜台/08-右侧入口/management.png', alt:'早期大厅布局，柜台在右下方。', width:1152, height:768
     }
   };
   const presets = [
@@ -46,7 +46,7 @@
     const hall = view === 'inward';
     const atCounter = view === 'counter';
     const frame = frames[view] || {
-      src:'entrance-view.png', alt:$('map-desc').textContent, width:plan?.width || 1152, height:plan?.height || 888
+      src:'entrance-view.png', alt:$('map-desc').textContent, width:plan?.width || 1152, height:plan?.height || 1152
     };
     if (room.getAttribute('src') !== frame.src) room.src = frame.src;
     room.width = frame.width; room.height = frame.height; room.alt = frame.alt;
@@ -81,8 +81,12 @@
   function adjustSprite(node,model) {
     const image = art.get(model.tile);
     // Unity bottom-centres each full sprite on this layout coordinate.
-    node.setAttribute('x',Math.floor(model.x - image.naturalWidth / 2 + .5));
-    node.setAttribute('y',model.y - image.naturalHeight);
+    const width=model.width || image.naturalWidth, height=model.height || image.naturalHeight;
+    node.setAttribute('x',Math.floor(model.x - width / 2 + .5));
+    node.setAttribute('y',model.y - height);
+    node.setAttribute('width',width);
+    node.setAttribute('height',height);
+    node.setAttribute('preserveAspectRatio','none');
   }
   function sprite(group,model) {
     const image = art.get(model.tile);
@@ -115,7 +119,7 @@
       const title = svg(node,'title',{}); title.textContent = model.label;
       function move(x,y) {
         const image = art.get(model.tile);
-        model.y = Math.round(Math.max(280+image.naturalHeight,Math.min(780,y)));
+        model.y = Math.round(Math.max(280+image.naturalHeight,Math.min(plan.height-84,y)));
         // Keep a two-cell turning space at the counter end; farther into the hall, only the entry aisle is reserved.
         const counter = plan.counterHitRect;
         const overlapsTurn = model.y > counter.y - 2*plan.cellHeight &&
@@ -362,7 +366,13 @@
 
   async function initialize() {
     show(activeView());
-    plan = await loadPlan(planPath,globalThis.entranceViewLayout);
+    // Furniture presets use native sprite pixels. Convert the shared layout once at the boundary.
+    plan = structuredClone(await loadPlan(planPath,globalThis.entranceViewLayout));
+    const ratio=plan.artworkScale || 1;
+    for(const box of [plan,plan.counterHitRect,...plan.layers.flatMap(l=>l.tiles)]) {
+      for(const key of ['x','y','width','height','cellWidth','cellHeight'])
+        if(key in box)box[key]/=ratio;
+    }
     const names = new Set(plan.layers.flatMap(layer => layer.tiles.map(item => item.tile)));
     for (const [tile] of presets) names.add(tile);
     for (const {on,off} of Object.values(hallDoors)) { names.add(on); names.add(off); }

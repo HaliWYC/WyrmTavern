@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>亚瑟 · 三渲二试样 | 恶龙酒馆</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#efc483;--bone:#f6e7ce;--muted:#c2ad93;--border:#74563e}
+body{margin:0;background:#1e181b;color:var(--bone);font:15px/1.5 system-ui,"PingFang SC",sans-serif}
+main{max-width:1168px;padding:22px 24px;margin:auto}
+header,footer,.brand,.actions,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{margin-bottom:17px}
+.brand svg{width:42px;height:48px;stroke:var(--gold);fill:none;stroke-width:1.65}
+.brand small{color:var(--gold);letter-spacing:.2em;font-size:12px}
+h1,h2,h3,figure{margin:0}
+h1,h2,h3{font-family:"Songti SC",STSong,serif;letter-spacing:.08em}
+h1{font-size:28px}
+h2{font-size:20px;color:var(--gold)}
+h3{font-size:21px;color:#381f1e}
+.actions{gap:7px;justify-content:flex-start}
+button{font:inherit;color:inherit;padding:7px 14px;background:#302422;border:1px solid var(--border);border-radius:4px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#513828;color:#ffe0a7;border-color:#bc935c}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{cursor:wait;opacity:.6}
+#play,#run{min-width:96px}
+#message{margin:2em 0;color:var(--gold)}
+#study{background:#2c2020;border:1px solid #604936;overflow:hidden;border-radius:6px}
+#comparison{display:grid;grid-template-columns:1fr 1fr 432px;align-items:stretch;color:#482d20;
+ background:linear-gradient(#dfc19a,#f5e2bf 65%,#e2c497);border-block:4px double #745137}
+figure{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;gap:5px;padding-bottom:16px}
+figure+figure{border-left:1px solid #71482940}
+figcaption{text-align:center;font-size:14px;color:#714b35}
+canvas{display:block;image-rendering:pixelated;max-width:100%;height:auto}
+#tavern{padding:20px 12px 16px;background:#68461e0d;overflow:hidden}
+/* On narrow screens crop the side walls so the sprites stay at 84 × 108. */
+#tavern canvas{width:384px;max-width:none;outline:1px solid #67442e;outline-offset:3px;box-shadow:0 2px 14px #4e271d50}
+#tavern figcaption{margin:17px 0 0}
+#tavern .places{display:grid;grid-template-columns:134px 134px;text-align:center;margin-top:4px;font-size:14px;color:#69452d}
+.gallery{padding:16px 22px 18px}
+.row{color:var(--muted);font-size:14px}
+#label{color:var(--gold);font-variant-numeric:tabular-nums}
+#strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:10px;gap:3px}
+#strip button{padding:0 0 6px;border:1px solid transparent;background:transparent;color:#d9c7ae;font-size:14px}
+#strip button:hover,#strip button[aria-pressed=true]{border-color:#98704d;background:#45312b;color:#f9d392}
+#strip canvas{margin:auto}
+footer{color:var(--muted);font-size:14px;margin-top:14px}
+footer a{color:var(--gold);text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:1155px){
+  #comparison{grid-template-columns:1fr 1fr 408px}
+  main{padding-inline:15px}
+  .large{width:224px}
+  #tavern{padding-block:10px 16px}
+  #tavern canvas{height:242px;object-fit:cover;object-position:center bottom}
+  #tavern figcaption{margin-top:3px}
+}
+@media(max-width:900px){
+  h1{font-size:23px}
+  .actions button{padding:6px 10px}
+  #comparison{grid-template-columns:1fr 1fr}
+  #tavern{grid-column:1/-1;border:0;border-top:1px solid #71482940;padding:18px 10px}
+  #tavern canvas{height:auto}
+  #tavern figcaption{margin-top:5px}
+  #strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  main{padding:14px 10px}
+  .gallery{padding:12px 8px}
+  .actions{gap:4px;display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+  .actions button{font-size:13px;min-width:0;padding:7px 1px;margin:0}
+  h2,h3{font-size:18px}
+  #play,#run{min-width:0}
+  .row{gap:4px}
+}
+#comparison[hidden]{display:none}
+#party:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:linear-gradient(#dfc19a,#f5e2bf 65%,#e2c497);border-block:4px double #745137}
+#party button{background:transparent;border:0;border-radius:0;padding:0 0 14px;min-width:0;color:#482d20;font:600 20px "Songti SC",STSong,serif}
+#party button+button{border-left:1px solid #71482940}
+#party canvas{margin:0 auto 4px}
+#party button[aria-pressed=true]{box-shadow:inset 0 -4px #904520;background:#92542212}
+#party button:hover{background:#fff5ca26}
+#party button:focus-visible{outline-offset:-4px;outline-color:#904520}
+@media(max-width:520px){#party button{font-size:17px}.team .actions{grid-template-columns:repeat(3,1fr)}}
+#wardrobe:not([hidden]){display:flex;align-items:center;gap:8px;padding:10px 16px;flex-wrap:wrap}
+#wardrobe small,#wardrobe kbd{font:13px system-ui;color:var(--muted)}
+#wardrobe kbd{padding-left:8px}
+#wardrobe small{padding-right:8px}
+#wardrobe button{padding:6px 12px}
+#picked{display:flex;align-items:center;gap:16px;margin-right:auto;color:var(--gold)}
+#hall{color:var(--gold);text-decoration:none}
+#wardrobe #hall{font-size:14px;color:var(--bone);border-left:1px solid var(--border);padding-left:16px}
+#hall:hover{color:#ffe0a7;text-decoration:underline}
+#party button span{display:block;margin-inline:3px}
+@media(max-width:800px){
+  #wardrobe:not([hidden]){display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:9px}
+  #picked{grid-column:1/-1;justify-content:space-between;margin-right:0;font-size:14px}
+  #wardrobe #hall{border:0;padding:0}
+  #wardrobe button{padding:6px 0}
+  #wardrobe kbd{display:none}
+}
+@media(max-width:465px){
+  #wardrobe small{display:none}
+  footer{font-size:13px;gap:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 37 7v14q0 13-17 22Q3 34 3 21V7Z M20 7 32 11v11q0 8-12 16Q8 30 8 22V11Z"/><path d="m12 16 8 5 8-5-4 8-4 5-4-5Z M20 11l2 3-2 3-2-3Z"/></svg>
+    <div><small>恶龙酒馆　/　渡口</small><h1>亚瑟 · 三渲二试样</h1></div>
+  </div>
+  <div class="actions">
+    <button id="idle" disabled>站定</button>
+    <button id="play" disabled>播放步行</button>
+    <button id="run" disabled>播放奔跑</button>
+    <button id="prev" disabled>上一帧</button>
+    <button id="next" disabled>下一帧</button>
+    <button id="vest" disabled aria-pressed="true" aria-keyshortcuts="V">衣装</button>
+    <button id="hair" disabled aria-pressed="true" aria-keyshortcuts="H">头发</button>
+    <button id="axis" disabled aria-pressed="false">中轴线</button>
+  </div>
+</header>
+<p id="message" role="status">正在读取图集…</p>
+<section id="study" hidden>
+  <div id="wardrobe" hidden role="group" aria-label="试装">
+    <span id="picked"><span id="lookName"></span></span>
+    <button id="beard" aria-keyshortcuts="J">胡须</button>
+    <button id="restore" aria-keyshortcuts="K" title="恢复当前人物的初始搭配">还原<kbd>K</kbd></button>
+  </div>
+  <div id="party" hidden role="group" aria-label="选择下方八向图要展示的角色"></div>
+  <div id="comparison">
+    <figure>
+      <canvas id="original" class="large" width="336" height="432" aria-label="原版亚瑟"></canvas>
+      <figcaption><h3 id="leftTitle">2D 原版</h3><span id="leftNote">分层像素绘制</span></figcaption>
+    </figure>
+    <figure>
+      <canvas id="rendered" class="large" width="336" height="432" aria-label="三渲二亚瑟"></canvas>
+      <figcaption><h3 id="rightTitle">3D 渲染试样</h3><span id="rightNote">Blender 等距视角</span></figcaption>
+    </figure>
+    <figure id="tavern">
+      <canvas id="room" width="384" height="322" aria-label="两版亚瑟站在渡口酒馆中央的地毯上"></canvas>
+      <div class="places"><span id="leftName">2D 原版</span><span id="rightName">3D 试样</span></div>
+      <figcaption><h3>渡口酒馆</h3>场景显示尺寸 · 84 × 108 像素</figcaption>
+    </figure>
+  </div>
+  <div class="gallery">
+    <div class="row"><h2>三渲二 · 八向对照</h2><span id="label"></span></div>
+    <div id="strip" role="group" aria-label="选择朝向"></div>
+  </div>
+</section>
+<footer><a id="alternate" href="trio.html">三人同屏对照 ↗</a><a id="fitLink" href="fitting.html">亚瑟试装 ↗</a><span>点选下方角色切换朝向。按住 Shift 比较走跑，暂停后可逐帧查看。</span><a id="hall" href="index.html?arthur=3d">进入渡口酒馆 · 按住 Shift 奔跑 ↗</a></footer>
+</main>
+<script src="layout.js"></script>
+<script src="idle.js"></script>
+<script src="arthur-study.js"></script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const path='../../../../Assets/Art/FerryTavern/';
+const labels=['左下','左上','右上','右下','正面','向左','背面','向右'];
+const art={},strip=[],room=byId('room');
+const backdrop=document.createElement('canvas');
+backdrop.width=room.width; backdrop.height=room.height;
+const walkCount=arthurStudy.walkFrames;
+const mode=new URLSearchParams(location.search);
+const fitting=mode.get('fitting')==='1';
+const team=fitting||mode.get('party')==='1';
+const people=['亚瑟','猎人','守卫'];
+const panels=[];
+function preset(index){
+  return fitting?{...arthurStudy.original(0),vest:index+1}:arthurStudy.original(index);
+}
+const looks=people.map((_,index)=>preset(index));
+let selected=fitting?1:0,refreshWardrobe;
+let row=0,frame=0,timer=null,axis=false,vest=true,hair=true;
+let running=false,walkFrame=0;
+const breath=idleEyes(redraw);
+async function load(name,url=path+'Isometric/'+name+'.png'){
+  const img=new Image();
+  img.src=url;
+  try{await img.decode()}catch{throw new Error('未能读取 '+url.split('/').pop()+'，请核对本地图集。')}
+  art[name]=img;
+}
+// Recreate the same floor, rug and counter as hall.js, clipped to the centre of the hall.
+function paintRoom(map){
+  const g=backdrop.getContext('2d');
+  g.imageSmoothingEnabled=false;
+  g.translate(-448,-190);
+  g.drawImage(art.foundation,0,0);
+  map.stones.forEach((stone,index)=>{
+    const i=index%map.stoneCols,j=Math.floor(index/map.stoneCols);
+    g.drawImage(art['stone'+stone],570+(i-j)*20,144+(i+j)*10);
+  });
+  for(const name of ['carpets','light','walls0'])g.drawImage(art[name],0,0);
+  for(const {name,u,v} of map.props){
+    const x=Math.round(590+(u-v)*50)-200,y=Math.round(144+(u+v)*25)-245;
+    g.drawImage(art['shadow-'+name],x,y);
+    g.drawImage(art[name],x,y);
+  }
+}
+function layers(g,pose,direction,scale,x,y){
+  const idle=breath.columnFor(direction);
+  const original=frame?arthurStudy.originalWalkColumn(frame):idle;
+  const column=arthurStudy.column(pose.step,idle,pose.run);
+  for(const img of pose.images){
+    const col=pose.original?(img===art['arthur-body']?original:wardrobeColumn(original)):column;
+    g.drawImage(img,col*112,direction*144,112,144,x-56*scale,y-132*scale,112*scale,144*scale);
+  }
+}
+function samplePose(look,run=running,step=frame){
+  return {images:arthurStudy.layers(art,look,run),run,step};
+}
+function portrait(canvas,pose,direction,scale){
+  const g=canvas.getContext('2d'),x=canvas.width/2,y=canvas.height-12*scale;
+  g.imageSmoothingEnabled=false;
+  g.clearRect(0,0,canvas.width,canvas.height);
+  for(const [w,h,color] of [[28,7,'#33111a22'],[20,5,'#33111a33']]){
+    g.beginPath();g.ellipse(x,y,w*scale,h*scale,0,0,Math.PI*2);
+    g.fillStyle=color;g.fill();
+  }
+  layers(g,pose,direction,scale,x,y);
+  if(axis&&scale>1){
+    g.fillStyle='#175453ac';
+    for(let i=8;i<y;i+=10)g.fillRect(x-1,i,2,6);
+    g.fillRect(x-10,y-1,20,2);g.fillRect(x-1,y-6,2,12);
+  }
+}
+function drawPair(){
+  // The 2D baseline has no run. Compare both actual 3D gaits when running.
+  const look={person:0,vest:Number(vest),hair:Number(hair),beard:0};
+  const left=running?samplePose(look,false,walkFrame):
+    {original:true,images:[art['arthur-body'],vest&&art['arthur-outfit'],hair&&art['arthur-hair']].filter(Boolean)};
+  const sample=samplePose(look);
+  portrait(byId('original'),left,row,3);
+  portrait(byId('rendered'),sample,row,3);
+  const g=room.getContext('2d');
+  g.imageSmoothingEnabled=false;
+  g.drawImage(backdrop,0,0);
+  for(const [x,pose] of [[125,left],[259,sample]]){
+    g.drawImage(art.shadow,x-32,254-78);
+    layers(g,pose,row,.75,x,254);
+  }
+  return sample;
+}
+function panelName(index){
+  return fitting?arthurStudy.slots.vest.labels[looks[index].vest]:people[index];
+}
+function drawParty(){
+  for(const {canvas,index} of panels)portrait(canvas,samplePose(looks[index]),row,3);
+  return samplePose(looks[selected]);
+}
+function updateParty(){
+  for(const {button,caption,index} of panels){
+    button.setAttribute('aria-pressed',String(index===selected));
+    caption.textContent=panelName(index);
+  }
+  byId('lookName').textContent=(fitting?'亚瑟 · ':'')+panelName(selected);
+  byId('hall').href='index.html?arthur=3d&'+new URLSearchParams({...looks[selected],dir:row});
+}
+function select(index){
+  selected=index;
+  refreshWardrobe();updateParty();redraw();
+}
+function redraw(){
+  const sample=team?drawParty():drawPair();
+  strip.forEach((canvas,i)=>{
+    canvas.parentElement.setAttribute('aria-pressed',String(row===i));
+    portrait(canvas,sample,i,1);
+  });
+  byId('label').textContent=(team?panelName(selected)+' · ':'')+labels[row]+'　·　'+(frame?(running?'奔跑 ':'步行 ')+frame+' / '+walkCount:'站定');
+}
+function captions(){
+  byId('leftTitle').textContent=byId('leftName').textContent=running?'步行':'2D 原版';
+  byId('rightTitle').textContent=running?'奔跑':'3D 渲染试样';
+  byId('rightName').textContent=running?'奔跑':'3D 试样';
+  byId('leftNote').textContent=running?'每轮 '+arthurStudy.walk.cycleMs+' 毫秒':'分层像素绘制';
+  byId('rightNote').textContent=running?'每轮 '+arthurStudy.run.cycleMs+' 毫秒':'Blender 等距视角';
+  byId('original').setAttribute('aria-label',running?'亚瑟步行':'原版亚瑟');
+  byId('rendered').setAttribute('aria-label',running?'亚瑟奔跑':'三渲二亚瑟');
+  byId('room').setAttribute('aria-label',running?'酒馆内步行和奔跑对比':'两版亚瑟站在渡口酒馆中央的地毯上');
+  byId('play').textContent=timer&&!running?'暂停步行':'播放步行';
+  byId('run').textContent=timer&&running?'暂停奔跑':'播放奔跑';
+}
+function stop(){
+  cancelAnimationFrame(timer);timer=null;
+  captions();
+}
+function step(delta){
+  if(!frame)breath.stop();
+  frame=frame?1+(frame-1+walkCount+delta)%walkCount:delta>0?1:walkCount;
+  walkFrame=frame;
+  redraw();
+}
+function stand(){
+  running=false;stop();frame=walkFrame=0;breath.stand(row);redraw();
+}
+function play(run){
+  cancelAnimationFrame(timer);
+  running=run;
+  if(!frame)step(1);
+  const start=performance.now(),offset=frame-1;
+  const at=(ms,gait)=>1+(offset+Math.floor(ms*walkCount/gait.cycleMs))%walkCount;
+  function animate(now){
+    const ms=Math.max(0,now-start);
+    const next=at(ms,arthurStudy.gait(running)),walk=at(ms,arthurStudy.walk);
+    if(frame!==next||walkFrame!==walk){
+      frame=next;walkFrame=walk;redraw();
+    }
+    timer=requestAnimationFrame(animate);
+  }
+  walkFrame=frame;timer=requestAnimationFrame(animate);captions();redraw();
+}
+function showParty(){
+  document.body.classList.add('team');
+  const title=fitting?'亚瑟试装':'三人动作对照';
+  document.title=title+' · 渡口酒馆';
+  document.querySelector('h1').textContent=title;
+  byId('party').hidden=false;
+  byId('comparison').hidden=true;
+  byId('wardrobe').hidden=false;
+  byId('beard').before(byId('vest'),byId('hair'));
+  if(!fitting){
+    byId('alternate').href='arthur-3d.html';
+    byId('alternate').textContent='亚瑟新旧对照 ↗';
+  }else byId('fitLink').hidden=true;
+  byId('picked').append(byId('hall'));
+  byId('hall').textContent='穿这套去酒馆 ↗';
+  document.querySelector('footer span').textContent='点上方人物或按 P 试装，点下方朝向一起转身。';
+  for(const index of fitting?[0,1,2]:[2,0,1]){
+    const button=document.createElement('button'),canvas=document.createElement('canvas');
+    const caption=document.createElement('span');
+    canvas.width=336;canvas.height=432;
+    canvas.className='large';
+    button.append(canvas,caption);
+    button.onclick=()=>select(index);
+    byId('party').append(button);
+    panels.push({button,canvas,index,caption});
+  }
+  refreshWardrobe=arthurStudy.bindWardrobe(()=>looks[selected],
+    ()=>{looks[selected]=preset(selected)},()=>{updateParty();redraw()});
+  updateParty();
+}
+async function start(){
+  const map=window.isoHall;
+  if(team){
+    await arthurStudy.load(art,true);
+    showParty();
+  }else{
+    const assets=new Set(['arthur-body','arthur-outfit','arthur-hair','shadow','foundation','carpets','light','walls0']);
+    for(const id of map.stones)assets.add('stone'+id);
+    for(const prop of map.props){
+      assets.add(prop.name);
+      assets.add('shadow-'+prop.name);
+    }
+    await Promise.all([arthurStudy.load(art),...Array.from(assets,name=>load(name))]);
+    paintRoom(map);
+  }
+  labels.forEach((label,i)=>{
+    const button=document.createElement('button'),c=document.createElement('canvas');
+    c.width=112;c.height=144;
+    button.append(c,label);
+    button.onclick=()=>{row=i;if(team)updateParty();redraw()};
+    byId('strip').append(button); strip.push(c);
+  });
+  if(!team)for(const key of ['vest','hair']){
+    byId(key).disabled=false;
+    byId(key).onclick=()=>{
+      if(key==='vest')vest=!vest;else hair=!hair;
+      byId(key).setAttribute('aria-pressed',String(key==='vest'?vest:hair));
+      redraw();
+    };
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
+    if(team){
+      if(e.code==='KeyP')select((selected+1)%panels.length);
+      return;
+    }
+    if(e.code==='KeyH')byId('hair').click();
+    if(e.code==='KeyV')byId('vest').click();
+  });
+  byId('axis').disabled=false;
+  byId('axis').onclick=()=>{
+    axis=!axis;byId('axis').setAttribute('aria-pressed',String(axis));redraw();
+  };
+  for(const id of ['prev','next','play','run','idle'])byId(id).disabled=false;
+  byId('prev').onclick=()=>{stop();step(-1)};
+  byId('next').onclick=()=>{stop();step(1)};
+  byId('idle').onclick=stand;
+  byId('play').onclick=()=>timer&&!running?stop():play(false);
+  byId('run').onclick=()=>timer&&running?stop():play(true);
+  let restore=null;
+  arthurStudy.bindShift(pressed=>{
+    if(pressed){
+      if(running)return;
+      restore={frame,playing:Boolean(timer)};
+      play(true);
+    }else if(restore){
+      if(timer&&running){
+        if(!restore.frame)stand();
+        else if(restore.playing)play(false);
+        else{running=false;stop();frame=walkFrame=restore.frame;redraw()}
+      }
+      restore=null;
+    }
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  breath.stand(row);redraw();
+  byId('message').hidden=true;
+  byId('study').hidden=false;
+}
+start().catch(error=>{byId('message').textContent=error.message});
+</script>
+</body>
+</html>

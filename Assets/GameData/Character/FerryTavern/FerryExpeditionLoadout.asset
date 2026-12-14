@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2f28c346768580cb6d17138ccf02b4d, type: 3}
   m_Name: FerryExpeditionLoadout
   m_EditorClassIdentifier: 
-  playerPortrait: {fileID: 21300000, guid: 5d852c612f715350b9cc2182bde68614, type: 3}
+  playerPortrait: {fileID: 0}
   companions:
   - character: {fileID: 11400000, guid: b6681e53e4535a3c95b3528a1daee930, type: 2}
-    portrait: {fileID: 21300000, guid: 51cf692fb8545c4b9dde7232b2794b84, type: 3}
+    portrait: {fileID: 0}
     equipment:
     - slot: 1
       definition: {fileID: 11400000, guid: 17f09f6fa103540e896abba84e40eedb, type: 2}
@@ -31,7 +31,7 @@ MonoBehaviour:
     - definition: {fileID: 11400000, guid: f45fa37eebb649beaddf52308071bab3, type: 2}
       count: 6
   - character: {fileID: 11400000, guid: 1deb2159a2e855bda0bab7b695513ca7, type: 2}
-    portrait: {fileID: 21300000, guid: c081ea06d8445870b8c60ab659d63b4a, type: 3}
+    portrait: {fileID: 0}
     equipment:
     - slot: 0
       definition: {fileID: 11400000, guid: d1dcbd38f6405758845b2f2e6d0f8f73, type: 2}

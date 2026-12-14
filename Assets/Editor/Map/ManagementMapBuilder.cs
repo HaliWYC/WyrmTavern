@@ -7,6 +7,8 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Tilemaps;
+using WyrmTavern.Character.Appearance;
+using WyrmTavern.Characters;
 using WyrmTavern.Items;
 using WyrmTavern.Player;
 
@@ -25,7 +27,7 @@ namespace WyrmTavern.FerryLanding.Editor
         public const string ScenePath = "Assets/Scenes/FerryTavernManagement.unity";
         public const string EntranceScenePath = "Assets/Scenes/FerryTavernEntranceView.unity";
 
-        [Serializable] private class Placement { public string tile; public float x, y; }
+        [Serializable] private class Placement { public string tile; public float x, y, width, height; }
         [Serializable] private class Layer
         {
             public string name, role, parentRole, sortingLayer;
@@ -45,7 +47,11 @@ namespace WyrmTavern.FerryLanding.Editor
 
         [Serializable] private class Plan
         {
-            public int width, height, ppu, cellWidth, cellHeight;
+            public int width, height, ppu, cellWidth, cellHeight, artworkPpu;
+            public float artworkScale;
+            public float ArtScale => artworkScale > 0f ? artworkScale : 1f;
+            public int SourcePpu => artworkPpu > 0 ? artworkPpu : ppu;
+            public float WorldScale => ArtScale * SourcePpu / ppu;
             public string background;
             public Layer[] layers;
             public PixelRect counterHitRect;
@@ -90,7 +96,8 @@ namespace WyrmTavern.FerryLanding.Editor
                 if (string.IsNullOrEmpty(layer.sortingLayer) || !sortingLayers.ContainsKey(layer.sortingLayer))
                     throw new InvalidDataException($"Unknown sorting layer '{layer.sortingLayer}' for {layer.name} in {layoutPath}");
             }
-            var tiles = LoadTiles(plan.ppu);
+            // Layout pixels and texture pixels can differ. Never resample the shared tile art.
+            var tiles = LoadTiles(plan.SourcePpu);
             foreach (var layer in plan.layers)
                 foreach (var placement in layer.tiles)
                     if (!tiles.ContainsKey(placement.tile))
@@ -112,9 +119,11 @@ namespace WyrmTavern.FerryLanding.Editor
             camera.backgroundColor = background;
             camera.allowHDR = false; camera.allowMSAA = false;
             camera.transparencySortMode = TransparencySortMode.Orthographic;
-            cam.GetComponent<ManagementMapCamera>().SetMapSize(size);
+            cam.GetComponent<ManagementMapCamera>().SetMapSize(size, plan.WorldScale);
 
             var layerRoots = new Dictionary<Layer, Transform>();
+            var paintedMin = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
+            var paintedMax = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
             int sort = 0;
             foreach (var layer in plan.layers.OrderBy(l => l.order))
             {
@@ -137,14 +146,18 @@ namespace WyrmTavern.FerryLanding.Editor
                 foreach (var placement in layer.tiles)
                 {
                     var tile = tiles[placement.tile];
-                    var art = tile.sprite.rect;
-                    // Layout positions are bottom-centre pixels on a top-down image.
-                    float left = Mathf.Floor(placement.x - art.width / 2f + .5f);
-                    var bounds = new Rect(left, placement.y - art.height, art.width, art.height);
-                    var pos = new Vector3((left + art.width / 2f) / plan.ppu, (plan.height - placement.y) / plan.ppu, 0f);
+                    var original = tile.sprite.rect.size;
+                    float w = placement.width > 0f ? placement.width : original.x * plan.ArtScale;
+                    float h = placement.height > 0f ? placement.height : original.y * plan.ArtScale;
+                    // Snap the left edge to the source pixel grid, preserving bottom-centre anchors.
+                    float left = Mathf.Floor((placement.x - w * .5f) / plan.ArtScale + .5f) * plan.ArtScale;
+                    var bounds = new Rect(left, placement.y - h, w, h);
+                    paintedMin = Vector2.Min(paintedMin, bounds.min);
+                    paintedMax = Vector2.Max(paintedMax, bounds.max);
+                    var pos = new Vector3(bounds.center.x / plan.ppu, (plan.height - placement.y) / plan.ppu, 0f);
                     if (layoutPath == EntranceLayout && string.IsNullOrEmpty(layer.role) && placement.tile == "entry-bar-lengthwise")
                         AddCounterInteraction(cam, group.transform, new Rect(left / plan.ppu, pos.y,
-                            art.width / plan.ppu, art.height / plan.ppu));
+                            w / plan.ppu, h / plan.ppu));
                     var cell = grid.WorldToCell(pos);
                     // Overlapping artwork keeps the painter's order even across TilemapRenderer chunks.
                     if (map.HasTile(cell) || occupied.Any(r => r.Overlaps(bounds)))
@@ -156,7 +169,9 @@ namespace WyrmTavern.FerryLanding.Editor
                         map = CreateMap(obj, material, mapLayer, sortingLayerId, sort++);
                     }
                     map.SetTile(cell, tile);
-                    map.SetTransformMatrix(cell, Matrix4x4.Translate(pos - grid.CellToWorld(cell)));
+                    float units = (float)plan.SourcePpu / plan.ppu;
+                    var scale = new Vector3(w / original.x * units, h / original.y * units, 1f);
+                    map.SetTransformMatrix(cell, Matrix4x4.TRS(pos - grid.CellToWorld(cell), Quaternion.identity, scale));
                     if (layer.role == "backdoor" && placement.tile == "hall-backdoor-locked")
                         group.AddComponent<HallBackDoor>().Configure(map, cell, tile, tiles["hall-backdoor-unlocked"]);
                     if (layer.role == "kitchen" && placement.tile == "hall-kitchen-closed")
@@ -166,6 +181,9 @@ namespace WyrmTavern.FerryLanding.Editor
                     occupied.Add(bounds);
                 }
             }
+            if (paintedMax.x > paintedMin.x)
+                cam.GetComponent<ManagementMapCamera>().SetPaintedArea(WorldRect(plan, paintedMin.x, paintedMin.y,
+                    paintedMax.x - paintedMin.x, paintedMax.y - paintedMin.y), startInOverview: layoutPath == EntranceLayout);
             foreach (var layer in plan.layers.Where(l => !string.IsNullOrEmpty(l.parentRole)))
             {
                 var parent = plan.layers.Single(l => l.role == layer.parentRole);
@@ -174,34 +192,33 @@ namespace WyrmTavern.FerryLanding.Editor
                     layerRoots[parent].GetComponent<HallServiceDoor>().AttachLeafSign(layerRoots[layer].GetComponent<TilemapRenderer>());
             }
             if (plan.player != null)
-                AddPlayer(plan, camera, material, layerRoots, tiles);
+                AddPlayer(plan, camera, layerRoots, tiles);
             foreach (var map in grid.GetComponentsInChildren<Tilemap>()) map.CompressBounds();
             if (!EditorSceneManager.SaveScene(scene, scenePath)) throw new IOException("Could not save " + scenePath);
             AssetDatabase.SaveAssets();
         }
 
-        private static void AddPlayer(Plan plan, Camera camera, Material material,
+        private static void AddPlayer(Plan plan, Camera camera,
             Dictionary<Layer, Transform> layerRoots, Dictionary<string, Tile> tiles)
         {
-            const string actorArtwork = "Assets/Art/FerryTavern/Characters/innkeeper-walk.png";
-            var frames = AssetDatabase.LoadAllAssetsAtPath(actorArtwork).OfType<Sprite>()
-                .OrderBy(sprite => sprite.name, StringComparer.Ordinal).ToArray();
             int characterLayer = LayerMask.NameToLayer("Character");
             var trade = camera.GetComponent<EntranceTradeView>();
-            if (frames.Length != 12 || characterLayer < 0 || !trade ||
-                plan.player.floor == null || plan.player.obstacles == null)
-                throw new InvalidDataException("Invalid player data, Character layer or innkeeper artwork");
+            if (characterLayer < 0 || !trade || plan.player.floor == null || plan.player.obstacles == null)
+                throw new InvalidDataException("Invalid player data, Character layer or counter");
 
-            var actor = new GameObject("Innkeeper", typeof(SpriteRenderer), typeof(PlayerMovement));
+            var actor = new GameObject("Innkeeper", typeof(PlayerMovement));
             actor.layer = characterLayer;
             actor.transform.position = WorldPoint(plan, plan.player.spawn.x, plan.player.spawn.y);
-            var sprite = actor.GetComponent<SpriteRenderer>();
-            sprite.sharedMaterial = material;
-            sprite.sortingLayerName = "Instance";
-            sprite.sortingOrder = 100;
-            sprite.sprite = frames[6];
+            var visual = new GameObject("Appearance", typeof(ModularCharacterIdle));
+            visual.layer = characterLayer;
+            visual.transform.SetParent(actor.transform, false);
+            visual.transform.localScale = Vector3.one * plan.WorldScale;
+            var sortingGroup = visual.GetComponent<SortingGroup>();
+            sortingGroup.sortingLayerName = "Instance";
+            sortingGroup.sortingOrder = 100;
             var player = actor.GetComponent<PlayerMovement>();
             trade.SetPlayer(player);
+            camera.GetComponent<ManagementMapCamera>().Follow(actor.transform);
 
             var serviceDoors = new List<HallServiceDoor>();
             foreach (var pair in layerRoots.Where(pair => pair.Key.doorwayWidth > 0))
@@ -209,20 +226,22 @@ namespace WyrmTavern.FerryLanding.Editor
                 var doorway = pair.Key.tiles.Single();
                 var door = pair.Value.GetComponent<HallServiceDoor>();
                 if (!door) throw new InvalidDataException("Doorway needs a HallServiceDoor: " + pair.Key.name);
-                var art = tiles[doorway.tile].sprite.rect;
+                float pixel = plan.ArtScale;
+                var art = tiles[doorway.tile].sprite.rect.size * pixel;
                 float x = doorway.x;
                 float y = doorway.y;
                 float halfWidth = pair.Key.doorwayWidth * .5f;
-                var click = WorldRect(plan, x - art.width * .5f, y - art.height, art.width, art.height);
-                var approach = WorldRect(plan, x - halfWidth - 14, y - 20, 2 * halfWidth + 28, 72);
-                var entry = WorldRect(plan, x - halfWidth + 6, y - 20, 2 * halfWidth - 12, 20);
-                var passage = WorldRect(plan, x - halfWidth, y - 20, 2 * halfWidth, 42);
-                door.ConfigureInteraction(player, camera, click, approach, entry, passage, WorldPoint(plan, x, y + 61));
+                var click = WorldRect(plan, x - art.x * .5f, y - art.y, art.x, art.y);
+                var approach = WorldRect(plan, x - halfWidth - 14 * pixel, y - 20 * pixel, 2 * halfWidth + 28 * pixel, 72 * pixel);
+                var entry = WorldRect(plan, x - halfWidth + 6 * pixel, y - 20 * pixel, 2 * halfWidth - 12 * pixel, 20 * pixel);
+                var passage = WorldRect(plan, x - halfWidth, y - 20 * pixel, 2 * halfWidth, 42 * pixel);
+                door.ConfigureInteraction(player, camera, click, approach, entry, passage, WorldPoint(plan, x, y + 61 * pixel));
                 serviceDoors.Add(door);
             }
-            player.Configure(sprite, frames, trade, WorldRect(plan, plan.player.floor),
+            player.Configure(visual.GetComponent<ModularCharacterIdle>(), trade, WorldRect(plan, plan.player.floor),
                 plan.player.obstacles.Select(area => WorldRect(plan, area)).ToArray(), serviceDoors.ToArray(),
-                WorldPoint(plan, 0, plan.player.counterOcclusionY).y);
+                WorldPoint(plan, 0, plan.player.counterOcclusionY).y, plan.WorldScale,
+                plan.cellWidth == plan.cellHeight ? 1f : .7f);
         }
 
         private static Vector2 WorldPoint(Plan plan, float x, float y) =>
@@ -244,7 +263,8 @@ namespace WyrmTavern.FerryLanding.Editor
                 sources = sources.Append(plan.door.src);
             var images = sources.Distinct().Select(src => LoadTradeArtwork(TradeArtwork + src)).ToArray();
             var view = cam.AddComponent<EntranceTradeView>();
-            view.Configure(layout, images, hit, layer, ResolveTradeDefinitions(plan));
+            var guest = AssetDatabase.LoadAssetAtPath<CharacterDefinitionDataSO>("Assets/GameData/Character/FerryTavern/Craftsman.asset");
+            view.Configure(layout, images, hit, layer, ResolveTradeDefinitions(plan), guest);
             view.ConfigureTradeSkin(
                 LoadTradeArtwork(TradeSkin + "parchment.png"),
                 LoadTradeArtwork(TradeSkin + "wood-button.png"),

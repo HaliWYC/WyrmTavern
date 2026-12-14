@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 592f3cfbadb74d69918cae993b5a269b, type: 3}
+  m_Name: BaseHumanAppearance
+  m_EditorClassIdentifier: 
+  appearance:
+    body: {fileID: 11400000, guid: 515c88d9dae35d398185db82dc1861ae, type: 2}
+    face: {fileID: 0}
+    outfit: {fileID: 0}
+    beard: {fileID: 0}
+    hair: {fileID: 0}

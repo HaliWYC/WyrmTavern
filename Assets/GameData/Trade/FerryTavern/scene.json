@@ -4,7 +4,7 @@
   "layers": [
     {"id":"ui-reserve","src":"ui-reserve.png","x":0,"y":0,"w":224,"h":477},
     {"id":"hall","src":"south-hall.png","x":224,"y":0,"w":624,"h":477},
-    {"id":"guest","src":"craftsman-full.png","x":323,"y":36,"w":138,"h":366},
+    {"id":"guest","src":"craftsman-full.png","x":309,"y":5,"w":166,"h":286},
     {"id":"guest-worktop","src":"guest-worktop.png","x":111,"y":169,"w":737,"h":87},
     {"id":"counter","src":"worktop.png","x":111,"y":256,"w":737,"h":221},
     {"id":"hatch","src":"staff-gate.png","x":111,"y":344,"w":16,"h":178,"hit":{"x":111,"y":344,"w":16,"h":133}},
@@ -12,7 +12,7 @@
     {"id":"grid","src":"trade-grid.png","x":410,"y":258,"w":252,"h":206}
   ],
   "door": {"src":"door-open.png","x":392,"y":45,"w":65,"h":116},
-  "arrival": {"startFootX":424,"startFootY":160,"startHeight":87,"endFootX":392,"endFootY":402,"endHeight":366,"duration":1.75,"hold":0.35},
+  "arrival": {"startFootX":424,"startFootY":160,"startHeight":87,"endFootX":392,"endFootY":291,"endHeight":286,"duration":1.75,"hold":0.35},
   "customer": {"name":"罗温·铁钉","budget":60,"wantedCategory":3},
   "guestStock": {"x":396,"y":177,"cols":20,"rows":5},
   "table": {"x":410,"y":258,"cols":18,"rows":6},

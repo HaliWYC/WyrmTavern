@@ -2,6 +2,8 @@
 
 工程使用 Unity 6000.6.0f1。从 `Assets/Scenes/Boot.unity` 进入游戏，当前起始地点是渡口酒馆 `FerryTavernEntranceView`。调整柜台、门或桌椅时，也可以直接打开这张大厅场景进行调试。
 
+新会话从 [Codex 开发交接](CODEX_HANDOFF.md) 按任务查找当前实现、资源目录和验证入口。
+
 ## 目录和代码
 
 | 内容 | 存放位置 | 酒馆里的例子 |
@@ -31,9 +33,21 @@
 
 新绘制的游戏美术应作为可独立引用的 Unity 素材保存在 `Assets/Art`，同时保留对应的 `.meta`。随身菜单装饰在 `CharacterMenuSkin` 注册后供各页复用。例如专精页的四芒铜印用于标识可分配的专注点，龙翼墨纹用于分隔研习信息。文字和读数由界面绘制，便于更换字体或更新数据。
 
+每次交付美术前，先在原尺寸和实际游戏尺寸检查中世纪卡通像素风格是否统一，参考 Never’s End 的造型和色块节奏，检查轮廓、材质、结构、遮挡和受力。角色和生物动作还要按各自的身体结构检查关节弯曲方向、重心和支撑点，逐帧与正常速度都要看。人形步行重点检查异侧摆臂、肩肘腕分段、膝向前屈、落脚和离地、脚滑、循环接缝和衣装穿插。亚瑟八向三渲二试样的[检查方法](Art/FerryLanding/management-tilemap/isometric/Blender/README.md)包含真实骨架检查和像素成品复核。
+
 新增物品图标时，在 Sprite Editor 用一个矩形包住整件物品的所有可见像素，将透明外边距裁到轮廓，Pivot 选 Center，再把该切片赋给款式的贴图。修改已引用的切片时保留原切片和 `.meta`，拖动矩形边界即可。背包、穿戴格和信息卡用 `ItemIconLayout.Fit` 把切片等比居中；款式的交易占格单独配置。旧柜台 JSON 直接读取 PNG，导出独立柜台贴图时也要裁齐透明外边距。
 
 专精页读取当前人物的 23 门专精。界面用「预计上限」显示该门训练开始明显放缓的等级，「专精点」显示本门可用于修习的余额。「专注点」由角色持有，可投入不同门类。修习刻度从 50 到 300 级依次标为第一至第六层，只显示等级和层名。前五层使用 `Persistent` 场景的 `GameManager` 中配置的 `SpecializationTreeDataSO` 节点，第六层按原有规则补充本门专精点。
+
+角色创建、战斗和日常地图（含酒馆）共用 `CharacterDetails.Appearance`。模板的 `startingAppearance` 初始化角色自己的搭配。以 `ModularCharacterIdle.Bind(character)` 绑定地图表现，菜单和柜前来客也按这套外观、同一脚底锚点绘制。本轮 Q 版母稿在 `Art/FerryLanding/humanoid-base/Source/Chibi/wardrobe-master.png`。底模、脸、胡须、头发和衣装独立配搭。统一绘制正、背、右三向，朝左的每一帧绕同一脚底锚点翻转。
+
+新的人形角色从 `BaseHumanAppearance` 的底模开始搭配。待机、步行和奔跑的帧长、步幅及走跑关节轨迹统一取自 `Source/Chibi/TavernGait/locomotion.json`（相对于角色美术目录 `Art/FerryLanding/humanoid-base`）。衣装在同一张静止底稿上对齐肩、腰、膝和脚跟，再套用底模动作。正、背面走跑以两只脚各自的前进线检查落脚，披肩、箭袋和发梢按同一帧随动。新部件同时预览穿上、卸下与跨角色混搭，重点检查手摆开后露出的衣料、卸下胡须后露出的领口，以及头发和耳缘的遮挡。
+
+同一版型的防具配件放在 `Source/Chibi/Armor/<配件名>`。按原稿坐标保存 336×432 的透明 `Front.png`、`Right.png`、`Back.png`。衣身对齐胸背，衣袖对齐肩、肘、腕，裤管对齐同侧髋膝，靴筒对齐小腿，鞋底对齐脚掌。需要收去原衣、旧鞋等底边时，在同一目录放灰度图，例如 `Right.cover.png`，白色擦除底层、黑色保留。将 `Layers/<新款名>Outfit/fit.json` 配成例如 `{"template":"VeteranOutfit","pieces":["QuiltedSleeves","RidingBoots"]}`。生成器按列表顺序逐件处理遮挡和绘图，再按该版型生成各方向和各动作的整套衣装。新建款式时完整运行 `bake_motion.py`、`bind.py`，再运行 `bind.py --check`。若轮廓超出原来的裁片，需重新对位袖口、裤管或鞋楦；用抬臂、双腿交叉、后脚离地和倒地帧复查。
+
+调整角色原稿，依次在 `Art/FerryLanding/humanoid-base/Source/Chibi` 运行 `prepare_layers.py`、`bake_motion.py` 与 `bind.py`。三步分别重新对位可替换图层、输出各动作图集、绑定 Unity 款式。游戏用图在 `Assets/Art/Characters/HumanoidBase/Chibi`，共用部件款式在 `Assets/GameData/Character/Appearance/Chibi`。新增发型、胡须与衣装时，复查耳廓、嘴线、袖口、手和靴口的遮挡。用 `Tools > Wyrm Tavern > Characters > 四向动作预览` 逐帧检查，再在大厅默认缩放下检查脚步和衣装。正式部件包含待机、步行、奔跑与六个战斗动作，`bind.py --check` 可检查图集、镜像与绑定。
+
+动作表现可调用 `TryPlayAction`。出手、受击、闪避、跳跃播放完会回到待机，格挡用 `ReleaseGuard` 收手，倒地保持末帧直至调用 `ReturnToIdle`。动作画面由表现层驱动，伤害、命中与行动许可仍由战斗管理器结算。
 
 角色模板由 `CharacterDefinitionDataSO.CreateCharacter()` 生成独立的 `CharacterDetails`。后续遭遇复用同一个角色和装备实物。角色数据在 `Assets/Scripts/Character/Data`，行动配置用 `BattleActionDataSO`。在 Unity 的 `Assets > Create > Wyrm Tavern` 下可以创建这两类配置。
 
@@ -59,7 +73,7 @@
 
 **以接入可进入的厨房为例。** 在 `Assets/Scenes` 创建地点场景，将其加入 Addressables 的 `Scenes` 组，地址沿用场景名。在门的交互对象上挂 `ScenePortal`，把目标场景拖入 `destination`，由门的点击交互调用 `Enter()`。厨房出口可以调用 `Return()` 回到上一个地点，也可以配置固定目的地。加载中的重复请求会被忽略。要在离开地点后保留库存、客人或门锁状态，把需要保留的数据交给常驻系统，再在场景载入后恢复。
 
-**柜台是同一地点的局部视角。** 点击吧台显示交易界面，点击员工隔板返回大厅。这两步由 `EntranceTradeView` 完成，保留当前货物位置和当次来客。搭建阶段的 `FerryHallTilemap`、`FerryHallOccupied` 和 `FerryTavernManagement` 可从编辑器单独打开。
+**柜台是同一地点的局部视角。** 大厅管理视角默认在顶栏下方居中显示整间酒馆。滚轮拉近可跟随角色，拉回最远档可看全景。点击吧台显示交易界面，点击员工隔板返回大厅全景。这两步由 `EntranceTradeView` 完成，保留当前货物位置和当次来客。搭建阶段的 `FerryHallTilemap`、`FerryHallOccupied` 和 `FerryTavernManagement` 是历史试摆名称，当前大厅调试入口为 `FerryTavernEntranceView`。
 
 交易近景的来客姓名、预算和求购类别由 `GameData/Trade/FerryTavern/scene.json` 的 `customer` 字段提供。每件物品配置归属、类别和示例价格。`TradeDeal` 按台面物品计算买入、卖出和净额，在确认成交时检查双方余额和下柜容量，再修改金币和物权。`TradeLedgerView` 用 `ScrollRect` 展示明细，合计和成交按钮留在纸面底部。拖标题可以移动卷轴，点 × 关闭，点击客人重新打开。羊皮纸与柜台木牌素材放在 `Assets/Art/UI/Trade`。
 
@@ -67,7 +81,7 @@
 
 `TradeItemDrag` 在客人待交易区、交易台面、老板下柜这三处网格预览拖放。Q 和 R 旋转，F 左右镜像。客货可以在待交易区与台面之间移动，老板货可以在下柜与台面之间移动。只有在 `TradeDeal.TryPlaceItem` 成功后才写入坐标和方向并刷新清单。买入结算时先为全部购入物品在下柜找空位，保持它们的方向，再更新所有权和余额。腾不出位置时保留交易原状。
 
-大厅的出生点、地板边界、脚底障碍和门洞宽度由 `entrance-view-layout.json` 配置，`PlayerMovement` 使用这些区域判断通行，角色使用 WASD 移动。厨房和仓库开局关闭。点击门扇切换开关，走进门前感应范围时会开门。每扇门在开门或有人通过后独立计时，默认 5 秒，门槛无人时关闭。计时可在 Inspector 调整。停留在门前时，门关闭后可以点开，也可以退开再走近触发开门。当前跨门槛会隐藏角色，按 R 回到所进的门前。房间制作完成后，将配置好目标地点的 `ScenePortal` 指定为该门的「房间入口」，跨门槛即可请求正式转场。
+大厅的出生点、地板边界、脚底障碍和门洞宽度由 `entrance-view-layout.json` 配置，`PlayerMovement` 使用这些区域判断通行，角色使用 WASD 步行，按住左或右 Shift 奔跑，松开恢复步行。厨房和仓库开局关闭。点击门扇切换开关，走进门前感应范围时会开门。每扇门在开门或有人通过后独立计时，默认 5 秒，门槛无人时关闭。计时可在 Inspector 调整。停留在门前时，门关闭后可以点开，也可以退开再走近触发开门。当前跨门槛会隐藏角色，按 R 回到所进的门前。房间制作完成后，将配置好目标地点的 `ScenePortal` 指定为该门的「房间入口」，跨门槛即可请求正式转场。
 
 ## Tilemap 与遮挡
 

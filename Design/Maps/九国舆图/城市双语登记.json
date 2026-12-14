@@ -1,0 +1,907 @@
+{
+  "nvp-central-c1": {
+    "name": "赫罗恩",
+    "nameEn": "Heron",
+    "status": "帝都兼王都；已确认",
+    "kingdom": "洛格瑞恩",
+    "kingdomEn": "Logrien",
+    "oldLabels": [
+      "合流城",
+      "中央王都"
+    ],
+    "oldLabelsEn": [
+      "Confluence City",
+      "Central Royal Capital"
+    ],
+    "basis": "旧合流城是王权与交通中心，按开国之君赫罗恩命名；城中圣湖及宫殿与索缇拉相连。",
+    "geography": "两河汇口的政治、商业与交通中心；城中有索缇拉湖，宫殿为索缇拉宫。",
+    "derivation": "以本作开国之君赫罗恩命名；赫罗恩时代称王都，梅洛恩建帝后兼为帝都。",
+    "sourceLine": 1045,
+    "detailLine": 1111,
+    "kingdomId": "nvp-central",
+    "oldLabel": "合流城",
+    "isCapital": true,
+    "church": null,
+    "useLegacyLabel": false
+  },
+  "nvp-central-c2": {
+    "name": "布兰诺",
+    "nameEn": "Branno",
+    "status": "其他城市；现用方案",
+    "kingdom": "洛格瑞恩",
+    "kingdomEn": "Logrien",
+    "oldLabels": [
+      "长桥城"
+    ],
+    "oldLabelsEn": [
+      "Longbridge City"
+    ],
+    "basis": "Brân 以身体作桥的故事，对应跨河长桥与陆路节点。[城源1]",
+    "geography": "守卫跨河桥梁和陆路渡河节点。",
+    "derivation": "从 Brân／Bendigeid Vran 的名字改造，借《马比诺吉昂》中以身体充当桥梁的情节；不声称 Branno 的字面义就是长桥。[城源1]",
+    "sourceLine": 1047,
+    "detailLine": 1121,
+    "references": [
+      {
+        "title": "[城源1] 《马比诺吉昂》：Narberth、Brân、Elphin。",
+        "url": "https://www.gutenberg.org/cache/epub/5160/pg5160-images.html"
+      }
+    ],
+    "kingdomId": "nvp-central",
+    "oldLabel": "长桥城",
+    "isCapital": false,
+    "church": null,
+    "useLegacyLabel": false,
+    "earlierProposals": "项目早期试名「维岑桥」，已撤下。"
+  },
+  "nvp-central-c3": {
+    "name": "纳伯斯",
+    "nameEn": "Narbeth",
+    "status": "其他城市；现用方案",
+    "kingdom": "洛格瑞恩",
+    "kingdomEn": "Logrien",
+    "oldLabels": [
+      "麦仓城"
+    ],
+    "oldLabelsEn": [
+      "Granary City"
+    ],
+    "basis": "Narberth 的土地、耕作与粮食故事联系，对应平原粮食集散和仓储功能。[城源1]",
+    "geography": "平原粮食集散、仓储与车队往来。",
+    "derivation": "由《马比诺吉昂》的地名 Narberth 缩改，借土地、耕作与粮食的故事联系。[城源1]",
+    "sourceLine": 1046,
+    "detailLine": 1116,
+    "references": [
+      {
+        "title": "[城源1] 《马比诺吉昂》：Narberth、Brân、Elphin。",
+        "url": "https://www.gutenberg.org/cache/epub/5160/pg5160-images.html"
+      }
+    ],
+    "kingdomId": "nvp-central",
+    "oldLabel": "麦仓城",
+    "isCapital": false,
+    "church": null,
+    "useLegacyLabel": false,
+    "earlierProposals": "项目早期试名「月垄」，已撤下。"
+  },
+  "nvp-central-c4": {
+    "name": "塞芙伦",
+    "nameEn": "Sevren",
+    "status": "其他城市；现用方案",
+    "kingdom": "洛格瑞恩",
+    "kingdomEn": "Logrien",
+    "oldLabels": [
+      "西堤城"
+    ],
+    "oldLabelsEn": [
+      "West Levee City"
+    ],
+    "basis": "Severn 河及 Sabren／Sabrina 的河流传说，对应堤防、河岸维护和沿河运输。[城源2]",
+    "geography": "河堤、河岸维护与沿河运输。",
+    "derivation": "由 Severn 改写，并联系杰弗里记述的 Sabren／Sabrina 河流传说。传说不是现代语言学已经证明的词源。[城源2]",
+    "sourceLine": 1048,
+    "detailLine": 1126,
+    "references": [
+      {
+        "title": "[城源2] 杰弗里《不列颠诸王史》：Sabren／Sabrina 的河流传说。",
+        "url": "https://www.roman-britain.co.uk/classical-references/historia-regum-britanniae/"
+      }
+    ],
+    "kingdomId": "nvp-central",
+    "oldLabel": "西堤城",
+    "isCapital": false,
+    "church": null,
+    "useLegacyLabel": false,
+    "earlierProposals": "项目早期试名「白柳堤」，已撤下。"
+  },
+  "nvp-crown-c1": {
+    "name": "萨里奥拉",
+    "nameEn": "Sariola",
+    "status": "王都方案",
+    "kingdom": "波赫洛亚",
+    "kingdomEn": "Pohloya",
+    "oldLabels": [
+      "盆地王都",
+      "暖泉城"
+    ],
+    "oldLabelsEn": [
+      "Basin Capital",
+      "Warm Spring City (retired climate label)"
+    ],
+    "basis": "Sariola 的北方地域意象，对应严寒盆地中的世俗王都；不恢复暖泉气候。[城源3]",
+    "geography": "严寒盆地中的世俗王都，与冰霜教会所在的蓝湖城分开。",
+    "derivation": "沿用《卡勒瓦拉》中与北方相关的 Sariola 地名意象；名字不恢复已经取消的暖泉设定。[城源3]",
+    "sourceLine": 1049,
+    "detailLine": 1132,
+    "references": [
+      {
+        "title": "[城源3] 《卡勒瓦拉》：Sariola、Louhi、Nyrikki、Tapio。",
+        "url": "https://www.gutenberg.org/files/5186/5186-h/5186-h.htm"
+      }
+    ],
+    "kingdomId": "nvp-crown",
+    "oldLabel": "盆地王都",
+    "isCapital": true,
+    "church": null,
+    "useLegacyLabel": false
+  },
+  "nvp-crown-c2": {
+    "name": "洛希",
+    "nameEn": "Louhi",
+    "status": "其他城市；现用方案",
+    "kingdom": "波赫洛亚",
+    "kingdomEn": "Pohloya",
+    "oldLabels": [
+      "蓝湖城"
+    ],
+    "oldLabelsEn": [
+      "Blue Lake City"
+    ],
+    "basis": "Louhi 的北方传说联系，对应冰湖岸边、雪山圣堂脚下的朝圣城；不把原典人物改说成冰霜女神。[城源3]",
+    "geography": "冰湖岸边、雪山圣堂脚下的朝圣城市。",
+    "derivation": "借《卡勒瓦拉》中北方女主人 Louhi 之名。借传说人物，不把她误释为原典中的冰霜女神。[城源3]",
+    "sourceLine": 1050,
+    "detailLine": 1137,
+    "references": [
+      {
+        "title": "[城源3] 《卡勒瓦拉》：Sariola、Louhi、Nyrikki、Tapio。",
+        "url": "https://www.gutenberg.org/files/5186/5186-h/5186-h.htm"
+      }
+    ],
+    "earlierProposals": "蓝湖城：较早有洛希拉、洛希尔 Louhir 等讨论；恢复的最后回传首选是洛希 Louhi。维诺拉（取材 Wainola）也是更早且关联较弱的备选，不能并作另一座城市。未核实的早稿英文不补造。",
+    "kingdomId": "nvp-crown",
+    "oldLabel": "蓝湖城",
+    "isCapital": false,
+    "church": "冰霜教会",
+    "useLegacyLabel": false
+  },
+  "nvp-crown-c3": {
+    "name": "尼里克",
+    "nameEn": "Nyrik",
+    "status": "其他城市；现用方案",
+    "kingdom": "波赫洛亚",
+    "kingdomEn": "Pohloya",
+    "oldLabels": [
+      "松关"
+    ],
+    "oldLabelsEn": [
+      "Pine Pass"
+    ],
+    "basis": "Nyrikki 的山林道路标记与辨向联系，对应针林关隘、向导和雪中行路。[城源3]",
+    "geography": "针叶林与山谷间的关隘、向导和雪中行路节点。",
+    "derivation": "由 Nyrikki 缩改，借《卡勒瓦拉》中道路标记与山林辨向的联系；塔皮奥 Tapio 保留为备选。[城源3]",
+    "sourceLine": 1051,
+    "detailLine": 1142,
+    "references": [
+      {
+        "title": "[城源3] 《卡勒瓦拉》：Sariola、Louhi、Nyrikki、Tapio。",
+        "url": "https://www.gutenberg.org/files/5186/5186-h/5186-h.htm"
+      }
+    ],
+    "earlierProposals": "松关：早稿塔皮拉；塔皮奥 Tapio 为保留备选；当前恢复首选为尼里克 Nyrik。",
+    "kingdomId": "nvp-crown",
+    "oldLabel": "松关",
+    "isCapital": false,
+    "church": null,
+    "useLegacyLabel": false
+  },
+  "nvp-crags-c1": {
+    "name": "苏吉拉",
+    "nameEn": "Sugira",
+    "status": "王都方案",
+    "kingdom": "阿拉塔",
+    "kingdomEn": "Aratta",
+    "oldLabels": [
+      "石庭城"
+    ],
+    "oldLabelsEn": [
+      "Stonecourt City"
+    ],
+    "basis": "En-suḫgir-ana 的阿拉塔王权联系，对应石庭王都及旧采场周围的统治中心。[城源4]",
+    "geography": "山间盆地王都、旧采场与金属教会所在地。",
+    "derivation": "由史诗中的阿拉塔君主 En-suḫgir-ana 缩改；取古老王权意象，不虚构金属王座之类古语词义。[城源4]",
+    "sourceLine": 1052,
+    "detailLine": 1148,
+    "references": [
+      {
+        "title": "[城源4] 牛津 ETCSL：《Enmerkar and En-suḫgir-ana》。",
+        "url": "https://etcsl.orinst.ox.ac.uk/section1/tr1824.htm"
+      }
+    ],
+    "earlierProposals": "石庭城：较长早稿恩苏吉拉缩为苏吉拉 Sugira，两者是同一城市的命名过程。",
+    "kingdomId": "nvp-crags",
+    "oldLabel": "石庭城",
+    "isCapital": true,
+    "church": "金属教会",
+    "useLegacyLabel": false
+  },
+  "nvp-crags-c2": {
+    "name": "祖比尔",
+    "nameEn": "Zubir",
+    "status": "其他城市；现用方案",
+    "kingdom": "阿拉塔",
+    "kingdomEn": "Aratta",
+    "oldLabels": [
+      "双隘城"
+    ],
+    "oldLabelsEn": [
+      "Twin Pass City"
+    ],
+    "basis": "Zubi 山地及使者穿山的故事，对应两道山隘、驮队与跨岭运输。[城源5]",
+    "geography": "经过两重山口与石脊的关城，服务驮队和跨山运输。",
+    "derivation": "由《恩美卡与阿拉塔之主》使者所经 Zubi 山地改造；不是说 Zubi 的原义为双关。[城源5]",
+    "sourceLine": 1053,
+    "detailLine": 1153,
+    "references": [
+      {
+        "title": "[城源5] 牛津 ETCSL：《Enmerkar and the lord of Aratta》。",
+        "url": "https://etcsl.orinst.ox.ac.uk/section1/tr1823.htm"
+      }
+    ],
+    "kingdomId": "nvp-crags",
+    "oldLabel": "双隘城",
+    "isCapital": false,
+    "church": null,
+    "useLegacyLabel": false
+  },
+  "nvp-crags-c3": {
+    "name": "埃齐娜",
+    "nameEn": "Ezina",
+    "status": "其他城市；现用方案",
+    "kingdom": "阿拉塔",
+    "kingdomEn": "Aratta",
+    "oldLabels": [
+      "阶田城"
+    ],
+    "oldLabelsEn": [
+      "Terracefield City"
+    ],
+    "basis": "Ezina-Kusu 的谷物意象，对应南坡梯田、水渠与矿区粮食补给。[城源6]",
+    "geography": "矿山南坡水渠、梯田和粮食补给城。",
+    "derivation": "取材于苏美尔《羊与谷物之争》的 Ezina-Kusu／Grain，保留谷物与耕作联系。[城源6]",
+    "sourceLine": 1054,
+    "detailLine": 1158,
+    "references": [
+      {
+        "title": "[城源6] 牛津 ETCSL：《The debate between Sheep and Grain》。",
+        "url": "https://etcsl.orinst.ox.ac.uk/section5/tr532.htm"
+      }
+    ],
+    "kingdomId": "nvp-crags",
+    "oldLabel": "阶田城",
+    "isCapital": false,
+    "church": null,
+    "useLegacyLabel": false
+  },
+  "nvp-gorge-c1": {
+    "name": "尼西尔",
+    "nameEn": "Nisir",
+    "status": "王都方案",
+    "kingdom": "玛舒拉",
+    "kingdomEn": "Mashura",
+    "oldLabels": [
+      "层台城"
+    ],
+    "oldLabelsEn": [
+      "Terrace City"
+    ],
+    "basis": "Nisir 为洪水故事中停船之山的传统译名，借高处与庇护意象对应峡谷高河阶王都。[城源7]",
+    "geography": "高河阶与峡壁上的王都；侧沟码头通往高街，暗影教会在背阴岩廊。",
+    "derivation": "借《吉尔伽美什史诗》洪水故事中停船之山的传统译名 Nisir，取高地、避难地意象；不同译本亦见 Nimush。[城源7]",
+    "sourceLine": 1055,
+    "detailLine": 1164,
+    "references": [
+      {
+        "title": "[城源7] 《吉尔伽美什》洪水段：Nisir 的译名；其他译本亦见 Nimush。",
+        "url": "https://pages.uoregon.edu/sshoemak/102/texts/gilgamesh.htm"
+      }
+    ],
+    "kingdomId": "nvp-gorge",
+    "oldLabel": "层台城",
+    "isCapital": true,
+    "church": "暗影教会",
+    "useLegacyLabel": false
+  },
+  "nvp-gorge-c2": {
+    "name": "西杜拉",
+    "nameEn": "Sidura",
+    "status": "其他城市；现用方案",
+    "kingdom": "玛舒拉",
+    "kingdomEn": "Mashura",
+    "oldLabels": [
+      "回水城"
+    ],
+    "oldLabelsEn": [
+      "Backwater City"
+    ],
+    "basis": "Siduri 接待与指引旅行者的酒馆故事，对应偏远河湾的旅人停歇处；不将其写成河神。[城源8]",
+    "geography": "急弯内岸的回水聚落，接待河上旅行者，仍保持偏远地区的尺度。",
+    "derivation": "由 Siduri 改造，借酒馆女主人接待旅行者、给予指引的故事。原典人物居于海边，不是河神。[城源8]",
+    "sourceLine": 1056,
+    "detailLine": 1169,
+    "references": [
+      {
+        "title": "[城源8] 《吉尔伽美什史诗》第十泥板：Siduri。",
+        "url": "https://www.ancienttexts.org/library/mesopotamian/gilgamesh/tab10.htm"
+      }
+    ],
+    "kingdomId": "nvp-gorge",
+    "oldLabel": "回水城",
+    "isCapital": false,
+    "church": null,
+    "useLegacyLabel": false
+  },
+  "nvp-gorge-c3": {
+    "name": "阿布尔",
+    "nameEn": "Abul",
+    "status": "其他城市；已确认",
+    "kingdom": "玛舒拉",
+    "kingdomEn": "Mashura",
+    "oldLabels": [
+      "石门城"
+    ],
+    "oldLabelsEn": [],
+    "basis": "整合稿未列该城专名。后续命名讨论沿用既有城址，取玛舒山的山门意象。",
+    "geography": "临近洛格瑞恩的河段受两侧突岩约束，城守着岩肩上的窄道和崖下纤路，出峡后谷地开始展宽。",
+    "sourceLine": 1094,
+    "kingdomId": "nvp-gorge",
+    "oldLabel": "石门城",
+    "isCapital": false,
+    "church": null,
+    "useLegacyLabel": false,
+    "confirmation": "灰帆港与石门城命名提案.md",
+    "derivation": "取《吉尔伽美什史诗》第九泥板第 135 行 abul šadî（山之门）的第一词。岩壁与崖下纤路来自本作地理。",
+    "references": [
+      {
+        "title": "eBL · abullu I · Poem of Gilgameš IX 135",
+        "url": "https://www.ebl.lmu.de/tools/dictionary/abullu%20I"
+      }
+    ]
+  },
+  "nvp-tide-c1": {
+    "name": "瑙西托",
+    "nameEn": "Nausito",
+    "status": "王都方案",
+    "kingdom": "斯刻里亚",
+    "kingdomEn": "Scheria",
+    "oldLabels": [
+      "内湾港"
+    ],
+    "oldLabelsEn": [
+      "Inner Bay Port"
+    ],
+    "basis": "Nausithous 迁民、筑城的故事，对应内湾的王都、港务与海上交往。[城源9]",
+    "geography": "避风内湾的海岸王都方案，承担港务、贸易与海上交往。",
+    "derivation": "由《奥德赛》的 Nausithous 缩改，借迁往 Scheria、筑城建屋的故事。内湾港作为王都的具体落位仍保留方案状态。[城源9]",
+    "sourceLine": 1057,
+    "detailLine": 1175,
+    "references": [
+      {
+        "title": "[城源9] 《奥德赛》第六卷：Nausithous。",
+        "url": "https://atlas.perseus.tufts.edu/nodes/urn:cts:greekLit:tlg0012.tlg002.perseus-eng3:6.1/"
+      }
+    ],
+    "kingdomId": "nvp-tide",
+    "oldLabel": "内湾港",
+    "isCapital": true,
+    "church": null,
+    "useLegacyLabel": false
+  },
+  "nvp-tide-c2": {
+    "name": "提罗纳",
+    "nameEn": "Tirona",
+    "status": "其他城市；现用方案",
+    "kingdom": "斯刻里亚",
+    "kingdomEn": "Scheria",
+    "oldLabels": [
+      "三汊城"
+    ],
+    "oldLabelsEn": [
+      "Threeforks City"
+    ],
+    "basis": "Tyre／Tiro 的海贸意象，对应三汊河口的换驳、领港与仓储；不照搬真实古城地形。[城源11]",
+    "geography": "三汊河口的河海换驳、领港、干仓与商货转运。",
+    "derivation": "由海贸城市 Tyre／Tiro 的名字改造。此前的泰伦 Tyren 降为备选。[城源11]",
+    "sourceLine": 1059,
+    "detailLine": 1185,
+    "references": [
+      {
+        "title": "[城源11] 联合国教科文组织：Tyre／Tiro 世界遗产条目。",
+        "url": "https://whc.unesco.org/en/list/299"
+      }
+    ],
+    "earlierProposals": "三汊城：泰伦 Tyren 为早期及保留备选；最后回传首选为提罗纳 Tirona。泰罗斯 Tyros 曾因与法罗斯 Faros 音近而不推荐。",
+    "kingdomId": "nvp-tide",
+    "oldLabel": "三汊城",
+    "isCapital": false,
+    "church": null,
+    "useLegacyLabel": false
+  },
+  "nvp-tide-c3": {
+    "name": "法罗斯",
+    "nameEn": "Faros",
+    "status": "其他城市；现用方案",
+    "kingdom": "斯刻里亚",
+    "kingdomEn": "Scheria",
+    "oldLabels": [
+      "白崖港"
+    ],
+    "oldLabelsEn": [
+      "Whitecliff Port"
+    ],
+    "basis": "Pharos 灯塔的引导航行意象，对应白崖灯塔和光明教会港城。[城源10]",
+    "geography": "海崖灯塔、航海辨向与光明教会所在港城。",
+    "derivation": "取材于 Pharos 与亚历山大灯塔的航海引导形象。[城源10]",
+    "sourceLine": 1058,
+    "detailLine": 1180,
+    "references": [
+      {
+        "title": "[城源10] Centre d’Études Alexandrines：The Pharos Project。",
+        "url": "https://pharos.cealex.org/the-pharos-project/"
+      }
+    ],
+    "kingdomId": "nvp-tide",
+    "oldLabel": "白崖港",
+    "isCapital": false,
+    "church": "光明教会",
+    "useLegacyLabel": false
+  },
+  "nvp-tide-c4": {
+    "name": "萨利纳",
+    "nameEn": "Salina",
+    "status": "其他城市；现用方案",
+    "kingdom": "斯刻里亚",
+    "kingdomEn": "Scheria",
+    "oldLabels": [
+      "盐堤城"
+    ],
+    "oldLabelsEn": [
+      "Salt Levee City"
+    ],
+    "basis": "salinae 的盐场词义，对应盐田、潟湖窄堤与沿海生产运输。[城源12]",
+    "geography": "盐田、潟湖窄堤、粮仓及沿海生产运输。",
+    "derivation": "借拉丁语 salinae 的盐场、制盐地词义形成专名；它属于有实际词汇依据的取名。[城源12]",
+    "sourceLine": 1060,
+    "detailLine": 1190,
+    "references": [
+      {
+        "title": "[城源12] Lewis and Short 拉丁语词典：salinae。",
+        "url": "https://atlas.perseus.tufts.edu/dictionaries/entry/urn:cite2:scaife-viewer:dictionary-entries.atlas_v1:lat.ls.perseus-eng2-n42330/"
+      }
+    ],
+    "kingdomId": "nvp-tide",
+    "oldLabel": "盐堤城",
+    "isCapital": false,
+    "church": null,
+    "useLegacyLabel": false
+  },
+  "nvp-isles-c1": {
+    "name": "克诺萨",
+    "nameEn": "Knossa",
+    "status": "王都方案",
+    "kingdom": "克瑞提亚",
+    "kingdomEn": "Cretia",
+    "oldLabels": [
+      "双港城"
+    ],
+    "oldLabelsEn": [
+      "Twinharbor City"
+    ],
+    "basis": "Knossos 的米诺斯宫廷意象，对应双港之间的岛上王朝中心。[城源13]",
+    "geography": "群岛宫廷与双港之间的王都方案，连接岛屿与船团。",
+    "derivation": "由 Knossos 改造，借米诺斯宫廷与克里特古城意象。双港城作为王都的具体落位仍保留方案状态。[城源13]",
+    "sourceLine": 1061,
+    "detailLine": 1196,
+    "references": [
+      {
+        "title": "[城源13] 《奥德赛》第十九卷：Knossos 与 Minos。",
+        "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0012.tlg002.perseus-eng4:19.106/"
+      }
+    ],
+    "kingdomId": "nvp-isles",
+    "oldLabel": "双港城",
+    "isCapital": true,
+    "church": null,
+    "useLegacyLabel": false
+  },
+  "nvp-isles-c2": {
+    "name": "阿尔戈",
+    "nameEn": "Argo",
+    "status": "其他城市；已确认",
+    "kingdom": "克瑞提亚",
+    "kingdomEn": "Cretia",
+    "oldLabels": [
+      "灰帆港"
+    ],
+    "oldLabelsEn": [
+      "Graysail Port"
+    ],
+    "basis": "v2.5 条件候选经后续命名讨论确认。修艇斜台、补帆配索与岛际接运沿用同一城址。",
+    "geography": "位于迎风群岛的背浪崖湾，短埠接送客货，斜台船棚修艇，补帆工棚兼修帆索。",
+    "derivation": "取自《阿尔戈船英雄纪》第一卷的船名 Argo，借众人携手整船下水与结伴出航的故事。[城源16]",
+    "sourceLine": 1064,
+    "detailLine": 1211,
+    "references": [
+      {
+        "title": "[城源16] 《阿尔戈船英雄纪》第一卷：Argo。",
+        "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0001.tlg001.seaton1912-eng2/card:1.1/"
+      }
+    ],
+    "kingdomId": "nvp-isles",
+    "oldLabel": "灰帆港",
+    "isCapital": false,
+    "church": null,
+    "useLegacyLabel": false,
+    "confirmation": "灰帆港与石门城命名提案.md"
+  },
+  "nvp-isles-c3": {
+    "name": "帕林诺",
+    "nameEn": "Palinor",
+    "status": "其他城市；现用方案",
+    "kingdom": "克瑞提亚",
+    "kingdomEn": "Cretia",
+    "oldLabels": [
+      "望礁城"
+    ],
+    "oldLabelsEn": [
+      "Reefwatch City"
+    ],
+    "basis": "Palinurus 的遇难、安葬与留名故事，对应礁区航路、海难纪念与未归者记名。[城源15]",
+    "geography": "礁区航路、未归者记名、海难纪念与死灵教会活动。",
+    "derivation": "由《埃涅阿斯纪》的 Palinurus 改造，借遇难舵手、安葬与海岬留名的故事；不把原典经过简写为直接溺亡。[城源15]",
+    "sourceLine": 1063,
+    "detailLine": 1206,
+    "references": [
+      {
+        "title": "[城源15] 《埃涅阿斯纪》第六卷337—383行：Palinurus。",
+        "url": "https://dcc.dickinson.edu/vergil-aeneid/vergil-aeneid-vi-337-383"
+      }
+    ],
+    "earlierProposals": "望礁城：莱乌卡 Leuca 为偏向救助航海者意象的备选，后将帕林诺 Palinor 作为首选；不要作为两座城市同时建立。",
+    "kingdomId": "nvp-isles",
+    "oldLabel": "望礁城",
+    "isCapital": false,
+    "church": "死灵教会",
+    "useLegacyLabel": false
+  },
+  "nvp-isles-c4": {
+    "name": "扎克罗",
+    "nameEn": "Zakro",
+    "status": "其他城市；现用方案",
+    "kingdom": "克瑞提亚",
+    "kingdomEn": "Cretia",
+    "oldLabels": [
+      "背风港"
+    ],
+    "oldLabelsEn": [
+      "Leeward Port"
+    ],
+    "basis": "Zakros 的宫城、港口和海贸联系，对应背风停泊与淡水补给港。[城源14]",
+    "geography": "避风停泊、淡水补给和海上贸易。",
+    "derivation": "由克里特东部的 Zakros 缩改，借宫城、港口与对外贸易联系。[城源14]",
+    "sourceLine": 1062,
+    "detailLine": 1201,
+    "references": [
+      {
+        "title": "[城源14] Foundation of the Hellenic World：Zakros 宫城与港口。",
+        "url": "https://www.fhw.gr/chronos/02/crete/en/habitance/zakros.html"
+      }
+    ],
+    "kingdomId": "nvp-isles",
+    "oldLabel": "背风港",
+    "isCapital": false,
+    "church": null,
+    "useLegacyLabel": false
+  },
+  "nvp-mesa-c1": {
+    "name": "纳希塔",
+    "nameEn": "Nahita",
+    "status": "王都方案",
+    "kingdom": "霍沙兰",
+    "kingdomEn": "Husharan",
+    "oldLabels": [
+      "泉台城"
+    ],
+    "oldLabelsEn": [
+      "Spring Terrace City"
+    ],
+    "basis": "Anāhitā 的水源与泉流意象，对应绿洲泉脉、水渠与泉台王都。[城源17]",
+    "geography": "常流泉脉、绿洲水渠与蓄水设施周围的王都。",
+    "derivation": "由 Anāhitā 改造，借《阿维斯陀》中水源、泉流的意象。[城源17]",
+    "sourceLine": 1065,
+    "detailLine": 1217,
+    "references": [
+      {
+        "title": "[城源17] 《阿维斯陀》Yasht 5：Anāhitā。",
+        "url": "https://avesta.org/ka/yt5sbe.htm"
+      }
+    ],
+    "kingdomId": "nvp-mesa",
+    "oldLabel": "泉台城",
+    "isCapital": true,
+    "church": null,
+    "useLegacyLabel": false
+  },
+  "nvp-mesa-c2": {
+    "name": "阿扎兰",
+    "nameEn": "Azaran",
+    "status": "其他城市；现用方案",
+    "kingdom": "霍沙兰",
+    "kingdomEn": "Husharan",
+    "oldLabels": [
+      "赭岩城"
+    ],
+    "oldLabelsEn": [
+      "Ochre Rock City"
+    ],
+    "basis": "āḏar／āẕar 等火之词族，对应旧火山、喷汽裂隙与火焰教会城市。[城源18]",
+    "geography": "旧火山口、喷汽裂隙与火焰教会相关的城镇。",
+    "derivation": "借伊朗语言传统中 āḏar／āẕar、ādur、ātar 的火之词族改造；不是声称整个 Azaran 拼写具有逐音节固定古义。[城源18]",
+    "sourceLine": 1066,
+    "detailLine": 1222,
+    "references": [
+      {
+        "title": "[城源18] Encyclopaedia Iranica：ĀDUR 条目。",
+        "url": "https://www.iranicaonline.org/articles/adur/"
+      }
+    ],
+    "kingdomId": "nvp-mesa",
+    "oldLabel": "赭岩城",
+    "isCapital": false,
+    "church": "火焰教会",
+    "useLegacyLabel": false
+  },
+  "nvp-mesa-c3": {
+    "name": "提什拉",
+    "nameEn": "Tishra",
+    "status": "其他城市；现用方案",
+    "kingdom": "霍沙兰",
+    "kingdomEn": "Husharan",
+    "oldLabels": [
+      "扇谷城"
+    ],
+    "oldLabelsEn": [
+      "Fanvalley City"
+    ],
+    "basis": "Tishtrya 的降雨与释放水源故事，对应季节河、冲积扇和灌溉聚落。[城源19]",
+    "geography": "季节河、冲积扇、水路变化与灌溉聚落。",
+    "derivation": "由 Tištrya／Tishtrya 改造，借《阿维斯陀》中降雨、释放水源与克服干旱的故事。[城源19]",
+    "sourceLine": 1067,
+    "detailLine": 1227,
+    "references": [
+      {
+        "title": "[城源19] 《阿维斯陀》Yasht 8：Tishtrya。",
+        "url": "https://avesta.org/ka/yt8sbe.htm"
+      }
+    ],
+    "kingdomId": "nvp-mesa",
+    "oldLabel": "扇谷城",
+    "isCapital": false,
+    "church": null,
+    "useLegacyLabel": false
+  },
+  "nvp-lakes-c1": {
+    "name": "波莫伦",
+    "nameEn": "Pomoren",
+    "status": "王都方案",
+    "kingdom": "阿瓦利恩",
+    "kingdomEn": "Avalien",
+    "oldLabels": [
+      "湖门城"
+    ],
+    "oldLabelsEn": [
+      "Lakegate City"
+    ],
+    "basis": "Insula pomorum 的苹果岛意象，对应浅湖、果园与湖群出水口王都。[城源20]",
+    "geography": "湖群出水口的王都，联系浅湖、果园与安稳生活。",
+    "derivation": "从《梅林传》的 Insula pomorum／苹果之岛取声音与意象，Pomoren 为创作音改。[城源20]",
+    "sourceLine": 1068,
+    "detailLine": 1233,
+    "references": [
+      {
+        "title": "[城源20] 杰弗里《梅林传》：苹果之岛与 Barinthus。",
+        "url": "https://ancienttexts.org/library/celtic/ctexts/merlini.html"
+      }
+    ],
+    "kingdomId": "nvp-lakes",
+    "oldLabel": "湖门城",
+    "isCapital": true,
+    "church": null,
+    "useLegacyLabel": false
+  },
+  "nvp-lakes-c2": {
+    "name": "巴林特",
+    "nameEn": "Barint",
+    "status": "其他城市；现用方案",
+    "kingdom": "阿瓦利恩",
+    "kingdomEn": "Avalien",
+    "oldLabels": [
+      "荻港"
+    ],
+    "oldLabelsEn": [
+      "Reed Port"
+    ],
+    "basis": "Barinthus 的航行与引路联系，对应苇荡之间的小舟、渡运与荻港。[城源20]",
+    "geography": "浅水、苇荡之间的小舟与渡运港镇。",
+    "derivation": "由《梅林传》的航行者 Barinthus 缩改；这是巴林斯 Barins、巴瑞斯 Baris 之后恢复的最后工作版本。[城源20]",
+    "sourceLine": 1069,
+    "detailLine": 1238,
+    "references": [
+      {
+        "title": "[城源20] 杰弗里《梅林传》：苹果之岛与 Barinthus。",
+        "url": "https://ancienttexts.org/library/celtic/ctexts/merlini.html"
+      }
+    ],
+    "earlierProposals": "荻港：巴林斯 Barins → 巴瑞斯 Baris → 巴林特 Barint 为先后工作版本；当前采用本次恢复的巴林特 Barint，与群岛帕林诺 Palinor 分开。",
+    "kingdomId": "nvp-lakes",
+    "oldLabel": "荻港",
+    "isCapital": false,
+    "church": null,
+    "useLegacyLabel": false
+  },
+  "nvp-lakes-c3": {
+    "name": "埃尔芬",
+    "nameEn": "Elphin",
+    "status": "其他城市；现用方案",
+    "kingdom": "阿瓦利恩",
+    "kingdomEn": "Avalien",
+    "oldLabels": [
+      "长堰城"
+    ],
+    "oldLabelsEn": [
+      "Long Weir City"
+    ],
+    "basis": "Elphin 在堰口发现孩子的故事，对应长堰、水闸及湖泽生活。[城源1]",
+    "geography": "水堰、水闸、堤防与浅湖生活，也承担当前腐蚀教会的地方联系。",
+    "derivation": "借《塔利埃辛》故事中的 Elphin 与堰口发现孩子的情节。[城源1]",
+    "sourceLine": 1070,
+    "detailLine": 1243,
+    "references": [
+      {
+        "title": "[城源1] 《马比诺吉昂》：Narberth、Brân、Elphin。",
+        "url": "https://www.gutenberg.org/cache/epub/5160/pg5160-images.html"
+      }
+    ],
+    "kingdomId": "nvp-lakes",
+    "oldLabel": "长堰城",
+    "isCapital": false,
+    "church": "腐蚀教会",
+    "useLegacyLabel": false
+  },
+  "nvp-lakes-c4": {
+    "name": "格拉斯",
+    "nameEn": "Glast",
+    "status": "其他城市；现用方案",
+    "kingdom": "阿瓦利恩",
+    "kingdomEn": "Avalien",
+    "oldLabels": [
+      "砾丘城"
+    ],
+    "oldLabelsEn": [
+      "Gravelhill City"
+    ],
+    "basis": "Glastonbury Tor 的湿地丘地形象，对应露出水面的丘脊、主街与渡头。[城源21]",
+    "geography": "湿地中露出水面的较干燥丘脊、主街与两侧渡头。",
+    "derivation": "由 Glastonbury 缩改，借 Glastonbury Tor 的湿地丘地形象；Glast 不是砾丘的古语直译。[城源21]",
+    "sourceLine": 1071,
+    "detailLine": 1248,
+    "references": [
+      {
+        "title": "[城源21] Historic England：Glastonbury Tor 官方遗产条目。",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1019390?section=official-list-entry"
+      }
+    ],
+    "kingdomId": "nvp-lakes",
+    "oldLabel": "砾丘城",
+    "isCapital": false,
+    "church": null,
+    "useLegacyLabel": false
+  },
+  "nvp-green-c1": {
+    "name": "迈纳洛",
+    "nameEn": "Mainalo",
+    "status": "王都方案",
+    "kingdom": "阿卡缇亚",
+    "kingdomEn": "Arcatia",
+    "oldLabels": [
+      "栎冠城"
+    ],
+    "oldLabelsEn": [
+      "Oakcrown City"
+    ],
+    "basis": "Maenalus／Mainalos 的阿卡迪亚山林意象，对应林间王都和森林王权。[城源22]",
+    "geography": "原始森林、林间空地与人类林地王权中心。",
+    "derivation": "由阿卡迪亚的 Maenalus／Mainalos 山林名称改造；不自动把现实神祇加入游戏。[城源22]",
+    "sourceLine": 1072,
+    "detailLine": 1254,
+    "references": [
+      {
+        "title": "[城源22] 保萨尼亚斯《希腊志》第二卷英译本：Maenalus。",
+        "url": "https://www.gutenberg.org/files/68680/old/68680-h/68680-h.htm"
+      }
+    ],
+    "kingdomId": "nvp-green",
+    "oldLabel": "栎冠城",
+    "isCapital": true,
+    "church": null,
+    "useLegacyLabel": false
+  },
+  "nvp-green-c2": {
+    "name": "卢西亚",
+    "nameEn": "Lusia",
+    "status": "其他城市；现用方案",
+    "kingdom": "阿卡缇亚",
+    "kingdomEn": "Arcatia",
+    "oldLabels": [
+      "雾溪城"
+    ],
+    "oldLabelsEn": [
+      "Mistbrook City"
+    ],
+    "basis": "Lusius／Lousios 的清溪与新生传说，对应雾溪、清流和新生主题。[城源23]",
+    "geography": "雾气溪谷、清流和新生的地方意象。",
+    "derivation": "由保萨尼亚斯记载的 Lusius／Lousios 河名改造，借新生宙斯沐浴的传说。[城源23]",
+    "sourceLine": 1073,
+    "detailLine": 1259,
+    "references": [
+      {
+        "title": "[城源23] 保萨尼亚斯《希腊志》8.28：Lusius／Lousios。",
+        "url": "https://periegesis.abm.uu.se/en/reports.php?reportid=252"
+      }
+    ],
+    "kingdomId": "nvp-green",
+    "oldLabel": "雾溪城",
+    "isCapital": false,
+    "church": null,
+    "useLegacyLabel": false
+  },
+  "nvp-green-c3": {
+    "name": "芙洛拉",
+    "nameEn": "Flora",
+    "status": "其他城市；现用方案",
+    "kingdom": "阿卡缇亚",
+    "kingdomEn": "Arcatia",
+    "oldLabels": [
+      "秋园城"
+    ],
+    "oldLabelsEn": [
+      "Autumn Garden City"
+    ],
+    "basis": "Flora 的花木、春季与园圃意象，对应育苗、林木更新和生命教会；旧秋园标签不恢复大片果园定位。[城源24]",
+    "geography": "育苗、小园、林木更新与生命教会活动；不恢复大片果园和畜牧中心定位。",
+    "derivation": "取材于奥维德《岁时记》的 Flora，借花木、春季和园圃意象。[城源24]",
+    "sourceLine": 1074,
+    "detailLine": 1264,
+    "references": [
+      {
+        "title": "[城源24] 奥维德《岁时记》第五卷：Flora。",
+        "url": "https://bcs.fltr.ucl.ac.be/fastam/F5-183-378.html"
+      }
+    ],
+    "kingdomId": "nvp-green",
+    "oldLabel": "秋园城",
+    "isCapital": false,
+    "church": "生命教会",
+    "useLegacyLabel": false
+  }
+}
